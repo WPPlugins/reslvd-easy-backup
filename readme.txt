@@ -4,7 +4,7 @@ Tags: backup, database backup, manual backup, files backup, local backup
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ RESLVD Easy Backup processes website files and database contents locally on your
 
 
 == Changelog ==
+
+= 1.1.5 =
+* Updated documentation and plugin information.
 
 = 1.1.4 =
 * Added an administrator warning for installations using an outdated plugin folder. Documented the distinction between the installed directory, text domain, and WordPress.org reserved slug.
