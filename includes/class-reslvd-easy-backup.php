@@ -109,10 +109,10 @@ final class RESLVD_Easy_Backup {
 
     private static function ensure_compatible() {
         if ( is_multisite() ) {
-            throw new RuntimeException( 'Version 1.1.4 does not support WordPress multisite yet.' );
+            throw new RuntimeException( 'This version does not support WordPress multisite yet.' );
         }
         if ( PHP_INT_SIZE < 8 ) {
-            throw new RuntimeException( 'Version 1.1.4 requires a 64-bit PHP environment for larger backup files.' );
+            throw new RuntimeException( 'A 64-bit PHP environment is required for larger backup files.' );
         }
         if ( ! function_exists( 'gzencode' ) ) {
             throw new RuntimeException( 'The PHP extension zlib (gzencode) is required for database backups.' );
@@ -621,7 +621,7 @@ final class RESLVD_Easy_Backup {
             $result[] = $name;
         }
         if ( $views ) {
-            throw new RuntimeException( 'The database contains views that version 1.1 cannot export yet: ' . esc_html( implode( ', ', array_slice( $views, 0, 4 ) ) ) );
+            throw new RuntimeException( 'The database contains views that this version cannot export yet: ' . esc_html( implode( ', ', array_slice( $views, 0, 4 ) ) ) );
         }
         if ( ! $result ) {
             throw new RuntimeException( 'No database tables were found for the selected table prefix.' );
@@ -633,7 +633,7 @@ final class RESLVD_Easy_Backup {
         $job['row_count'] = 0;
         $job['columns'] = array();
         $job['connection_charset'] = isset( $wpdb->charset ) && preg_match( '/^[a-zA-Z0-9_]+$/D', $wpdb->charset ) ? $wpdb->charset : 'utf8mb4';
-        self::db_append( $storage, $job, "-- RESLVD Easy Backup 1.1.4 - MySQL/MariaDB\n-- WordPress: " . home_url( '/' ) . "\n-- Export: " . gmdate( 'c' ) . "\n-- Note: Multi-member gzip stream (standard gzip-compatible).\nSET NAMES " . $job['connection_charset'] . ";\nSET FOREIGN_KEY_CHECKS=0;\nSET SQL_MODE='NO_AUTO_VALUE_ON_ZERO';\n\n" );
+        self::db_append( $storage, $job, '-- RESLVD Easy Backup ' . RESLVD_EASY_BACKUP_VERSION . " - MySQL/MariaDB\n-- WordPress: " . home_url( '/' ) . "\n-- Export: " . gmdate( 'c' ) . "\n-- Note: Multi-member gzip stream (standard gzip-compatible).\nSET NAMES " . $job['connection_charset'] . ";\nSET FOREIGN_KEY_CHECKS=0;\nSET SQL_MODE='NO_AUTO_VALUE_ON_ZERO';\n\n" );
         $job['stage'] = 'database';
         $job['detail'] = 'Database: 0 / ' . count( $result ) . ' tables';
     }
@@ -661,7 +661,9 @@ final class RESLVD_Easy_Backup {
                     if ( ! isset( $column['Field'], $column['Type'] ) ) {
                         throw new RuntimeException( 'Invalid column metadata in table ' . esc_html( $table ) );
                     }
-                    if ( ! empty( $column['Extra'] ) && stripos( $column['Extra'], 'GENERATED' ) !== false ) {
+                    // DEFAULT_GENERATED marks a writable column with an expression default;
+                    // its stored value must be exported rather than regenerated on restore.
+                    if ( ! empty( $column['Extra'] ) && preg_match( '/\b(?:VIRTUAL|STORED)\s+GENERATED\b/i', $column['Extra'] ) ) {
                         continue; // Generated columns cannot be assigned by INSERT.
                     }
                     $job['columns'][$column['Field']] = preg_match( '/^(?:tinyblob|blob|mediumblob|longblob|binary|varbinary|bit|geometry|point|linestring|polygon|multipoint|multilinestring|multipolygon|geometrycollection)\b/i', $column['Type'] ) ? 'binary' : 'text';
@@ -844,6 +846,7 @@ final class RESLVD_Easy_Backup {
         $archive = self::job_path( $storage, $job['id'], 'partial' );
         $manifest = array(
             'format' => 'RESLVD Easy Backup 1.1.4',
+            'plugin_version' => RESLVD_EASY_BACKUP_VERSION,
             'created_utc' => gmdate( 'c' ),
             'site_url' => site_url( '/' ),
             'home_url' => home_url( '/' ),
@@ -1249,7 +1252,7 @@ final class RESLVD_Easy_Backup {
                             <span class="rb-brand-logo-link">Visit reslvd.com <span aria-hidden="true">↗</span></span>
                         </a>
                         <div>
-                            <span class="rb-eyebrow">FREE VERSION 1.1.4</span>
+                            <span class="rb-eyebrow">FREE VERSION <?php echo esc_html( RESLVD_EASY_BACKUP_VERSION ); ?></span>
                             <h1>RESLVD Easy Backup</h1>
                             <p>Create a manual backup of your WordPress files and database in a calm, simple and reliable interface. No cloud account, no shell tools and no unnecessary complexity.</p>
                         </div>
