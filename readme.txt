@@ -4,7 +4,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,10 @@ No backup data or telemetry is transmitted to a third party by RESLVD Easy Backu
 RESLVD Easy Backup processes website files and database contents locally on your server. It does not send backups, usage data or telemetry to third-party services. If email notifications are enabled, WordPress sends an email containing your site address and backup status to the address you configure using your site's own mail transport. Backups can contain personal data and credentials; protect and store them accordingly.
 
 == Changelog ==
+
+= 1.1.8 =
+* Updated the plugin icon, banners and WordPress admin page with the new RESLVD design.
+* Improved the layout on small screens and made action icons consistent before and after a backup.
 
 = 1.1.7 =
 * Fixed database exports omitting values from columns with expression defaults (DEFAULT_GENERATED), including original timestamps.

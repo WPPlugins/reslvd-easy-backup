@@ -26,6 +26,20 @@
         notice.hidden = !text;
     }
 
+    // Use the same inline SVG paths as the server-rendered backup history.
+    function glyph(name) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        const use = document.createElementNS(ns, 'use');
+        svg.setAttribute('class', 'rb-icon');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        use.setAttribute('href', '#rb-glyph-' + name);
+        svg.appendChild(use);
+        return svg;
+    }
+
     function buildDownloadForm(id, prominent) {
         const form = document.createElement('form');
         form.className = prominent ? 'rb-download-form rb-download-form-featured' : 'rb-download-form';
@@ -41,7 +55,7 @@
         const button = document.createElement('button');
         button.type = 'submit';
         button.className = prominent ? 'rb-cta-download' : 'button rb-download-link';
-        button.textContent = prominent ? '↓  Download backup ZIP' : '↓  Download ZIP';
+        button.append(glyph('download'), prominent ? 'Download backup ZIP' : 'Download ZIP');
         form.appendChild(button);
         return form;
     }
@@ -60,7 +74,7 @@
         const icon = document.createElement('span');
         icon.className = 'rb-ready-icon';
         icon.setAttribute('aria-hidden', 'true');
-        icon.textContent = '✓';
+        icon.appendChild(glyph('check'));
         const text = document.createElement('div');
         text.className = 'rb-ready-content';
         const title = document.createElement('strong');
@@ -153,7 +167,7 @@
             del.type = 'button';
             del.className = 'button rb-delete';
             del.dataset.id = item.id;
-            del.textContent = 'Delete';
+            del.append(glyph('delete'), 'Delete');
             actions.append(download, del);
             row.append(detail, actions);
             node.appendChild(row);

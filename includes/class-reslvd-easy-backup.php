@@ -1164,7 +1164,7 @@ final class RESLVD_Easy_Backup {
             <input type="hidden" name="action" value="reslvd_easy_backup_download">
             <input type="hidden" name="id" value="<?php echo esc_attr( $id ); ?>">
             <?php wp_nonce_field( self::NONCE, 'nonce' ); ?>
-            <button type="submit" class="button rb-download-link">&darr; Download ZIP</button>
+            <button type="submit" class="button rb-download-link"><svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-download"></use></svg>Download ZIP</button>
         </form>
         <?php
     }
@@ -1244,21 +1244,31 @@ final class RESLVD_Easy_Backup {
         global $wpdb;
         ?>
         <div class="wrap reslvd-easy-backup" id="reslvd-easy-backup-app">
+            <svg class="rb-glyphs" width="0" height="0" aria-hidden="true" focusable="false">
+                <defs>
+                    <path id="rb-glyph-external" d="M5 19 19 5M6.5 5H19v12.5"></path>
+                    <path id="rb-glyph-backup" d="M3 11a9 9 0 1 1 2.2 7M3 5v6h6m.1 1.4 2.1 2.1 4.2-4.3"></path>
+                    <path id="rb-glyph-archive" d="M3 6.5 12 2l9 4.5-9 4.6-9-4.6Zm0 5.3 9 4.6 9-4.6M3 17.2l9 4.6 9-4.6"></path>
+                    <path id="rb-glyph-settings" d="M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
+                    <path id="rb-glyph-info" d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 11v5m0-8.5v.1"></path>
+                    <path id="rb-glyph-download" d="M12 3v12m-5-5 5 5 5-5M3.5 15.5v2.8a2.2 2.2 0 0 0 2.2 2.2h12.6a2.2 2.2 0 0 0 2.2-2.2v-2.8"></path>
+                    <path id="rb-glyph-delete" d="M3.5 6h17M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"></path>
+                    <path id="rb-glyph-check" d="M5 12.5 9.5 17 19 7.5"></path>
+                    <path id="rb-glyph-mail" d="M5 4.5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Zm-2 2L12 13l9-6.5"></path>
+                </defs>
+            </svg>
             <div class="rb-shell">
                 <div class="rb-heading">
                     <div class="rb-heading-main">
                         <a class="rb-brand-logo" href="<?php echo esc_url( 'https://reslvd.com' ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Visit RESLVD.com (opens in a new tab)">
                             <img src="<?php echo esc_url( plugins_url( 'assets/reslvd-logo.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="RESLVD" width="255" height="37" />
-                            <span class="rb-brand-logo-link">Visit reslvd.com <span aria-hidden="true">↗</span></span>
+                            <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
                         </a>
-                        <div>
-                            <span class="rb-eyebrow">FREE VERSION <?php echo esc_html( RESLVD_EASY_BACKUP_VERSION ); ?></span>
-                            <h1>RESLVD Easy Backup</h1>
-                            <p>Create a manual backup of your WordPress files and database in a calm, simple and reliable interface. No cloud account, no shell tools and no unnecessary complexity.</p>
-                        </div>
+                        <h1><span class="screen-reader-text">RESLVD </span><img src="<?php echo esc_url( plugins_url( 'assets/easy-backup.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="Easy Backup" width="353" height="63" /></h1>
+                        <p>Manual backup <span aria-hidden="true">·</span> Free version <?php echo esc_html( RESLVD_EASY_BACKUP_VERSION ); ?></p>
                     </div>
-                    <div>
-                        <span class="rb-chip">Manual backup</span>
+                    <div class="rb-art" aria-hidden="true">
+                        <img src="<?php echo esc_url( plugins_url( 'assets/backup.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="" width="360" height="220" />
                     </div>
                 </div>
 
@@ -1277,7 +1287,7 @@ final class RESLVD_Easy_Backup {
                             </p>
                         </div>
                         <span class="rb-card-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 16V8"></path><path d="M8.5 11.5L12 8l3.5 3.5"></path><path d="M4 17.5A2.5 2.5 0 0 0 6.5 20h11A2.5 2.5 0 0 0 20 17.5"></path></svg>
+                            <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-backup"></use></svg>
                         </span>
                     </div>
 
@@ -1291,7 +1301,7 @@ final class RESLVD_Easy_Backup {
                         <button type="button" class="button button-primary" id="rb-resume" <?php echo get_option( self::ACTIVE, '' ) ? '' : 'hidden'; ?>>Resume</button>
                         <button type="button" class="button" id="rb-cancel" <?php echo get_option( self::ACTIVE, '' ) ? '' : 'hidden'; ?>>Cancel</button>
                         <span class="rb-inline-note">
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16h.01"></path></svg>
+                            <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-info"></use></svg>
                             Only one completed backup is kept in this version.
                         </span>
                     </div>
@@ -1307,8 +1317,8 @@ final class RESLVD_Easy_Backup {
                         <div class="rb-card-count">
                             <span class="rb-count" id="rb-count"><?php echo esc_html( count( $history ) ); ?></span>
                             <span class="rb-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="M5 7.5h14"></path><path d="M7 4.5h10"></path><path d="M6.5 10h11l-.8 8.5a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8L6.5 10z"></path></svg>
-                        </span>
+                                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-archive"></use></svg>
+                            </span>
                         </div>
                     </div>
                     <div id="rb-history">
@@ -1323,7 +1333,7 @@ final class RESLVD_Easy_Backup {
                                     </div>
                                     <div class="rb-history-actions">
                                         <?php self::download_form( $item['id'] ); ?>
-                                        <button type="button" class="button rb-delete" data-id="<?php echo esc_attr( $item['id'] ); ?>">Delete</button>
+                                        <button type="button" class="button rb-delete" data-id="<?php echo esc_attr( $item['id'] ); ?>"><svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-delete"></use></svg>Delete</button>
                                     </div>
                                 </div>
                             <?php endforeach; ?>
@@ -1338,7 +1348,7 @@ final class RESLVD_Easy_Backup {
                             <p>Most technical values are detected automatically. You can adjust only what needs manual control.</p>
                         </div>
                         <span class="rb-card-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 9.5A2.5 2.5 0 1 0 12 14.5 2.5 2.5 0 1 0 12 9.5z"></path><path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9V20a1.8 1.8 0 1 1-3.6 0v-.2a1 1 0 0 0-.6-.9 1 1 0 0 0-1.1.4l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 0-.9-.6H4a1.8 1.8 0 1 1 0-3.6h.2a1 1 0 0 0 .9-.6 1 1 0 0 0-.2-1.1l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1 1 0 0 0 1.1.4 1 1 0 0 0 .6-.9V4a1.8 1.8 0 1 1 3.6 0v.2a1 1 0 0 0 .6.9 1 1 0 0 0 1.1-.2l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1 1 0 0 0-.2 1.1 1 1 0 0 0 .9.6H20a1.8 1.8 0 1 1 0 3.6h-.2a1 1 0 0 0-.9.6z"></path></svg>
+                            <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-settings"></use></svg>
                         </span>
                     </div>
                     <form id="rb-settings" autocomplete="off">
@@ -1352,10 +1362,10 @@ final class RESLVD_Easy_Backup {
                             <div class="rb-field">
                                 <label for="rb-scope">Database tables</label>
                                 <select id="rb-scope" name="scope">
-                                    <option value="prefix" <?php selected( $settings['scope'], 'prefix' ); ?>>Only the WordPress prefix (recommended)</option>
+                                    <option value="prefix" <?php selected( $settings['scope'], 'prefix' ); ?>>WordPress prefix only</option>
                                     <option value="all" <?php selected( $settings['scope'], 'all' ); ?>>All tables in this database</option>
                                 </select>
-                                <small>Detected automatically: <code><?php echo esc_html( $wpdb->prefix ); ?></code></small>
+                                <small>We recommend backing up tables with the detected prefix <code><?php echo esc_html( $wpdb->prefix ); ?></code>.</small>
                             </div>
                             <div class="rb-field">
                                 <label for="rb-email">Notification email</label>
@@ -1373,7 +1383,7 @@ final class RESLVD_Easy_Backup {
                         </div>
                         <div class="rb-setting-actions">
                             <button class="button button-secondary" type="submit" id="rb-save">Save settings</button>
-                            <button class="button" type="button" id="rb-test-email">Send test email</button>
+                            <button class="button" type="button" id="rb-test-email"><svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-mail"></use></svg>Send test email</button>
                         </div>
                     </form>
                 </div>

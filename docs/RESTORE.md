@@ -4,7 +4,7 @@ Manual backups for **single WordPress installations**. No Bash, no `mysqldump`, 
 
 ## Installation
 
-1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup-1.1.7.zip`.
+1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup.1.1.8.zip`.
 2. Activate the plugin and open **Tools → RESLVD Easy Backup**.
 3. Review the suggested backup folder. It must be **outside the public web root** and writable by PHP. If WordPress cannot create the folder automatically, enter a suitable absolute server path and click **Save settings**.
 4. Optionally choose whether only the WordPress table prefix or all tables in the database should be exported, and adjust the notification email address. By default, RESLVD Easy Backup uses your WordPress administrator email. Notifications can be turned off in Settings.
