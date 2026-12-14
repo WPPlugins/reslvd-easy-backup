@@ -8,7 +8,10 @@ final class RESLVD_Easy_Backup {
     const ACTIVE   = 'reslvd_easy_backup_active';
     const NONCE    = 'reslvd_easy_backup_admin';
     const PAGE     = 'reslvd-easy-backup';
+    const ADMIN_PAGE = 'admin.php?page=' . self::PAGE;
     const DONATE_URL = 'https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF';
+
+    private static $page_hook;
 
     public static function init() {
         // Allow an interrupted backup from the previous branded release to be resumed.
@@ -34,7 +37,32 @@ final class RESLVD_Easy_Backup {
     }
 
     public static function menu() {
-        add_management_page( 'RESLVD Easy Backup', 'RESLVD Easy Backup', 'manage_options', self::PAGE, array( __CLASS__, 'page' ) );
+        // WordPress recolours the SVG fill for the active admin colour scheme.
+        $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#a7aaad" d="M4.1 5.9A10 10 0 1 1 2.3 14.5l2.3-.6a7.6 7.6 0 1 0 1.4-6.5L9 10H1V3.2zM7 12.6l1.7-1.7 2.3 2.3 4.6-4.7 1.7 1.7-6.3 6.4z"/></svg>';
+        self::$page_hook = add_menu_page(
+            'RESLVD Easy Backup',
+            'Easy Backup',
+            'manage_options',
+            self::PAGE,
+            array( __CLASS__, 'page' ),
+            'data:image/svg+xml;base64,' . base64_encode( $icon ),
+            3
+        );
+        add_action( 'load-' . self::$page_hook, array( __CLASS__, 'redirect_legacy_page' ) );
+
+        // Both shortcuts point to sections on the same page, including during a running backup.
+        add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Backups', 'reslvd-easy-backup' ), 'manage_options', self::PAGE );
+        add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Settings', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-settings-panel' );
+        add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Buy me a coffee', 'reslvd-easy-backup' ) . ' &#9829;', 'manage_options', self::ADMIN_PAGE . '#rb-support' );
+    }
+
+    /** Keep bookmarks to the former Tools page working without a second menu entry. */
+    public static function redirect_legacy_page() {
+        global $pagenow;
+        if ( 'tools.php' === $pagenow && current_user_can( 'manage_options' ) ) {
+            wp_safe_redirect( admin_url( self::ADMIN_PAGE ) );
+            exit;
+        }
     }
 
     /**
@@ -63,7 +91,7 @@ final class RESLVD_Easy_Backup {
     /** A shortcut under Plugins > Installed Plugins. */
     public static function plugin_action_links( $links ) {
         if ( current_user_can( 'manage_options' ) ) {
-            array_unshift( $links, '<a href="' . esc_url( admin_url( 'tools.php?page=' . self::PAGE ) ) . '">' . esc_html__( 'Open RESLVD Easy Backup', 'reslvd-easy-backup' ) . '</a>' );
+            array_unshift( $links, '<a href="' . esc_url( admin_url( self::ADMIN_PAGE ) ) . '">' . esc_html__( 'Open RESLVD Easy Backup', 'reslvd-easy-backup' ) . '</a>' );
         }
         return $links;
     }
@@ -86,7 +114,7 @@ final class RESLVD_Easy_Backup {
     }
 
     public static function enqueue( $hook ) {
-        if ( 'tools_page_' . self::PAGE !== $hook ) {
+        if ( ! self::$page_hook || self::$page_hook !== $hook ) {
             return;
         }
         wp_enqueue_style( 'reslvd-easy-backup-admin', plugins_url( 'assets/admin.css', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ), array(), RESLVD_EASY_BACKUP_VERSION );
@@ -821,8 +849,8 @@ final class RESLVD_Easy_Backup {
         $host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
         $subject = 'success' === $event ? '[RESLVD Easy Backup] Backup completed - ' . $host : '[RESLVD Easy Backup] Backup failed - ' . $host;
         $body = 'success' === $event
-            ? "Your manual backup has completed successfully.\n\nSite: " . home_url( '/' ) . "\n\nDownload the backup in WordPress: Tools > RESLVD Easy Backup.\n\nOnly one completed backup is kept on the server. Download and store a copy elsewhere."
-            : "Your manual backup could not be completed.\n\nSite: " . home_url( '/' ) . "\n\nDetails: " . $details . "\n\nOpen Tools > RESLVD Easy Backup for more information.";
+            ? "Your manual backup has completed successfully.\n\nSite: " . home_url( '/' ) . "\n\nOpen Easy Backup in the WordPress admin sidebar to download the ZIP.\n\nOnly one completed backup is kept on the server. Download and store a copy elsewhere."
+            : "Your manual backup could not be completed.\n\nSite: " . home_url( '/' ) . "\n\nDetails: " . $details . "\n\nOpen Easy Backup in the WordPress admin sidebar for more information.";
         return self::send_email( $recipient, $subject, $body );
     }
 
@@ -1285,7 +1313,7 @@ final class RESLVD_Easy_Backup {
                     <div class="notice notice-warning inline"><p><?php echo esc_html( $error ); ?></p></div>
                 <?php endif; ?>
 
-                <div class="rb-card rb-primary">
+                <div class="rb-card rb-primary" id="rb-backups" tabindex="-1">
                     <div class="rb-card-top">
                         <div>
                             <h2>Create a new backup</h2>
@@ -1349,7 +1377,7 @@ final class RESLVD_Easy_Backup {
                     </div>
                 </div>
 
-                <aside class="rb-support" id="rb-support" aria-labelledby="rb-support-heading">
+                <aside class="rb-support" id="rb-support" tabindex="-1" aria-labelledby="rb-support-heading">
                     <div>
                         <h2 id="rb-support-heading"><?php esc_html_e( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ); ?></h2>
                         <p><?php esc_html_e( 'Thank you very much', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
@@ -1361,7 +1389,7 @@ final class RESLVD_Easy_Backup {
                     </a>
                 </aside>
 
-                <div class="rb-card">
+                <div class="rb-card" id="rb-settings-panel" tabindex="-1">
                     <div class="rb-card-top">
                         <div>
                             <h2>Settings</h2>

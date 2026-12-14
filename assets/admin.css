@@ -33,6 +33,11 @@
 .reslvd-easy-backup :is(h1, h2, strong) { color: var(--eb-ink); font-weight: 700; }
 .reslvd-easy-backup .rb-shell { background: #fff; border: 1px solid var(--eb-border); border-radius: 20px; }
 .reslvd-easy-backup .rb-glyphs { position: absolute; }
+.reslvd-easy-backup :is(#rb-backups, #rb-settings-panel, #rb-support) { scroll-margin-top: 64px; }
+.reslvd-easy-backup :is(#rb-backups, #rb-settings-panel, #rb-support):focus-visible {
+    outline: 2px solid var(--eb-violet);
+    outline-offset: 4px;
+}
 .reslvd-easy-backup .rb-icon {
     display: block;
     width: 17px;

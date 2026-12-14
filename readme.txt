@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,7 +54,7 @@ RESLVD Easy Backup currently focuses on manual backups. It does not include sche
 == Installation ==
 
 1. Install and activate RESLVD Easy Backup.
-2. Open Tools > RESLVD Easy Backup.
+2. Select **Easy Backup** near the top of the WordPress admin sidebar.
 3. Review the local backup path outside the public web root and save the settings.
 4. Click Create backup.
 5. Download the completed ZIP and keep an additional copy away from the web server.
@@ -71,7 +71,7 @@ Yes. RESLVD Easy Backup creates the backup locally on your server and does not r
 
 = Is this a manual backup plugin? =
 
-Yes. Backups are started manually from Tools > RESLVD Easy Backup. Scheduled or automatic backups are not included in the current version.
+Yes. Select **Easy Backup** in the WordPress admin sidebar and click **Create backup**. Scheduled or automatic backups are not included in the current version.
 
 = Can I download the backup to my computer? =
 
@@ -108,6 +108,10 @@ RESLVD Easy Backup processes website files and database contents locally on your
 The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
 
 == Changelog ==
+
+= 1.1.11 =
+* Moved Easy Backup to the top of the WordPress admin sidebar with quick links to backups, settings and the optional donation section.
+* Updated the plugin shortcut, email instructions and restore guide. Existing bookmarks to the Tools page still work.
 
 = 1.1.10 =
 * Updated the optional PayPal invitation and added a coffee icon.

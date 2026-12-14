@@ -22,6 +22,35 @@
     let running = false;
     let active = !!RESLVD_EASY_BACKUP.active;
 
+    // Keep section changes on this page so they never interrupt an active backup.
+    const menu = $('toplevel_page_reslvd-easy-backup');
+    if (menu) {
+        const links = menu.querySelectorAll('.wp-submenu a');
+        const sections = ['#rb-backups', '#rb-settings-panel', '#rb-support'];
+        links.forEach(function (link) {
+            const hash = link.classList.contains('wp-first-item') ? '#rb-backups' : link.hash;
+            if (!sections.includes(hash)) return;
+            link.setAttribute('href', hash);
+            link.addEventListener('click', function () {
+                const toggle = document.querySelector('#wpwrap.wp-responsive-open #wp-admin-bar-menu-toggle a');
+                if (toggle) toggle.click();
+            });
+        });
+        function highlightSection() {
+            const hash = sections.includes(window.location.hash) ? window.location.hash : '#rb-backups';
+            links.forEach(function (link) {
+                if (!sections.includes(link.hash)) return;
+                const selected = link.hash === hash;
+                link.parentElement.classList.toggle('current', selected);
+                link.classList.toggle('current', selected);
+                if (selected) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
+        window.addEventListener('hashchange', highlightSection);
+        highlightSection();
+    }
+
     function showNotice(text, type) {
         if (support && notice.nextElementSibling === support) storedBackup.after(support);
         notice.textContent = text;
