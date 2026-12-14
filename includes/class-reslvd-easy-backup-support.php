@@ -118,7 +118,6 @@ final class RESLVD_Easy_Backup_Support {
         if ( 'create' === $action ) {
             $payload['category'] = self::input( 'category' );
             $payload['subject'] = self::input( 'subject' );
-            $payload['ai'] = 'yes' === self::input( 'allow_ai' );
             if ( 'yes' === self::input( 'diagnostics' ) ) {
                 $payload['diagnostics'] = self::details();
             }
@@ -156,12 +155,12 @@ final class RESLVD_Easy_Backup_Support {
         return new WP_Error( 'support', 'Could not reach private support. Check My tickets before resending or contact hello@reslvd.com.' );
     }
 
-    private static function form( $ticket = array(), $consent = false ) {
+    private static function form( $ticket = array(), $action = '' ) {
         echo '<form method="post" action="' . esc_url( admin_url( 'admin.php?page=' . self::PAGE ) ) . '">';
         echo '<input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::PAGE ) ) . '">';
-        if ( $consent ) {
+        if ( 'list' === $action ) {
             echo '<label><input type="checkbox" name="connect" value="yes" required> ' . esc_html__( 'Connect to reslvd.com for this request', 'reslvd-easy-backup' ) . '</label> ';
-        } else {
+        } elseif ( 'create' !== $action ) {
             echo '<input type="hidden" name="connect" value="yes">';
         }
         if ( $ticket ) {
@@ -175,7 +174,7 @@ final class RESLVD_Easy_Backup_Support {
     }
 
     private static function compose() {
-        self::form( array(), true );
+        self::form( array(), 'create' );
         ?>
         <h2><?php esc_html_e( 'New ticket', 'reslvd-easy-backup' ); ?></h2>
         <p><label for="rb-topic"><?php esc_html_e( 'Topic', 'reslvd-easy-backup' ); ?></label><br>
@@ -190,14 +189,14 @@ final class RESLVD_Easy_Backup_Support {
         <textarea name="message" class="large-text" rows="5" maxlength="4000"><?php echo esc_textarea( self::input( 'message' ) ); ?></textarea></label><br>
         <?php esc_html_e( 'For a preset question, leave the subject and message blank. Otherwise describe what happened. Never include passwords, logs or private files.', 'reslvd-easy-backup' ); ?></p>
         <p><label><input type="checkbox" name="diagnostics" value="yes"> <?php esc_html_e( 'Include these system details', 'reslvd-easy-backup' ); ?> <code><?php echo esc_html( self::details() ); ?></code></label></p>
-        <p><label><input type="checkbox" name="allow_ai" value="yes"> <?php esc_html_e( 'Optional: allow RESLVD to use OpenAI to draft replies for this conversation, including future messages and any selected details. A person reviews AI replies before sending.', 'reslvd-easy-backup' ); ?></label></p>
+        <p><label><input type="checkbox" name="connect" value="yes" required> <?php esc_html_e( 'Send this ticket to RESLVD support.', 'reslvd-easy-backup' ); ?></label></p>
         <?php
         self::button( 'create', __( 'Send private ticket', 'reslvd-easy-backup' ), true );
         echo '</form>';
     }
 
     private static function conversation( $ticket ) {
-        $labels = array( 'customer' => 'You', 'support' => 'RESLVD', 'automatic' => 'RESLVD · Automatic FAQ' );
+        $labels = array( 'customer' => 'You', 'support' => 'RESLVD', 'automatic' => 'RESLVD · FAQ' );
         echo '<h2>' . esc_html( $ticket['subject'] ) . '</h2><p>#' . esc_html( $ticket['id'] ) . ' · ' . esc_html( $ticket['status'] ) . '</p>';
         foreach ( $ticket['messages'] as $message ) {
             echo '<div class="card"><strong>' . esc_html( $labels[ $message['author'] ] ?? 'RESLVD' ) . '</strong> · ' . esc_html( gmdate( 'Y-m-d H:i', (int) $message['created'] ) ) . ' UTC<p>' . nl2br( esc_html( $message['body'] ) ) . '</p></div>';
@@ -208,7 +207,7 @@ final class RESLVD_Easy_Backup_Support {
         } else {
             echo '<p><label>' . esc_html__( 'Reply', 'reslvd-easy-backup' ) . '<textarea name="message" class="large-text" rows="4" maxlength="4000"></textarea></label></p>';
             self::button( 'reply', __( 'Send reply', 'reslvd-easy-backup' ), true );
-            self::button( 'human', __( 'Request human support', 'reslvd-easy-backup' ) );
+            self::button( 'human', __( 'Contact the support team', 'reslvd-easy-backup' ) );
             self::button( 'resolve', __( 'Mark resolved', 'reslvd-easy-backup' ) );
         }
         self::button( 'read', __( 'Refresh', 'reslvd-easy-backup' ) );
@@ -224,10 +223,11 @@ final class RESLVD_Easy_Backup_Support {
         <div class="wrap" style="max-width:760px;overflow-wrap:anywhere">
         <h1><?php esc_html_e( 'Easy Backup · Support', 'reslvd-easy-backup' ); ?></h1>
         <p><?php esc_html_e( 'Private tickets are linked to this site and your WordPress account. Check My tickets here for replies.', 'reslvd-easy-backup' ); ?></p>
-        <p><?php esc_html_e( 'By submitting a form below you connect to reslvd.com and share the site URL, a pseudonymous account identifier and the submitted ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may receive automatic replies.', 'reslvd-easy-backup' ); ?>
-        <a href="https://reslvd.com/support/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support & privacy', 'reslvd-easy-backup' ); ?></a></p>
+        <p><?php esc_html_e( 'By submitting a form below you connect to reslvd.com and share the site URL, a pseudonymous account identifier and the submitted ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may receive a standard FAQ answer.', 'reslvd-easy-backup' ); ?></p>
+        <p><a href="https://reslvd.com/support/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support & privacy', 'reslvd-easy-backup' ); ?></a>
+        &middot; <a href="mailto:hello@reslvd.com">hello@reslvd.com</a></p>
         <?php
-        self::form( array(), true );
+        self::form( array(), 'list' );
         self::button( 'list', __( 'My tickets', 'reslvd-easy-backup' ) );
         echo ' <a class="button" href="' . esc_url( admin_url( 'admin.php?page=' . self::PAGE ) ) . '">' . esc_html__( 'New ticket', 'reslvd-easy-backup' ) . '</a></form><hr>';
         if ( is_wp_error( $data ) ) {
