@@ -8,6 +8,7 @@ final class RESLVD_Easy_Backup {
     const ACTIVE   = 'reslvd_easy_backup_active';
     const NONCE    = 'reslvd_easy_backup_admin';
     const PAGE     = 'reslvd-easy-backup';
+    const DONATE_URL = 'https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF';
 
     public static function init() {
         // Allow an interrupted backup from the previous branded release to be resumed.
@@ -67,7 +68,7 @@ final class RESLVD_Easy_Backup {
         return $links;
     }
 
-    /** Show the supplied brand mark and a link on this plugin's row only. */
+    /** Keep the website and donation links on this plugin's row only. */
     public static function plugin_row_meta( $links, $plugin_file ) {
         if ( plugin_basename( RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) !== $plugin_file ) {
             return $links;
@@ -76,6 +77,10 @@ final class RESLVD_Easy_Backup {
         $links[] = '<a class="reslvd-easy-backup-brand-meta" href="' . esc_url( 'https://reslvd.com' ) . '" target="_blank" rel="noopener noreferrer" aria-label="Visit RESLVD.com (opens in a new tab)">' .
             '<img src="' . esc_url( $logo_url ) . '" alt="RESLVD" width="91" height="14" loading="lazy" style="width:91px;height:auto;vertical-align:middle;margin-right:6px;" />' .
             esc_html__( 'Visit website', 'reslvd-easy-backup' ) . '</a>';
+        if ( current_user_can( 'manage_options' ) ) {
+            $links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&#9829;</span> <strong>' .
+                esc_html__( 'Donate via PayPal', 'reslvd-easy-backup' ) . '</strong></a>';
+        }
         return $links;
     }
 
@@ -1247,6 +1252,7 @@ final class RESLVD_Easy_Backup {
             <svg class="rb-glyphs" width="0" height="0" aria-hidden="true" focusable="false">
                 <defs>
                     <path id="rb-glyph-external" d="M5 19 19 5M6.5 5H19v12.5"></path>
+                    <path id="rb-glyph-heart" d="M12 20.5 3.8 12.3C-1.6 6.9 6.6-.9 12 5.6 17.4-.9 25.6 6.9 20.2 12.3Z"></path>
                     <path id="rb-glyph-backup" d="M3 11a9 9 0 1 1 2.2 7M3 5v6h6m.1 1.4 2.1 2.1 4.2-4.3"></path>
                     <path id="rb-glyph-archive" d="M3 6.5 12 2l9 4.5-9 4.6-9-4.6Zm0 5.3 9 4.6 9-4.6M3 17.2l9 4.6 9-4.6"></path>
                     <path id="rb-glyph-settings" d="M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
@@ -1340,6 +1346,18 @@ final class RESLVD_Easy_Backup {
                         <?php endif; ?>
                     </div>
                 </div>
+
+                <aside class="rb-support" id="rb-support" aria-labelledby="rb-support-heading">
+                    <div>
+                        <h2 id="rb-support-heading"><?php esc_html_e( 'Support Easy Backup', 'reslvd-easy-backup' ); ?></h2>
+                        <p><?php esc_html_e( 'Easy Backup is free. Your donation helps fund updates and compatibility testing.', 'reslvd-easy-backup' ); ?></p>
+                    </div>
+                    <a class="button rb-donate" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer">
+                        <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg>
+                        <?php esc_html_e( 'Donate via PayPal', 'reslvd-easy-backup' ); ?>
+                        <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
+                    </a>
+                </aside>
 
                 <div class="rb-card">
                     <div class="rb-card-top">

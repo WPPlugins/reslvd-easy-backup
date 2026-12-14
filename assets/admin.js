@@ -7,6 +7,8 @@
 
     const $ = (id) => document.getElementById(id);
     const notice = $('rb-notice');
+    const support = $('rb-support');
+    const storedBackup = $('rb-history').closest('.rb-card');
     const start = $('rb-start');
     const resume = $('rb-resume');
     const cancel = $('rb-cancel');
@@ -21,6 +23,7 @@
     let active = !!RESLVD_EASY_BACKUP.active;
 
     function showNotice(text, type) {
+        if (support && notice.nextElementSibling === support) storedBackup.after(support);
         notice.textContent = text;
         notice.className = 'rb-notice ' + (type === 'error' ? 'rb-error' : 'rb-success');
         notice.hidden = !text;
@@ -90,6 +93,8 @@
             text.appendChild(detail);
         }
         notice.append(icon, text);
+        // Move the existing link below the finished backup, outside the live region.
+        if (support) notice.after(support);
     }
 
     function controls() {

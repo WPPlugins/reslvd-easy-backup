@@ -4,7 +4,7 @@ Manual backups for **single WordPress installations**. No Bash, no `mysqldump`, 
 
 ## Installation
 
-1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup.1.1.8.zip`.
+1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup.1.1.9.zip`.
 2. Activate the plugin and open **Tools → RESLVD Easy Backup**.
 3. Review the suggested backup folder. It must be **outside the public web root** and writable by PHP. If WordPress cannot create the folder automatically, enter a suitable absolute server path and click **Save settings**.
 4. Optionally choose whether only the WordPress table prefix or all tables in the database should be exported, and adjust the notification email address. By default, RESLVD Easy Backup uses your WordPress administrator email. Notifications can be turned off in Settings.
@@ -51,6 +51,10 @@ A WordPress database may change while the multi-step backup is running. The expo
 - Archive data is written in chunks. If the network connection is lost, resumable jobs can be continued. If the plugin detects an incomplete write operation, the partial backup is discarded.
 - Disk usage is approximately the size of the uncompressed WordPress files **plus** the SQL backup and temporary archive data. Because file payloads are not compressed inside the ZIP archive, enough free space should be available.
 - Success and error notifications use `wp_mail()`. Use the **Send test email** button to check whether WordPress accepts a message. A successful result does not guarantee inbox delivery; configure a reliable SMTP transport and check spam filtering if mail is missing.
+
+## Support Easy Backup
+
+If Easy Backup has helped you, [donate via PayPal](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF) to support development. You choose the amount. All features are free.
 
 ## License
 
