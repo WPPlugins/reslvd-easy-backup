@@ -9,7 +9,6 @@ final class RESLVD_Easy_Backup {
     const NONCE    = 'reslvd_easy_backup_admin';
     const PAGE     = 'reslvd-easy-backup';
     const ADMIN_PAGE = 'admin.php?page=' . self::PAGE;
-    const REVIEW_DISMISSED = 'reslvd_easy_backup_review_dismissed';
     const DONATE_URL = 'https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF';
 
     private static $page_hook;
@@ -34,7 +33,6 @@ final class RESLVD_Easy_Backup {
         add_action( 'wp_ajax_reslvd_easy_backup_cancel', array( __CLASS__, 'ajax_cancel' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_delete', array( __CLASS__, 'ajax_delete' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_test_email', array( __CLASS__, 'ajax_test_email' ) );
-        add_action( 'wp_ajax_reslvd_easy_backup_dismiss_review', array( __CLASS__, 'ajax_dismiss_review' ) );
         add_action( 'admin_post_reslvd_easy_backup_download', array( __CLASS__, 'download' ) );
     }
 
@@ -141,16 +139,6 @@ final class RESLVD_Easy_Backup {
         if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
             wp_send_json_error( array( 'message' => 'Your security token is no longer valid. Please reload the page.' ), 403 );
         }
-    }
-
-    public static function ajax_dismiss_review() {
-        self::authorize_ajax();
-        $user_id = get_current_user_id();
-        // A second open tab may already have saved the same preference.
-        if ( ! update_user_meta( $user_id, self::REVIEW_DISMISSED, '1' ) && ! get_user_meta( $user_id, self::REVIEW_DISMISSED, true ) ) {
-            wp_send_json_error( array( 'message' => __( 'Could not hide the review invitation. Please try again.', 'reslvd-easy-backup' ) ), 500 );
-        }
-        wp_send_json_success();
     }
 
     private static function ensure_compatible() {
@@ -1273,9 +1261,6 @@ final class RESLVD_Easy_Backup {
     }
 
     private static function review_invitation() {
-        if ( get_user_meta( get_current_user_id(), self::REVIEW_DISMISSED, true ) ) {
-            return;
-        }
         ?>
         <aside class="rb-review" id="rb-review" aria-labelledby="rb-review-heading">
             <svg class="rb-review-star" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -1288,17 +1273,12 @@ final class RESLVD_Easy_Backup {
             <div class="rb-review-copy">
                 <h2 id="rb-review-heading"><?php esc_html_e( 'How’s Easy Backup working for you?', 'reslvd-easy-backup' ); ?></h2>
                 <p><?php esc_html_e( 'Your honest review on WordPress.org helps others discover this free plugin and helps us improve it. Thank you!', 'reslvd-easy-backup' ); ?></p>
-                <p id="rb-review-error" role="alert" hidden></p>
             </div>
             <a class="button rb-review-link" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/' ); ?>" target="_blank" rel="noopener noreferrer">
                 <?php esc_html_e( 'Write a review', 'reslvd-easy-backup' ); ?>
                 <span class="screen-reader-text"><?php esc_html_e( 'on WordPress.org (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
                 <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
             </a>
-            <button type="button" id="rb-dismiss-review" title="<?php esc_attr_e( 'Hide this invitation permanently', 'reslvd-easy-backup' ); ?>">
-                <span class="screen-reader-text"><?php esc_html_e( 'Hide this review invitation permanently for my account', 'reslvd-easy-backup' ); ?></span>
-                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg>
-            </button>
         </aside>
         <?php
     }
@@ -1360,6 +1340,8 @@ final class RESLVD_Easy_Backup {
                     <div class="notice notice-warning inline"><p><?php echo esc_html( $error ); ?></p></div>
                 <?php endif; ?>
 
+                <?php self::review_invitation(); ?>
+
                 <div class="rb-card rb-primary" id="rb-backups" tabindex="-1">
                     <div class="rb-card-top">
                         <div>
@@ -1390,8 +1372,6 @@ final class RESLVD_Easy_Backup {
                     </div>
                     <p class="rb-small">Please keep this page open while the backup is running. If the connection is interrupted, you can return and continue later. To keep the backup consistent, avoid updating the website while a backup is in progress.</p>
                 </div>
-
-                <?php self::review_invitation(); ?>
 
                 <div class="rb-card">
                     <div class="rb-card-top">

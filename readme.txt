@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.13
+Stable tag: 1.1.14
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,11 +105,14 @@ No backup data or telemetry is transmitted to a third party by RESLVD Easy Backu
 
 RESLVD Easy Backup processes website files and database contents locally on your server. It does not send backups, usage data or telemetry to third-party services. If email notifications are enabled, WordPress sends an email containing your site address and backup status to the address you configure using your site's own mail transport. Backups can contain personal data and credentials; protect and store them accordingly.
 
-The optional review link opens WordPress.org in a new tab. If you dismiss the invitation, the plugin saves that preference in your WordPress user profile.
+The optional review link opens WordPress.org in a new tab. The plugin does not track clicks or send backup details to WordPress.org.
 
 The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
 
 == Changelog ==
+
+= 1.1.14 =
+* The WordPress.org review link now stays near the top of the Easy Backup page, even if you previously dismissed the invitation. Backup downloads and status messages appear above it.
 
 = 1.1.13 =
 * Added an optional invitation to review Easy Backup on WordPress.org. Each administrator can hide it permanently on the backup page.

@@ -7,9 +7,6 @@
 
     const $ = (id) => document.getElementById(id);
     const notice = $('rb-notice');
-    const review = $('rb-review');
-    const support = $('rb-support');
-    const storedBackup = $('rb-history').closest('.rb-card');
     const start = $('rb-start');
     const resume = $('rb-resume');
     const cancel = $('rb-cancel');
@@ -53,8 +50,6 @@
     }
 
     function showNotice(text, type) {
-        if (review && notice.nextElementSibling === review) $('rb-backups').after(review);
-        if (support && notice.nextElementSibling === support) storedBackup.after(support);
         notice.textContent = text;
         notice.className = 'rb-notice ' + (type === 'error' ? 'rb-error' : 'rb-success');
         notice.hidden = !text;
@@ -124,9 +119,6 @@
             text.appendChild(detail);
         }
         notice.append(icon, text);
-        // Feature just one invitation below the download, outside the live region.
-        const invitation = $('rb-review') || support;
-        if (invitation) notice.after(invitation);
     }
 
     function controls() {
@@ -234,26 +226,6 @@
             running = false;
             controls();
         }
-    }
-
-    if (review) {
-        const dismiss = $('rb-dismiss-review');
-        const error = $('rb-review-error');
-        dismiss.addEventListener('click', async function () {
-            dismiss.disabled = true;
-            error.hidden = true;
-            try {
-                await request('dismiss_review');
-                if (document.activeElement === document.body || review.contains(document.activeElement)) {
-                    (notice.querySelector('.rb-cta-download') || $('rb-backups')).focus({ preventScroll: true });
-                }
-                review.remove();
-            } catch (e) {
-                dismiss.disabled = false;
-                error.textContent = e.message || RESLVD_EASY_BACKUP.strings.network;
-                error.hidden = false;
-            }
-        });
     }
 
     start.addEventListener('click', async function () {
