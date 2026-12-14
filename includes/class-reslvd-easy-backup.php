@@ -1300,8 +1300,12 @@ final class RESLVD_Easy_Backup {
                             <img src="<?php echo esc_url( plugins_url( 'assets/reslvd-logo.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="RESLVD" width="255" height="37" />
                             <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
                         </a>
-                        <h1><span class="screen-reader-text">RESLVD </span><img src="<?php echo esc_url( plugins_url( 'assets/easy-backup.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="Easy Backup" width="353" height="63" /></h1>
-                        <p>Manual backup <span aria-hidden="true">·</span> Free version <?php echo esc_html( RESLVD_EASY_BACKUP_VERSION ); ?></p>
+                        <h1>
+                            <span class="screen-reader-text">RESLVD </span>
+                            <img src="<?php echo esc_url( plugins_url( 'assets/easy-backup.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="Easy Backup" width="353" height="63" />
+                            <span class="rb-edition"><?php esc_html_e( 'FREE VERSION', 'reslvd-easy-backup' ); ?></span>
+                        </h1>
+                        <p>Manual backup <span aria-hidden="true">·</span> v<?php echo esc_html( RESLVD_EASY_BACKUP_VERSION ); ?></p>
                     </div>
                     <div class="rb-art" aria-hidden="true">
                         <img src="<?php echo esc_url( plugins_url( 'assets/backup.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="" width="360" height="220" />

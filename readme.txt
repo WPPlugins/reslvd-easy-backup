@@ -5,15 +5,15 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.11
+Stable tag: 1.1.12
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manual WordPress backup for files and database. Create local downloadable ZIP backups with no cloud account or external service.
+FREE VERSION — Back up your WordPress files and database to a downloadable ZIP on your own server. No cloud account or external service required.
 
 == Description ==
 
-**A simple manual WordPress backup plugin for files and database — local, downloadable and cloud-free.**
+**FREE VERSION** — Create manual backups of your WordPress files and database, stored locally and ready to download.
 
 RESLVD Easy Backup creates an on-demand backup of your WordPress files and database directly from wp-admin. With a few clicks, it builds a downloadable ZIP archive containing your site files and a gzip-compressed SQL database backup.
 
@@ -108,6 +108,9 @@ RESLVD Easy Backup processes website files and database contents locally on your
 The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
 
 == Changelog ==
+
+= 1.1.12 =
+* Added a prominent FREE VERSION label to the Easy Backup heading and plugin descriptions.
 
 = 1.1.11 =
 * Moved Easy Backup to the top of the WordPress admin sidebar with quick links to backups, settings and the optional donation section.
