@@ -4,7 +4,7 @@ Manual backups for **single WordPress installations**. No Bash, no `mysqldump`, 
 
 ## Installation
 
-1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup.1.1.14.zip`.
+1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup.1.1.15.zip`.
 2. Activate the plugin and select **Easy Backup** near the top of the WordPress admin sidebar.
 3. Review the suggested backup folder. It must be **outside the public web root** and writable by PHP. If WordPress cannot create the folder automatically, enter a suitable absolute server path and click **Save settings**.
 4. Optionally choose whether only the WordPress table prefix or all tables in the database should be exported, and adjust the notification email address. By default, RESLVD Easy Backup uses your WordPress administrator email. Notifications can be turned off in Settings.
@@ -52,13 +52,19 @@ A WordPress database may change while the multi-step backup is running. The expo
 - Disk usage is approximately the size of the uncompressed WordPress files **plus** the SQL backup and temporary archive data. Because file payloads are not compressed inside the ZIP archive, enough free space should be available.
 - Success and error notifications use `wp_mail()`. Use the **Send test email** button to check whether WordPress accepts a message. A successful result does not guarantee inbox delivery; configure a reliable SMTP transport and check spam filtering if mail is missing.
 
+## Private support
+
+Backups run locally without a support connection. To contact RESLVD over HTTPS, open **Easy Backup → Support**. Submitting a support form sends the site URL, a pseudonymous administrator ID and the request details to RESLVD. The plugin does not attach backups or logs. Never paste passwords or other secrets into a ticket.
+
+System details and AI assistance are optional and separate. If you allow AI assistance for a ticket, RESLVD may send filtered messages, including future replies, and any selected system details to OpenAI to draft a response for human review. See [Support and privacy](https://reslvd.com/support/).
+
 ## Support Easy Backup
 
 **[Buy me a coffee, or two!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Thank you very much ♥
 
 ## License
 
-GPL-2.0-or-later. No telemetry and no data is sent to external services by this plugin.
+GPL-2.0-or-later. See [LICENSE.txt](../LICENSE.txt).
 
 ## Plugin Check and plugin directory name
 

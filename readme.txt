@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.14
+Stable tag: 1.1.15
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,7 +99,7 @@ The ZIP file contains `site/`, `database.sql.gz` and `manifest.json`. A step-by-
 
 = Does it send data anywhere? =
 
-No backup data or telemetry is transmitted to a third party by RESLVD Easy Backup. If you enable notifications, WordPress sends status emails through the site's configured email transport. A test email option is available; a successful send result does not guarantee inbox delivery.
+Backups stay on your server and the plugin sends no telemetry. If you enable notifications, WordPress sends status emails through your site's email service. A successful test email does not guarantee inbox delivery. Submitting a private support form sends the request to RESLVD. See External services below for details.
 
 == Privacy ==
 
@@ -109,7 +109,17 @@ The optional review link opens WordPress.org in a new tab. The plugin does not t
 
 The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
 
+== External services ==
+
+Private support is optional and requires HTTPS. In Easy Backup → Support, submitting a form connects to [RESLVD support](https://reslvd.com/support/). RESLVD receives the site URL, a pseudonymous administrator identifier and the submitted ticket data, then verifies the request over HTTPS using admin-ajax.php. You can choose to include the plugin, WordPress and PHP versions and zlib availability. No backup or log is attached. Return to My tickets for replies. [Public support on WordPress.org](https://wordpress.org/support/plugin/reslvd-easy-backup/) is also available.
+
+If you separately opt in to AI assistance for a ticket, RESLVD may send filtered messages, including future replies, and any selected system details to the OpenAI API to draft a response for human review. [OpenAI privacy](https://openai.com/policies/privacy-policy/) · [OpenAI terms](https://openai.com/policies/terms-of-use/) · [RESLVD support terms and privacy](https://reslvd.com/support/).
+
 == Changelog ==
+
+= 1.1.15 =
+* Added optional private support tickets for administrators under Easy Backup → Support.
+* Included the full GPLv2 text and clarified how to identify official releases. The license remains GPL-2.0-or-later.
 
 = 1.1.14 =
 * The WordPress.org review link now stays near the top of the Easy Backup page, even if you previously dismissed the invitation. Backup downloads and status messages appear above it.
