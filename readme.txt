@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.9
+Stable tag: 1.1.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ RESLVD Easy Backup creates an on-demand backup of your WordPress files and datab
 
 Backups stay on your own server until you download or replace them. RESLVD Easy Backup does not require a cloud account, external backup service, cron job, shell access or command-line tools, and it does not transmit backup data or telemetry to third parties.
 
-**Support Easy Backup** — If this plugin saves you time, [donate via PayPal](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF) to help fund updates and compatibility testing. All features are free.
+**[Buy me a coffee, or two!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Thank you very much ♥
 
 = Manual WordPress backup in a few clicks =
 
@@ -108,6 +108,9 @@ RESLVD Easy Backup processes website files and database contents locally on your
 The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
 
 == Changelog ==
+
+= 1.1.10 =
+* Updated the optional PayPal invitation and added a coffee icon.
 
 = 1.1.9 =
 * Added optional PayPal donation links to the backup page and the Installed Plugins list. All backup features remain free.

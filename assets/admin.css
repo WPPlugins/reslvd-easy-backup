@@ -191,7 +191,16 @@
 }
 .reslvd-easy-backup .button.rb-donate:hover:not(:disabled),
 .reslvd-easy-backup .button.rb-donate:focus { background: var(--eb-hover); color: white; border-color: transparent; }
-.reslvd-easy-backup .rb-donate .rb-icon:first-child { fill: currentColor; }
+.reslvd-easy-backup .rb-support p .rb-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -.14em;
+    margin-left: 2px;
+    color: var(--eb-magenta);
+    fill: currentColor;
+}
+.reslvd-easy-backup .rb-donate .rb-icon:first-child { width: 19px; height: 19px; }
 .reslvd-easy-backup .rb-donate .rb-icon:last-child { width: 14px; height: 14px; }
 
 .reslvd-easy-backup .rb-field { margin: 0 0 22px; min-width: 0; }
