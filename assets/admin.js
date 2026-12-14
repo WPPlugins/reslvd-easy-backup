@@ -20,11 +20,89 @@
     let running = false;
     let active = !!RESLVD_EASY_BACKUP.active;
 
+    const pro = $('rb-pro');
+    const compare = $('rb-pro-toggle');
+    const again = $('rb-pro-again');
+    let dismissed = false;
+
+    function toggleComparison(expanded) {
+        $('rb-pro-details').hidden = !expanded;
+        compare.setAttribute('aria-expanded', String(expanded));
+        $('rb-pro-show-label').hidden = expanded;
+        $('rb-pro-hide-label').hidden = !expanded;
+    }
+
+    function updateSuggestion() {
+        if (!pro || window.location.hash === '#rb-pro') return;
+        const hasBackup = !!$('rb-history').querySelector('.rb-history-item');
+        pro.hidden = dismissed || !hasBackup;
+        again.hidden = !dismissed;
+        if (pro.hidden) toggleComparison(false);
+    }
+
+    function explorePro() {
+        if (window.location.hash !== '#rb-pro') return;
+        pro.hidden = false;
+        again.hidden = true;
+        toggleComparison(true);
+        compare.focus({ preventScroll: true });
+        pro.scrollIntoView({ block: 'start' });
+    }
+
+    if (pro) {
+        // Keep the preference local to this WordPress installation and administrator.
+        const key = 'reslvd-easy-backup:hide-pro:' + window.location.pathname + ':' + pro.dataset.user;
+        try {
+            dismissed = window.localStorage.getItem(key) === '1';
+        } catch (e) {
+            // Private browsing may block access to local storage.
+        }
+        const headers = pro.querySelectorAll('thead th');
+        pro.querySelectorAll('td').forEach(function (cell) {
+            cell.dataset.edition = headers[cell.cellIndex].textContent;
+        });
+        compare.addEventListener('click', function () {
+            const expand = $('rb-pro-details').hidden;
+            toggleComparison(expand);
+            if (expand) pro.scrollIntoView({ block: 'nearest' });
+        });
+        $('rb-pro-dismiss').addEventListener('click', function () {
+            dismissed = true;
+            try {
+                window.localStorage.setItem(key, '1');
+            } catch (e) {
+                // The banner can still be dismissed for this page view.
+            }
+            if (window.location.hash === '#rb-pro') {
+                window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+                highlightSection();
+            }
+            updateSuggestion();
+            again.focus();
+        });
+        window.addEventListener('hashchange', explorePro);
+        updateSuggestion();
+        explorePro();
+    }
+
     // Keep section changes on this page so they never interrupt an active backup.
     const menu = $('toplevel_page_reslvd-easy-backup');
+    const sections = ['#rb-backups', '#rb-settings-panel', '#rb-support'];
+    if (pro) sections.push('#rb-pro');
+    function highlightSection() {
+        if (!menu) return;
+        const hash = sections.includes(window.location.hash) ? window.location.hash : '#rb-backups';
+        menu.querySelectorAll('.wp-submenu a').forEach(function (link) {
+            if (!sections.includes(link.hash)) return;
+            const selected = link.hash === hash;
+            link.parentElement.classList.toggle('current', selected);
+            link.classList.toggle('current', selected);
+            if (selected) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    }
     if (menu) {
         const links = menu.querySelectorAll('.wp-submenu a');
-        const sections = ['#rb-backups', '#rb-settings-panel', '#rb-support'];
         links.forEach(function (link) {
             const hash = link.classList.contains('wp-first-item') ? '#rb-backups' : link.hash;
             if (!sections.includes(hash)) return;
@@ -34,19 +112,14 @@
                 if (toggle) toggle.click();
             });
         });
-        function highlightSection() {
-            const hash = sections.includes(window.location.hash) ? window.location.hash : '#rb-backups';
-            links.forEach(function (link) {
-                if (!sections.includes(link.hash)) return;
-                const selected = link.hash === hash;
-                link.parentElement.classList.toggle('current', selected);
-                link.classList.toggle('current', selected);
-                if (selected) link.setAttribute('aria-current', 'location');
-                else link.removeAttribute('aria-current');
-            });
-        }
         window.addEventListener('hashchange', highlightSection);
         highlightSection();
+    }
+    if (pro) {
+        // Clicking a link to the current fragment does not trigger hashchange.
+        document.querySelectorAll('a[href="#rb-pro"]').forEach(function (link) {
+            link.addEventListener('click', explorePro);
+        });
     }
 
     function showNotice(text, type) {
@@ -178,6 +251,7 @@
             empty.className = 'rb-empty';
             empty.textContent = 'No backup is available yet.';
             node.appendChild(empty);
+            updateSuggestion();
             return;
         }
         items.forEach(function (item) {
@@ -201,6 +275,7 @@
             row.append(detail, actions);
             node.appendChild(row);
         });
+        updateSuggestion();
     }
 
     async function continueBackup() {

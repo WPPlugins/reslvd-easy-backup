@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.16
+Stable tag: 1.1.17
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,11 +13,11 @@ FREE VERSION — Back up your WordPress files and database to a downloadable ZIP
 
 == Description ==
 
-**FREE VERSION** — Create manual backups of your WordPress files and database, stored locally and ready to download.
+**FREE VERSION** — Before you update WordPress, a theme or a plugin, download a copy of your site files and database in one ZIP.
 
-RESLVD Easy Backup creates an on-demand backup of your WordPress files and database directly from wp-admin. With a few clicks, it builds a downloadable ZIP archive containing your site files and a gzip-compressed SQL database backup.
+Open **Easy Backup** in your WordPress dashboard and click **Create backup**. Follow the progress on screen, then click **Download ZIP** to save the archive to your computer. It includes your site files and a gzip-compressed SQL export of your database.
 
-Backups stay on your own server until you download or replace them. RESLVD Easy Backup does not require a cloud account, external backup service, cron job, shell access or command-line tools, and it does not transmit backup data or telemetry to third parties.
+RESLVD Easy Backup keeps the latest completed backup on your server even after you download it. You can create backups without a cloud account, a cron job or shell access. The plugin sends no backup data or telemetry to third parties.
 
 **[Buy me a coffee, or two!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Thank you very much ♥
 
@@ -47,9 +47,13 @@ Only the latest successfully completed backup is retained. The previous complete
 
 The backup process is split across small admin requests instead of relying on a long-running shell command. RESLVD Easy Backup automatically detects the WordPress path, database and table prefix. Website files are stored in the ZIP archive without additional compression, while the SQL dump is gzip-compressed.
 
-= Current limitations =
+= Free version limitations =
 
-RESLVD Easy Backup currently focuses on manual backups. It does not include scheduled or automatic backups, one-click restore, cloud storage integration or WordPress multisite support. Symbolic links and database views inside the selected scope cause a clear error instead of silently creating an incomplete backup.
+The free version focuses on manual backups. It does not include scheduled or automatic backups, one-click restore, cloud storage integration or WordPress multisite support. Symbolic links and database views inside the selected scope cause a clear error instead of silently creating an incomplete backup.
+
+= Explore Easy Backup Pro =
+
+Need scheduled backups or a longer history? Easy Backup Pro is a separate plugin with incremental file backups, up to 90 local restore points, encrypted copies on your own storage and test restores. Open **Easy Backup → Explore Pro** to compare the editions. All free features remain available without a purchase.
 
 == Installation ==
 
@@ -58,6 +62,13 @@ RESLVD Easy Backup currently focuses on manual backups. It does not include sche
 3. Review the local backup path outside the public web root and save the settings.
 4. Click Create backup.
 5. Download the completed ZIP and keep an additional copy away from the web server.
+
+== Screenshots ==
+
+1. Start a manual backup and download the latest ZIP from your WordPress dashboard.
+2. Follow the progress bar as Easy Backup prepares the database export.
+3. Choose a private backup folder, select which tables to include and set up optional email notifications.
+4. Check the date and size of your latest backup and download the ZIP on mobile.
 
 == FAQ ==
 
@@ -109,6 +120,8 @@ The optional review link opens WordPress.org in a new tab. The plugin does not t
 
 The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
 
+The Free and Pro comparison runs locally. If you dismiss the suggestion, your browser remembers that choice for your administrator account on this site. Selecting Ask about Pro opens your email application with a subject line and no site or backup data.
+
 == External services ==
 
 Private support is optional and requires HTTPS. In Easy Backup → Support, submitting a form connects to [RESLVD support](https://reslvd.com/support/). RESLVD receives the site URL, a pseudonymous administrator identifier and the submitted ticket data, then verifies the request over HTTPS using admin-ajax.php. You can choose to include the plugin, WordPress and PHP versions and zlib availability. No backup or log is attached. Return to My tickets for replies. [Public support on WordPress.org](https://wordpress.org/support/plugin/reslvd-easy-backup/) is also available.
@@ -116,6 +129,10 @@ Private support is optional and requires HTTPS. In Easy Backup → Support, subm
 You can also email hello@reslvd.com. [RESLVD support terms and privacy](https://reslvd.com/support/).
 
 == Changelog ==
+
+= 1.1.17 =
+* Added an optional Free and Pro comparison under Easy Backup → Explore Pro and a dismissible suggestion below completed backups.
+* Moved the review and donation links into a compact row below the backup history.
 
 = 1.1.16 =
 * Simplified the private ticket form and added a direct email link to the support page. System details remain optional.

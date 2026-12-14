@@ -50,10 +50,17 @@ final class RESLVD_Easy_Backup {
         );
         add_action( 'load-' . self::$page_hook, array( __CLASS__, 'redirect_legacy_page' ) );
 
-        // Both shortcuts point to sections on the same page, including during a running backup.
+        // Keep section shortcuts on the same page during a running backup.
         add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Backups', 'reslvd-easy-backup' ), 'manage_options', self::PAGE );
         add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Settings', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-settings-panel' );
+        if ( self::show_pro_comparison() ) {
+            add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Explore Pro', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-pro' );
+        }
         add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Buy me a coffee', 'reslvd-easy-backup' ) . ' &#9829;', 'manage_options', self::ADMIN_PAGE . '#rb-support' );
+    }
+
+    private static function show_pro_comparison() {
+        return ! defined( 'REB_PRO_VERSION' );
     }
 
     /** Keep bookmarks to the former Tools page working without a second menu entry. */
@@ -91,6 +98,9 @@ final class RESLVD_Easy_Backup {
     /** A shortcut under Plugins > Installed Plugins. */
     public static function plugin_action_links( $links ) {
         if ( current_user_can( 'manage_options' ) ) {
+            if ( self::show_pro_comparison() ) {
+                array_unshift( $links, '<a href="' . esc_url( admin_url( self::ADMIN_PAGE . '#rb-pro' ) ) . '"><strong>' . esc_html__( 'Upgrade to Pro', 'reslvd-easy-backup' ) . '</strong></a>' );
+            }
             array_unshift( $links, '<a href="' . esc_url( admin_url( self::ADMIN_PAGE ) ) . '">' . esc_html__( 'Open RESLVD Easy Backup', 'reslvd-easy-backup' ) . '</a>' );
         }
         return $links;
@@ -1260,26 +1270,29 @@ final class RESLVD_Easy_Backup {
         }
     }
 
-    private static function review_invitation() {
+    private static function community_links() {
         ?>
-        <aside class="rb-review" id="rb-review" aria-labelledby="rb-review-heading">
-            <svg class="rb-review-star" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                <path fill="#f7a624" d="M26 13q2-5 6-1l9 12 14 1q6 0 3 6L48 43l2 14q0 6-6 4L30 55l-13 6q-6 2-5-4l2-14L4 31q-3-5 3-6l14-2Z"/>
-                <path fill="#ffce46" stroke="#ba601c" stroke-width="1.6" d="M26 9q2-5 6-1l9 12 14 1q6 0 3 6L48 39l2 14q0 6-6 4L30 51l-13 6q-6 2-5-4l2-14L4 27q-3-5 3-6l14-2Z"/>
-                <path fill="none" stroke="#fff4be" stroke-width="3" stroke-linecap="round" d="m10 26 13-2 5-10"/>
-                <path fill="none" stroke="#482458" stroke-width="2.7" stroke-linecap="round" d="M24 31v2m13-2v2m-11 5q4.5 6 9 0"/>
-                <path fill="currentColor" d="M50 0q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8ZM9 6q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Zm50 31q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z"/>
-            </svg>
-            <div class="rb-review-copy">
-                <h2 id="rb-review-heading"><?php esc_html_e( 'How’s Easy Backup working for you?', 'reslvd-easy-backup' ); ?></h2>
-                <p><?php esc_html_e( 'Your honest review on WordPress.org helps others discover this free plugin and helps us improve it. Thank you!', 'reslvd-easy-backup' ); ?></p>
-            </div>
-            <a class="button rb-review-link" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/' ); ?>" target="_blank" rel="noopener noreferrer">
+        <div class="rb-community">
+            <a class="rb-review-link" id="rb-review" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/' ); ?>" target="_blank" rel="noopener noreferrer">
+                <svg class="rb-review-star" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                    <path fill="#f7a624" d="M26 13q2-5 6-1l9 12 14 1q6 0 3 6L48 43l2 14q0 6-6 4L30 55l-13 6q-6 2-5-4l2-14L4 31q-3-5 3-6l14-2Z"/>
+                    <path fill="#ffce46" stroke="#ba601c" stroke-width="1.6" d="M26 9q2-5 6-1l9 12 14 1q6 0 3 6L48 39l2 14q0 6-6 4L30 51l-13 6q-6 2-5-4l2-14L4 27q-3-5 3-6l14-2Z"/>
+                    <path fill="none" stroke="#fff4be" stroke-width="3" stroke-linecap="round" d="m10 26 13-2 5-10"/>
+                    <path fill="none" stroke="#482458" stroke-width="2.7" stroke-linecap="round" d="M24 31v2m13-2v2m-11 5q4.5 6 9 0"/>
+                    <path fill="currentColor" d="M50 0q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8ZM9 6q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Zm50 31q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z"/>
+                </svg>
                 <?php esc_html_e( 'Write a review', 'reslvd-easy-backup' ); ?>
                 <span class="screen-reader-text"><?php esc_html_e( 'on WordPress.org (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
-                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
             </a>
-        </aside>
+            <a class="rb-donate" id="rb-support" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer" title="<?php esc_attr_e( 'Donate via PayPal', 'reslvd-easy-backup' ); ?>">
+                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-coffee"></use></svg>
+                <span><?php esc_html_e( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ); ?> <?php esc_html_e( 'Thank you very much', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></span>
+                <span class="screen-reader-text"><?php esc_html_e( 'Donate via PayPal (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
+            </a>
+            <?php if ( self::show_pro_comparison() ) : ?>
+                <a class="rb-pro-link" id="rb-pro-again" href="#rb-pro" hidden><?php esc_html_e( 'Compare Free & Pro', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
+            <?php endif; ?>
+        </div>
         <?php
     }
 
@@ -1340,8 +1353,6 @@ final class RESLVD_Easy_Backup {
                     <div class="notice notice-warning inline"><p><?php echo esc_html( $error ); ?></p></div>
                 <?php endif; ?>
 
-                <?php self::review_invitation(); ?>
-
                 <div class="rb-card rb-primary" id="rb-backups" tabindex="-1">
                     <div class="rb-card-top">
                         <div>
@@ -1377,7 +1388,7 @@ final class RESLVD_Easy_Backup {
                     <div class="rb-card-top">
                         <div>
                             <h2>Stored backup</h2>
-                            <p>Only fully completed backups are listed here.</p>
+                            <p><?php esc_html_e( 'Free keeps your latest completed backup on this server.', 'reslvd-easy-backup' ); ?></p>
                         </div>
                         <div class="rb-card-count">
                             <span class="rb-count" id="rb-count"><?php echo esc_html( count( $history ) ); ?></span>
@@ -1406,17 +1417,12 @@ final class RESLVD_Easy_Backup {
                     </div>
                 </div>
 
-                <aside class="rb-support" id="rb-support" tabindex="-1" aria-labelledby="rb-support-heading">
-                    <div>
-                        <h2 id="rb-support-heading"><?php esc_html_e( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ); ?></h2>
-                        <p><?php esc_html_e( 'Thank you very much', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
-                    </div>
-                    <a class="button rb-donate" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer">
-                        <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-coffee"></use></svg>
-                        <?php esc_html_e( 'Donate via PayPal', 'reslvd-easy-backup' ); ?>
-                        <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
-                    </a>
-                </aside>
+                <?php
+                if ( self::show_pro_comparison() ) {
+                    require RESLVD_EASY_BACKUP_DIR . 'includes/pro-comparison.php';
+                }
+                self::community_links();
+                ?>
 
                 <div class="rb-card" id="rb-settings-panel" tabindex="-1">
                     <div class="rb-card-top">
@@ -1456,7 +1462,15 @@ final class RESLVD_Easy_Backup {
                             <div><span>WordPress path</span><code><?php echo esc_html( self::root() ); ?></code></div>
                             <div><span>Database</span><code><?php echo esc_html( DB_NAME ); ?> / <?php echo esc_html( $wpdb->prefix ); ?></code></div>
                             <div><span>PHP</span><code><?php echo esc_html( PHP_VERSION ); ?> / <?php echo PHP_INT_SIZE >= 8 ? '64-bit' : '32-bit'; ?></code></div>
-                            <div><span>Storage policy</span><code>One completed backup maximum</code></div>
+                            <div>
+                                <span>Storage policy</span>
+                                <div>
+                                    <code>One completed backup maximum</code>
+                                    <?php if ( self::show_pro_comparison() ) : ?>
+                                        <a class="rb-pro-link" href="#rb-pro"><?php esc_html_e( 'Explore Pro for up to 90 restore points', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </div>
                         <div class="rb-setting-actions">
                             <button class="button button-secondary" type="submit" id="rb-save">Save settings</button>

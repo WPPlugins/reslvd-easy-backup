@@ -187,71 +187,182 @@
 .reslvd-easy-backup .rb-history-item strong { display: block; margin-bottom: 4px; }
 .reslvd-easy-backup .rb-history-item span { display: block; font-size: 13px; color: var(--eb-muted); }
 
-.reslvd-easy-backup .rb-review {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 18px;
-    margin: 24px 32px 0;
-    padding: 20px 22px;
-    border: 1px solid #f3c77a;
-    border-radius: 14px;
-    background: linear-gradient(110deg, #ffefbb, #fff7e8 40%, #ffebed);
-    text-wrap: balance;
+/* Optional comparison, confined to the Easy Backup screen. */
+.reslvd-easy-backup .rb-pro {
+    margin: 0 32px 26px;
+    scroll-margin-top: 64px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 0 0 1px #dfdced;
+    container-type: inline-size;
 }
-.reslvd-easy-backup .rb-review-star { width: 60px; height: 60px; color: var(--eb-violet); }
-.reslvd-easy-backup .rb-review h2 { margin: 0 0 5px; font-size: 20px; line-height: 1.25; letter-spacing: -.025em; }
-.reslvd-easy-backup .rb-review p { margin: 0; color: #514055; font-size: 14px; line-height: 1.5; }
-.reslvd-easy-backup .rb-notice:not([hidden]) + .rb-review { margin-top: 14px; }
-.reslvd-easy-backup .button.rb-review-link {
-    min-height: 44px;
-    max-width: 20em;
-    padding-inline: 20px;
+.reslvd-easy-backup .rb-pro-banner {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    padding: 26px 44px 26px 24px;
+    position: relative;
+    isolation: isolate;
     color: #fff;
-    background: var(--eb-violet);
-    border-color: transparent;
-    white-space: normal;
+    background:
+        radial-gradient(ellipse 30% 170% at 102% 130%, #a512bf, transparent),
+        radial-gradient(ellipse 52% 180% at 85% -18%, #6422dc, transparent),
+        linear-gradient(105deg, var(--eb-ink) 18%, #271462 73%, #461092);
+}
+.reslvd-easy-backup .rb-pro-lines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    z-index: -1;
+    opacity: .16;
+    pointer-events: none;
+}
+.reslvd-easy-backup .rb-pro-calendar { width: 82px; height: 82px; flex: none; }
+.reslvd-easy-backup .rb-pro-copy { flex: 1; min-width: 0; }
+.reslvd-easy-backup .rb-pro-name {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: .12em;
+    color: #dac7ff;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.reslvd-easy-backup .rb-pro h2 {
+    font-size: 24px;
+    font-size: clamp(21px, 2.9cqw, 28px);
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    margin: 7px 0;
+}
+.reslvd-easy-backup .rb-pro-copy p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 420px;
+    margin: 0;
+    color: #e6e2fa;
+    text-wrap: pretty;
+}
+.reslvd-easy-backup .rb-pro button { border: 0; cursor: pointer; }
+.reslvd-easy-backup .rb-pro-toggle,
+.reslvd-easy-backup .rb-pro-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: white;
+    color: #4214ab;
+    border-radius: 11px;
+    min-height: 45px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 10px 18px;
+    max-width: 45%;
     text-align: center;
 }
-.reslvd-easy-backup .button.rb-review-link:hover:not(:disabled),
-.reslvd-easy-backup .button.rb-review-link:focus { color: #fff; background: var(--eb-hover); border-color: transparent; }
-
-.reslvd-easy-backup .rb-support {
+.reslvd-easy-backup .rb-pro-toggle:hover { background: #f1eaff; }
+.reslvd-easy-backup .rb-pro-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+.reslvd-easy-backup .rb-pro-dismiss {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    color: #e7ddfd;
+    background: transparent;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+}
+.reslvd-easy-backup .rb-pro-dismiss:hover { background: #ffffff26; color: white; }
+.reslvd-easy-backup .rb-pro button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.reslvd-easy-backup .rb-pro-details { padding: 16px 26px 22px; }
+.reslvd-easy-backup .rb-pro table {
+    border-collapse: collapse;
+    text-align: start;
+    width: 100%;
+    table-layout: fixed;
+    color: #39415a;
+    line-height: 1.45;
+}
+.reslvd-easy-backup .rb-pro :is(th, td) { padding: 12px 14px; vertical-align: top; text-align: start; }
+.reslvd-easy-backup .rb-pro tbody tr { border-top: 1px solid #ebe9f4; }
+.reslvd-easy-backup .rb-pro th { color: var(--eb-ink); font-weight: 700; }
+.reslvd-easy-backup .rb-pro th:first-child { width: 22%; padding-inline-start: 0; }
+.reslvd-easy-backup .rb-pro th:nth-child(2) { width: 26%; }
+.reslvd-easy-backup .rb-pro :is(td, th):last-child { background: #f6f3ff; color: #3e1893; }
+.reslvd-easy-backup .rb-pro th:last-child { border-radius: 10px 10px 0 0; }
+.reslvd-easy-backup .rb-pro tr:last-child td:last-child { border-radius: 0 0 10px 10px; }
+.reslvd-easy-backup .rb-pro-offer {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 24px;
-    margin-inline: 32px;
-    padding: 20px 22px;
-    border: 1px solid #ded6fb;
-    border-radius: 14px;
-    background: linear-gradient(110deg, #f0edff, #faf3ff);
+    gap: 18px;
+    margin-top: 24px;
 }
-.reslvd-easy-backup .rb-support > div { flex: 1 1 300px; }
-.reslvd-easy-backup .rb-support h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; letter-spacing: -.02em; }
-.reslvd-easy-backup .rb-support p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--eb-muted); }
-.reslvd-easy-backup .button.rb-donate {
-    min-height: 44px;
-    white-space: normal;
-    color: white;
-    border-color: transparent;
-    background: var(--eb-gradient);
-    gap: 10px;
+.reslvd-easy-backup .rb-pro-offer strong { font-size: 17px; }
+.reslvd-easy-backup .rb-pro-offer p { font-size: 13px; color: var(--eb-muted); margin: 5px 0 0; line-height: 1.5; }
+.reslvd-easy-backup .rb-pro-contact { flex: none; background: var(--eb-gradient); color: white; text-decoration: none; }
+.reslvd-easy-backup .rb-pro-contact:hover { background: var(--eb-hover); color: white; }
+.reslvd-easy-backup .rb-community {
+    border-block: 1px solid #eeeaf6;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 0 32px;
+    padding: 12px 0;
+    font-size: 13px;
 }
-.reslvd-easy-backup .button.rb-donate:hover:not(:disabled),
-.reslvd-easy-backup .button.rb-donate:focus { background: var(--eb-hover); color: white; border-color: transparent; }
-.reslvd-easy-backup .rb-support p .rb-icon {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    vertical-align: -.14em;
-    margin-left: 2px;
-    color: var(--eb-magenta);
-    fill: currentColor;
+.reslvd-easy-backup .rb-community a {
+    display: inline-flex;
+    gap: 7px;
+    min-height: 32px;
+    align-items: center;
+    color: var(--eb-muted);
+    text-decoration: none;
 }
-.reslvd-easy-backup .rb-donate .rb-icon:first-child { width: 19px; height: 19px; }
-.reslvd-easy-backup .rb-donate .rb-icon:last-child { width: 14px; height: 14px; }
+.reslvd-easy-backup .rb-review-star { width: 21px; height: 21px; color: var(--eb-violet); }
+.reslvd-easy-backup .rb-donate svg { color: var(--eb-violet); }
+.reslvd-easy-backup .rb-donate span .rb-icon { display: inline; vertical-align: middle; width: 14px; height: 14px; fill: var(--eb-magenta); stroke: none; }
+.reslvd-easy-backup a.rb-pro-link { font-weight: 700; color: var(--eb-violet); text-decoration: none; margin-inline-start: auto; }
+.reslvd-easy-backup .rb-system .rb-pro-link { display: inline-block; margin-inline-start: 8px; }
+.reslvd-easy-backup :is(.rb-community a, .rb-pro-link):hover { color: var(--eb-hover); text-decoration: underline; }
+.reslvd-easy-backup :is(.rb-community a, .rb-pro-contact, .rb-pro-link):focus-visible {
+    outline: 2px solid var(--eb-violet);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+@container (max-width: 720px) {
+    .reslvd-easy-backup .rb-pro-banner { display: grid; grid-template-columns: 60px 1fr; padding: 22px 38px 22px 22px; gap: 15px; }
+    .reslvd-easy-backup .rb-pro-calendar { width: 60px; height: 60px; }
+    .reslvd-easy-backup .rb-pro-toggle { grid-column: 2; justify-self: start; max-width: none; }
+    .reslvd-easy-backup .rb-pro-lines { width: 85%; }
+    .reslvd-easy-backup .rb-pro-offer { align-items: start; flex-direction: column; }
+    .reslvd-easy-backup .rb-pro-contact { max-width: none; }
+}
+@container (max-width: 500px) {
+    .reslvd-easy-backup .rb-pro h2 { font-size: 23px; }
+    .reslvd-easy-backup .rb-pro-calendar { width: 46px; height: 46px; position: absolute; top: 9px; left: 14px; }
+    .reslvd-easy-backup .rb-pro-banner { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 17px; }
+    .reslvd-easy-backup .rb-pro-name { margin: 4px 22px 21px 52px; letter-spacing: .08em; font-size: 11px; }
+    .reslvd-easy-backup .rb-pro-lines { width: 100%; opacity: .09; }
+    .reslvd-easy-backup .rb-pro-details { padding: 10px 15px 18px; }
+    .reslvd-easy-backup .rb-pro :is(table, tbody) { display: block; }
+    .reslvd-easy-backup .rb-pro thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .reslvd-easy-backup .rb-pro tr { display: grid; grid-template-columns: 1fr; gap: 5px; padding: 13px 0; }
+    .reslvd-easy-backup .rb-pro :is(td, th) { padding: 0; font-size: 13px; }
+    .reslvd-easy-backup .rb-pro th:first-child { width: 100%; font-size: 14px; }
+    .reslvd-easy-backup .rb-pro td::before { content: attr(data-edition) " · "; font-weight: 700; }
+    .reslvd-easy-backup .rb-pro td:last-child { background: transparent; }
+    .reslvd-easy-backup .rb-pro-offer { border-top: 1px solid #ebe9f4; padding-top: 14px; margin-top: 2px; }
+    .reslvd-easy-backup .rb-pro-contact { width: 100%; }
+}
 
 .reslvd-easy-backup .rb-field { margin: 0 0 22px; min-width: 0; }
 .reslvd-easy-backup .rb-field label { display: block; font-weight: 700; margin: 0 0 8px; }
@@ -305,10 +416,7 @@
     .reslvd-easy-backup .rb-art { width: 36%; max-width: 268px; }
     .reslvd-easy-backup .rb-art img { width: 148%; }
     .reslvd-easy-backup .rb-card { margin-inline: 20px; padding: 22px 0; }
-    .reslvd-easy-backup .rb-support { margin-inline: 20px; padding: 16px; }
-    .reslvd-easy-backup .rb-review { margin: 20px 20px 0; padding: 16px; gap: 12px; }
-    .reslvd-easy-backup .rb-review-star { width: 44px; height: 44px; }
-    .reslvd-easy-backup .rb-review h2 { font-size: 18px; }
+    .reslvd-easy-backup :is(.rb-pro, .rb-community) { margin-inline: 20px; }
     .reslvd-easy-backup .rb-grid { grid-template-columns: 1fr; gap: 0; }
     .reslvd-easy-backup .rb-system > div { grid-template-columns: 1fr; gap: 2px; }
     .reslvd-easy-backup .rb-footer { padding-inline: 20px; }
@@ -317,15 +425,9 @@
     .reslvd-easy-backup .rb-ready-icon { width: 28px; height: 28px; }
     .reslvd-easy-backup .rb-ready-icon svg { width: 18px; height: 18px; }
 }
-@media (max-width: 640px) {
-    .reslvd-easy-backup .rb-review { grid-template-columns: auto minmax(0, 1fr); }
-    .reslvd-easy-backup .rb-review-copy { display: contents; }
-    .reslvd-easy-backup .rb-review h2 { margin: 0; }
-    .reslvd-easy-backup .rb-review p,
-    .reslvd-easy-backup .button.rb-review-link { grid-column: 1 / -1; max-width: none; }
-}
 @media (max-width: 520px) {
-    .reslvd-easy-backup .button.rb-donate { width: 100%; padding-inline: 8px; }
+    .reslvd-easy-backup .rb-system .rb-pro-link { display: block; margin: 5px 0 0; }
+    .reslvd-easy-backup .rb-community .rb-pro-link { margin: 0; }
     .reslvd-easy-backup .rb-heading h1 { margin-block: 10px; }
     .reslvd-easy-backup .rb-brand-logo img { width: 92px; }
     .reslvd-easy-backup .rb-heading p { font-size: 12px; text-wrap: balance; }
