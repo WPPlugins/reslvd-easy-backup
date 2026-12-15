@@ -58,7 +58,12 @@ final class RESLVD_Easy_Backup {
         if ( self::show_pro_comparison() ) {
             add_submenu_page( self::PAGE, 'RESLVD Easy Backup', self::pro_badge() . esc_html__( 'Explore Pro', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-pro' );
         }
-        add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Buy me a coffee', 'reslvd-easy-backup' ) . ' &#9829;', 'manage_options', self::ADMIN_PAGE . '#rb-support' );
+        add_submenu_page( self::PAGE, 'RESLVD Easy Backup', self::coffee_badge() . esc_html__( 'Buy me a coffee', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-support' );
+    }
+
+    private static function coffee_badge() {
+        $icon_url = plugins_url( 'assets/coffee.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' );
+        return '<img src="' . esc_url( $icon_url ) . '" alt="" width="24" height="20" loading="lazy" style="vertical-align:middle;margin-inline-end:4px;" />';
     }
 
     private static function pro_badge() {
@@ -123,9 +128,12 @@ final class RESLVD_Easy_Backup {
             '<img src="' . esc_url( $logo_url ) . '" alt="RESLVD" width="91" height="14" loading="lazy" style="width:91px;height:auto;vertical-align:middle;margin-right:6px;" />' .
             esc_html__( '20-second tour', 'reslvd-easy-backup' ) . '</a>';
         if ( current_user_can( 'manage_options' ) ) {
-            $links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer" title="' . esc_attr__( 'Donate via PayPal', 'reslvd-easy-backup' ) . '"><strong>' .
+            $links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer" title="' . esc_attr__( 'Donate via PayPal', 'reslvd-easy-backup' ) . '" ' .
+                'style="display:inline-flex;align-items:center;max-width:100%;vertical-align:middle;padding:3px 9px 3px 5px;box-sizing:border-box;background:#fff2ec;border:1px solid #ffcfc4;border-radius:9px;color:#541aba;">' .
+                self::coffee_badge() . '<span style="text-wrap:balance;"><strong>' .
                 esc_html__( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ) . '</strong> ' .
-                esc_html__( 'Thank you very much', 'reslvd-easy-backup' ) . ' <span aria-hidden="true">&#9829;</span></a>';
+                esc_html__( 'Thank you very much', 'reslvd-easy-backup' ) . '&nbsp;<span aria-hidden="true" style="color:#cf375e;">&#9829;</span></span>' .
+                '<span class="screen-reader-text">' . esc_html__( 'Donate via PayPal (opens in a new tab)', 'reslvd-easy-backup' ) . '</span></a>';
         }
         return $links;
     }
@@ -1279,7 +1287,7 @@ final class RESLVD_Easy_Backup {
 
     private static function review_invitation() {
         ?>
-        <aside class="rb-review" id="rb-review" aria-labelledby="rb-review-title">
+        <aside class="rb-invite rb-review" id="rb-review" aria-labelledby="rb-review-title">
             <svg class="rb-review-star" viewBox="0 0 144 120" width="144" height="120" aria-hidden="true" focusable="false">
                 <defs>
                     <linearGradient id="rb-star-rim" x1=".2" y1="0" x2=".7" y2="1">
@@ -1337,13 +1345,27 @@ final class RESLVD_Easy_Backup {
     }
 
     private static function community_links() {
+        $coffee_url = plugins_url( 'assets/coffee.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' );
+        // Give the animation a separate cache entry from the static admin menu icon.
+        $animated_url = add_query_arg( 'ver', RESLVD_EASY_BACKUP_VERSION, $coffee_url ) . '#animate';
         ?>
         <div class="rb-community">
-            <a class="rb-donate" id="rb-support" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer" title="<?php esc_attr_e( 'Donate via PayPal', 'reslvd-easy-backup' ); ?>">
-                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-coffee"></use></svg>
-                <span><?php esc_html_e( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ); ?> <?php esc_html_e( 'Thank you very much', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></span>
-                <span class="screen-reader-text"><?php esc_html_e( 'Donate via PayPal (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
-            </a>
+            <aside class="rb-invite rb-coffee" id="rb-support" tabindex="-1" aria-labelledby="rb-coffee-title">
+                <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcset="<?php echo esc_url( $animated_url ); ?>">
+                    <img class="rb-coffee-cup" src="<?php echo esc_url( $coffee_url ); ?>" width="144" height="120" alt="" />
+                </picture>
+                <div>
+                    <h2 id="rb-coffee-title"><?php esc_html_e( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ); ?></h2>
+                    <p><?php esc_html_e( 'Your support helps me improve Easy Backup.', 'reslvd-easy-backup' ); ?><br>
+                        <?php esc_html_e( 'Thank you very much', 'reslvd-easy-backup' ); ?>&nbsp;<svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
+                </div>
+                <a class="rb-donate" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php esc_html_e( 'Donate via PayPal', 'reslvd-easy-backup' ); ?>
+                    <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
+                    <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
+                </a>
+            </aside>
             <?php if ( self::show_pro_comparison() ) : ?>
                 <a class="rb-pro-link" id="rb-pro-again" href="#rb-pro" hidden><?php echo self::pro_badge(); ?><?php esc_html_e( 'Compare Free & Pro', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
             <?php endif; ?>
@@ -1373,7 +1395,6 @@ final class RESLVD_Easy_Backup {
                 <defs>
                     <path id="rb-glyph-external" d="M5 19 19 5M6.5 5H19v12.5"></path>
                     <path id="rb-glyph-heart" d="M12 20.5 3.8 12.3C-1.6 6.9 6.6-.9 12 5.6 17.4-.9 25.6 6.9 20.2 12.3Z"></path>
-                    <path id="rb-glyph-coffee" d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2.3M3 22h16M8 5c1-1-1-2 0-3m5 3c1-1-1-2 0-3"></path>
                     <path id="rb-glyph-backup" d="M3 11a9 9 0 1 1 2.2 7M3 5v6h6m.1 1.4 2.1 2.1 4.2-4.3"></path>
                     <path id="rb-glyph-archive" d="M3 6.5 12 2l9 4.5-9 4.6-9-4.6Zm0 5.3 9 4.6 9-4.6M3 17.2l9 4.6 9-4.6"></path>
                     <path id="rb-glyph-settings" d="M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
@@ -1491,10 +1512,10 @@ final class RESLVD_Easy_Backup {
                 </div>
 
                 <?php
+                self::community_links();
                 if ( self::show_pro_comparison() ) {
                     require RESLVD_EASY_BACKUP_DIR . 'includes/pro-comparison.php';
                 }
-                self::community_links();
                 ?>
 
                 <div class="rb-card" id="rb-settings-panel" tabindex="-1">

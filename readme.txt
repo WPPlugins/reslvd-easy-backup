@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.20
+Stable tag: 1.1.21
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,10 @@ Private support is optional and requires HTTPS. In Easy Backup → Support, subm
 You can also email hello@reslvd.com. [RESLVD support terms and privacy](https://reslvd.com/support/).
 
 == Changelog ==
+
+= 1.1.21 =
+* Moved the optional coffee invitation directly below Stored backup and added a Donate via PayPal button. The cup animation respects reduced motion preferences.
+* Added a matching coffee icon in the Easy Backup menu and on the Installed Plugins screen.
 
 = 1.1.20 =
 * Moved the optional WordPress.org review invitation near the top of Easy Backup, below status messages and downloads. The new star animation respects reduced motion preferences.
