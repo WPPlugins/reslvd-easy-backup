@@ -56,9 +56,14 @@ final class RESLVD_Easy_Backup {
         add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Backups', 'reslvd-easy-backup' ), 'manage_options', self::PAGE );
         add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Settings', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-settings-panel' );
         if ( self::show_pro_comparison() ) {
-            add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Explore Pro', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-pro' );
+            add_submenu_page( self::PAGE, 'RESLVD Easy Backup', self::pro_badge() . esc_html__( 'Explore Pro', 'reslvd-easy-backup' ), 'manage_options', self::ADMIN_PAGE . '#rb-pro' );
         }
         add_submenu_page( self::PAGE, 'RESLVD Easy Backup', esc_html__( 'Buy me a coffee', 'reslvd-easy-backup' ) . ' &#9829;', 'manage_options', self::ADMIN_PAGE . '#rb-support' );
+    }
+
+    private static function pro_badge() {
+        $icon_url = plugins_url( 'assets/pro-icon.png', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' );
+        return '<img src="' . esc_url( $icon_url ) . '" alt="" width="22" height="22" loading="lazy" style="vertical-align:middle;border-radius:3px;margin-inline-end:5px;" />';
     }
 
     private static function show_pro_comparison() {
@@ -101,7 +106,7 @@ final class RESLVD_Easy_Backup {
     public static function plugin_action_links( $links ) {
         if ( current_user_can( 'manage_options' ) ) {
             if ( self::show_pro_comparison() ) {
-                array_unshift( $links, '<a href="' . esc_url( admin_url( self::ADMIN_PAGE . '#rb-pro' ) ) . '"><strong>' . esc_html__( 'Upgrade to Pro', 'reslvd-easy-backup' ) . '</strong></a>' );
+                array_unshift( $links, '<a style="display:inline-flex;align-items:center;max-width:100%;vertical-align:middle;" href="' . esc_url( admin_url( self::ADMIN_PAGE . '#rb-pro' ) ) . '">' . self::pro_badge() . '<strong>' . esc_html__( 'Upgrade to Pro', 'reslvd-easy-backup' ) . '</strong></a>' );
             }
             array_unshift( $links, '<a href="' . esc_url( admin_url( self::ADMIN_PAGE ) ) . '">' . esc_html__( 'Open RESLVD Easy Backup', 'reslvd-easy-backup' ) . '</a>' );
         }
@@ -1272,27 +1277,75 @@ final class RESLVD_Easy_Backup {
         }
     }
 
+    private static function review_invitation() {
+        ?>
+        <aside class="rb-review" id="rb-review" aria-labelledby="rb-review-title">
+            <svg class="rb-review-star" viewBox="0 0 144 120" width="144" height="120" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="rb-star-rim" x1=".2" y1="0" x2=".7" y2="1">
+                        <stop stop-color="#ffc340"/><stop offset=".57" stop-color="#ff9d16"/><stop offset="1" stop-color="#ef6818"/>
+                    </linearGradient>
+                    <radialGradient id="rb-star-gold" cx=".4" cy=".2" r=".81">
+                        <stop stop-color="#fff790"/><stop offset=".51" stop-color="#ffdc31"/><stop offset=".85" stop-color="#ffb118"/><stop offset="1" stop-color="#ff9716"/>
+                    </radialGradient>
+                    <radialGradient id="rb-star-shadow">
+                        <stop stop-color="#cc5718" stop-opacity=".34"/><stop offset="1" stop-color="#ed7f23" stop-opacity="0"/>
+                    </radialGradient>
+                    <path id="rb-star-shape" d="M63 16 Q71 -1 80 16 L91 37 L114 40 Q133 42 119 56 L102 72 L106 94 Q109 112 92 103 L71.5 92 L51 103 Q34 112 37 94 L41 72 L24 56 Q10 42 29 40 L52 37 Z"/>
+                    <path id="rb-star-flash" d="M0 -11 C1.5 -3 3 -1.5 10 0 C3 1.5 1.5 3 0 11 C-1.5 3 -3 1.5 -10 0 C-3 -1.5 -1.5 -3 0 -11Z"/>
+                </defs>
+                <ellipse class="rb-star-shadow" cx="70" cy="109" rx="45" ry="9" fill="url(#rb-star-shadow)"/>
+                <g class="rb-star-float">
+                    <g transform="rotate(-9 71 62)">
+                        <use href="#rb-star-shape" transform="translate(0 4)" fill="url(#rb-star-rim)" stroke="#ec8515" stroke-width="1.5"/>
+                        <use href="#rb-star-shape" fill="url(#rb-star-gold)" stroke="#ffa819" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M50 42 30 45Q25 46 29 50M62 30l6-11q4-8 7-1" fill="none" stroke="#fffad3" stroke-width="4" opacity=".9" stroke-linecap="round"/>
+                        <path d="M44 92 47 75M94 41l15 2" fill="none" stroke="#fff292" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+                        <g fill="#ff7c56" opacity=".78">
+                            <ellipse cx="52" cy="67" rx="7.5" ry="4.6"/><ellipse cx="92" cy="67" rx="7.5" ry="4.6"/>
+                        </g>
+                        <g fill="#341943">
+                            <g class="rb-star-eye">
+                                <ellipse cx="58" cy="57" rx="4.2" ry="6"/><circle cx="59" cy="55" r="1.5" fill="#fff"/>
+                            </g>
+                            <g class="rb-star-eye rb-star-right">
+                                <ellipse cx="86" cy="57" rx="4.2" ry="6"/><circle cx="87" cy="55" r="1.5" fill="#fff"/>
+                            </g>
+                            <path class="rb-star-wink" d="M81 59Q86 52 91 59" fill="none" stroke="#341943" stroke-width="3.6" stroke-linecap="round"/>
+                            <path d="M63.5 67Q71.5 70 79.5 67Q82 66 81 69C78 81 65 81 62 69Q61 66 63.5 67Z"/>
+                            <path d="M66.5 75Q71 70 77 74.5Q72 80.5 66.5 75Z" fill="#ff7990"/>
+                        </g>
+                    </g>
+                </g>
+                <g transform="translate(118 16)"><use class="rb-star-glint" href="#rb-star-flash" fill="#9224cf"/></g>
+                <g transform="translate(15 35) scale(.65)"><use class="rb-star-glint" href="#rb-star-flash" fill="#ff9917"/></g>
+                <g transform="translate(133 79) scale(.66)"><use class="rb-star-glint" href="#rb-star-flash" fill="#ff931c"/></g>
+                <g transform="translate(23 87) scale(.49)"><use class="rb-star-glint" href="#rb-star-flash" fill="#681ae4"/></g>
+                <circle cx="129" cy="29" r="2.5" fill="#ff8e43"/><circle cx="31" cy="22" r="2" fill="#a870f9"/>
+            </svg>
+            <div class="rb-review-copy">
+                <h2 id="rb-review-title"><?php esc_html_e( 'How’s Easy Backup working for you?', 'reslvd-easy-backup' ); ?></h2>
+                <p><?php esc_html_e( 'We’d love to hear from you on WordPress.org. Even a few words help us improve. Thank you!', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
+            </div>
+            <a class="rb-review-link" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/' ); ?>" target="_blank" rel="noopener noreferrer">
+                <?php esc_html_e( 'Write a review', 'reslvd-easy-backup' ); ?>
+                <span class="screen-reader-text"><?php esc_html_e( 'on WordPress.org (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
+                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
+            </a>
+        </aside>
+        <?php
+    }
+
     private static function community_links() {
         ?>
         <div class="rb-community">
-            <a class="rb-review-link" id="rb-review" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/' ); ?>" target="_blank" rel="noopener noreferrer">
-                <svg class="rb-review-star" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                    <path fill="#f7a624" d="M26 13q2-5 6-1l9 12 14 1q6 0 3 6L48 43l2 14q0 6-6 4L30 55l-13 6q-6 2-5-4l2-14L4 31q-3-5 3-6l14-2Z"/>
-                    <path fill="#ffce46" stroke="#ba601c" stroke-width="1.6" d="M26 9q2-5 6-1l9 12 14 1q6 0 3 6L48 39l2 14q0 6-6 4L30 51l-13 6q-6 2-5-4l2-14L4 27q-3-5 3-6l14-2Z"/>
-                    <path fill="none" stroke="#fff4be" stroke-width="3" stroke-linecap="round" d="m10 26 13-2 5-10"/>
-                    <path fill="none" stroke="#482458" stroke-width="2.7" stroke-linecap="round" d="M24 31v2m13-2v2m-11 5q4.5 6 9 0"/>
-                    <path fill="currentColor" d="M50 0q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8ZM9 6q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Zm50 31q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z"/>
-                </svg>
-                <?php esc_html_e( 'Write a review', 'reslvd-easy-backup' ); ?>
-                <span class="screen-reader-text"><?php esc_html_e( 'on WordPress.org (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
-            </a>
             <a class="rb-donate" id="rb-support" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer" title="<?php esc_attr_e( 'Donate via PayPal', 'reslvd-easy-backup' ); ?>">
                 <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-coffee"></use></svg>
                 <span><?php esc_html_e( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ); ?> <?php esc_html_e( 'Thank you very much', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></span>
                 <span class="screen-reader-text"><?php esc_html_e( 'Donate via PayPal (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
             </a>
             <?php if ( self::show_pro_comparison() ) : ?>
-                <a class="rb-pro-link" id="rb-pro-again" href="#rb-pro" hidden><?php esc_html_e( 'Compare Free & Pro', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
+                <a class="rb-pro-link" id="rb-pro-again" href="#rb-pro" hidden><?php echo self::pro_badge(); ?><?php esc_html_e( 'Compare Free & Pro', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
             <?php endif; ?>
         </div>
         <?php
@@ -1370,6 +1423,8 @@ final class RESLVD_Easy_Backup {
                 <?php if ( $error ) : ?>
                     <div class="notice notice-warning inline"><p><?php echo esc_html( $error ); ?></p></div>
                 <?php endif; ?>
+
+                <?php self::review_invitation(); ?>
 
                 <div class="rb-card rb-primary" id="rb-backups" tabindex="-1">
                     <div class="rb-card-top">
@@ -1485,7 +1540,7 @@ final class RESLVD_Easy_Backup {
                                 <div>
                                     <code>One completed backup maximum</code>
                                     <?php if ( self::show_pro_comparison() ) : ?>
-                                        <a class="rb-pro-link" href="#rb-pro"><?php esc_html_e( 'Explore Pro for up to 90 restore points', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
+                                        <a class="rb-pro-link" href="#rb-pro"><?php echo self::pro_badge(); ?><?php esc_html_e( 'Explore Pro for up to 90 restore points', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
                                     <?php endif; ?>
                                 </div>
                             </div>

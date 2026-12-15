@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.19
+Stable tag: 1.1.20
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,10 @@ Private support is optional and requires HTTPS. In Easy Backup → Support, subm
 You can also email hello@reslvd.com. [RESLVD support terms and privacy](https://reslvd.com/support/).
 
 == Changelog ==
+
+= 1.1.20 =
+* Moved the optional WordPress.org review invitation near the top of Easy Backup, below status messages and downloads. The new star animation respects reduced motion preferences.
+* Updated the Pro comparison with a gold icon and a summary of scheduled backups, restore points and encrypted off-site copies.
 
 = 1.1.19 =
 * Aligned the backup arrow with the drive in the dashboard and directory artwork. The smaller FREE label leaves the animated icon fully visible.

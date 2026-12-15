@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <aside id="rb-pro" class="rb-pro" aria-labelledby="rb-pro-title" data-user="<?php echo esc_attr( (string) get_current_user_id() ); ?>" hidden>
     <div class="rb-pro-banner">
         <svg class="rb-pro-lines" focusable="false" aria-hidden="true" viewBox="0 0 500 150" preserveAspectRatio="xMidYMid slice">
-            <g fill="none" stroke="#eee1ff" stroke-width="1.2" transform="rotate(-27 340 90)">
+            <g fill="none" stroke="#ffeeaf" stroke-width="1.2" transform="rotate(-27 340 90)">
                 <rect x="173" y="-76" width="332" height="332" rx="81"/>
                 <rect x="185" y="-65" width="310" height="310" rx="75"/>
                 <rect x="197" y="-54" width="288" height="288" rx="69"/>
@@ -19,16 +19,42 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <rect x="281" y="23" width="134" height="134" rx="27"/>
             </g>
         </svg>
-        <svg class="rb-pro-calendar" focusable="false" viewBox="0 0 96 96" aria-hidden="true" fill="none">
-            <defs><linearGradient id="rb-pro-plate" x1=".1" y1=".2" x2="1" y2="1"><stop stop-color="#f7f5ff"/><stop offset="1" stop-color="#b5a1ff"/></linearGradient><linearGradient id="rb-pro-shine" x1="0" y1=".8" x2="1" y2=".2"><stop stop-color="#5921de"/><stop offset="1" stop-color="#c73bec"/></linearGradient></defs>
-            <g transform="rotate(-9 45 50)"><rect x="8" y="20" width="68" height="61" rx="14" fill="#8845f0"/><rect x="8" y="15" width="68" height="62" rx="14" fill="url(#rb-pro-plate)"/><path d="M8 30q0-15 15-15h38q15 0 15 15v6H8Z" fill="url(#rb-pro-shine)"/><path d="M25 9v14M59 9v14" stroke="#f1eaff" stroke-width="6" stroke-linecap="round"/><path d="M24 48h.1m13 0h.1m13 0h.1M24 61h.1m13 0h.1" stroke="#623cc5" stroke-linecap="round" stroke-width="7"/></g>
-            <circle cx="68" cy="66" r="22" fill="url(#rb-pro-shine)" stroke="#eae2ff" stroke-width="3"/><path d="M68 54v13l9 5" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img class="rb-pro-art" alt="" width="116" height="116" loading="lazy" src="<?php echo esc_url( plugins_url( 'assets/pro-icon.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" />
         <div class="rb-pro-copy">
             <div class="rb-pro-name"><?php esc_html_e( 'Easy Backup Pro', 'reslvd-easy-backup' ); ?></div>
-            <h2 id="rb-pro-title"><?php esc_html_e( 'Schedule your next backup.', 'reslvd-easy-backup' ); ?></h2>
-            <p><?php esc_html_e( 'Keep up to 90 local restore points and save encrypted copies to your own storage.', 'reslvd-easy-backup' ); ?></p>
+            <h2 id="rb-pro-title"><?php esc_html_e( 'Back up automatically.', 'reslvd-easy-backup' ); ?> <span><?php esc_html_e( 'Restore with confidence.', 'reslvd-easy-backup' ); ?></span></h2>
         </div>
+        <ul class="rb-pro-benefits">
+            <li>
+                <svg class="rb-icon" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <rect x="3" y="5" width="20" height="19" rx="4"/><path d="M8 3v5m10-5v5M3 11h20M8 16h2M8 20h1"/>
+                    <circle cx="20" cy="20" r="6.2" fill="#241b4a"/><path d="M20 17v3l2 1"/>
+                </svg>
+                <div>
+                    <strong><?php esc_html_e( 'On your schedule', 'reslvd-easy-backup' ); ?></strong>
+                    <p><?php esc_html_e( 'Run backups hourly, every 12 hours, daily or weekly.', 'reslvd-easy-backup' ); ?></p>
+                </div>
+            </li>
+            <li>
+                <svg class="rb-icon" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <path d="M3 10a11 11 0 1 1 .5 9M2.5 4.5v6h6M14 7v7l4.5 3"/>
+                </svg>
+                <div>
+                    <strong><?php esc_html_e( 'Up to 90 restore points', 'reslvd-easy-backup' ); ?></strong>
+                    <p><?php esc_html_e( 'Choose an earlier version and test it before you restore.', 'reslvd-easy-backup' ); ?></p>
+                </div>
+            </li>
+            <li>
+                <svg class="rb-icon" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <path d="M14 2 24 6v7c0 6-4 10-10 13C8 23 4 19 4 13V6Z"/>
+                    <rect x="10" y="12" width="8" height="7" rx="1.5"/><path d="M11.5 12v-2a2.5 2.5 0 0 1 5 0v2"/>
+                </svg>
+                <div>
+                    <strong><?php esc_html_e( 'Encrypted off-site copies', 'reslvd-easy-backup' ); ?></strong>
+                    <p><?php esc_html_e( 'Use your own NAS, SFTP, WebDAV or S3-compatible storage.', 'reslvd-easy-backup' ); ?></p>
+                </div>
+            </li>
+        </ul>
         <button type="button" class="rb-pro-toggle" id="rb-pro-toggle" aria-expanded="false" aria-controls="rb-pro-details">
             <span id="rb-pro-show-label"><?php esc_html_e( 'Compare Free & Pro', 'reslvd-easy-backup' ); ?></span>
             <span id="rb-pro-hide-label" hidden><?php esc_html_e( 'Hide comparison', 'reslvd-easy-backup' ); ?></span>
