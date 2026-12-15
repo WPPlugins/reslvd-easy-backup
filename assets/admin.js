@@ -175,7 +175,7 @@
         const button = document.createElement('button');
         button.type = 'submit';
         button.className = prominent ? 'rb-cta-download' : 'button rb-download-link';
-        button.append(glyph('download'), prominent ? 'Download backup ZIP' : 'Download ZIP');
+        button.append(glyph('download'), prominent ? RESLVD_EASY_BACKUP.strings.backupZip : RESLVD_EASY_BACKUP.strings.downloadZip);
         form.appendChild(button);
         return form;
     }
@@ -183,7 +183,7 @@
     function showBackupReady(items, emailStatus) {
         const archive = Array.isArray(items) && items.length ? items[0] : null;
         if (!archive || !archive.id) {
-            showNotice('Your backup is ready. Use Download in the Stored backup section below.', 'success');
+            showNotice(RESLVD_EASY_BACKUP.strings.readyFallback, 'success');
             return;
         }
 
@@ -198,9 +198,9 @@
         const text = document.createElement('div');
         text.className = 'rb-ready-content';
         const title = document.createElement('strong');
-        title.textContent = 'Your backup is ready.';
+        title.textContent = RESLVD_EASY_BACKUP.strings.ready;
         const description = document.createElement('p');
-        description.textContent = 'Download your backup ZIP and keep a copy in a safe location.';
+        description.textContent = RESLVD_EASY_BACKUP.strings.keepCopy;
         text.append(title, description, buildDownloadForm(archive.id, true));
 
         if (emailStatus && emailStatus.message && emailStatus.state !== 'disabled') {
@@ -247,7 +247,7 @@
                 active = false;
                 progress.hidden = true;
             }
-            throw new Error(json && json.data && json.data.message ? json.data.message : 'The request could not be completed.');
+            throw new Error(json && json.data && json.data.message ? json.data.message : RESLVD_EASY_BACKUP.strings.failed);
         }
         return json.data;
     }
@@ -267,7 +267,7 @@
         if (!items.length) {
             const empty = document.createElement('p');
             empty.className = 'rb-empty';
-            empty.textContent = 'No backup is available yet.';
+            empty.textContent = RESLVD_EASY_BACKUP.strings.empty;
             node.appendChild(empty);
             updateSuggestion();
             return;
@@ -279,7 +279,7 @@
             const title = document.createElement('strong');
             title.textContent = item.date;
             const sub = document.createElement('span');
-            sub.textContent = item.size + (item.files === null ? '' : ' · ' + item.files + ' files') + (item.tables === null ? '' : ' · ' + item.tables + ' tables');
+            sub.textContent = item.size + (item.counts || '');
             detail.append(title, sub);
             const actions = document.createElement('div');
             actions.className = 'rb-history-actions';
@@ -288,7 +288,7 @@
             del.type = 'button';
             del.className = 'button rb-delete';
             del.dataset.id = item.id;
-            del.append(glyph('delete'), 'Delete');
+            del.append(glyph('delete'), RESLVD_EASY_BACKUP.strings.deleteBackup);
             actions.append(download, del);
             row.append(detail, actions);
             node.appendChild(row);

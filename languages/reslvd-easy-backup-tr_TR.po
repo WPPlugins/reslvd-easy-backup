@@ -1,0 +1,1238 @@
+# RESLVD Easy Backup tr_TR
+# Distributed under the same license as the plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: RESLVD Easy Backup 2.0.1\n"
+"PO-Revision-Date: 2026-12-15 10:01+0100\n"
+"Last-Translator: RESLVD Easy Backup\n"
+"Language-Team: tr_TR\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: reslvd-easy-backup\n"
+
+#: includes/class-reslvd-easy-backup.php:56 includes/pro-comparison.php:78
+msgid "Backups"
+msgstr "Yedekler"
+
+#: includes/class-reslvd-easy-backup.php:57 includes/class-reslvd-easy-backup.php:1590
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/class-reslvd-easy-backup.php:59
+msgid "Explore Pro"
+msgstr "Pro’yu keşfet"
+
+#: includes/class-reslvd-easy-backup.php:61
+msgid "Buy me a coffee"
+msgstr "Kahve ısmarla"
+
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:102
+msgid "RESLVD Easy Backup is installed in a folder with an outdated name. The plugin directory must be named"
+msgstr "RESLVD Easy Backup eski adı taşıyan bir klasöre kurulmuş. Eklenti klasörünün adı şöyle olmalıdır"
+
+#: includes/class-reslvd-easy-backup.php:104
+msgid "Deactivate this copy, install the current plugin ZIP, and run Plugin Check against the new installation. Do not delete your separate private backup folder."
+msgstr "Bu kopyayı devre dışı bırakın, eklentinin güncel ZIP dosyasını yükleyin ve yeni kurulumu Plugin Check ile denetleyin. Yedeklerinizi sakladığınız ayrı, özel klasörü silmeyin."
+
+#: includes/class-reslvd-easy-backup.php:114
+msgid "Upgrade to Pro"
+msgstr "Pro’ya yükselt"
+
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:116
+msgid "Open RESLVD Easy Backup"
+msgstr "RESLVD Easy Backup sayfasını aç"
+
+#. Translators: Leave the product name unchanged: Easy Backup.
+#: includes/class-reslvd-easy-backup.php:127
+msgid "Easy Backup 20-second tour (opens in a new tab)"
+msgstr "20 saniyelik Easy Backup turu (yeni sekmede açılır)"
+
+#: includes/class-reslvd-easy-backup.php:129 includes/class-reslvd-easy-backup.php:1485
+msgid "20-second tour"
+msgstr "20 sn tur"
+
+#: includes/class-reslvd-easy-backup.php:131 includes/class-reslvd-easy-backup.php:1424
+msgid "Donate via PayPal"
+msgstr "PayPal ile bağış yap"
+
+#: includes/class-reslvd-easy-backup.php:134 includes/class-reslvd-easy-backup.php:1419
+msgid "Buy me a coffee, or two!"
+msgstr "Bana bir kahve ısmarlar mısınız? Belki iki?"
+
+#: includes/class-reslvd-easy-backup.php:135 includes/class-reslvd-easy-backup.php:1421
+msgid "Thank you very much"
+msgstr "Çok teşekkür ederim"
+
+#: includes/class-reslvd-easy-backup.php:136
+msgid "Donate via PayPal (opens in a new tab)"
+msgstr "PayPal ile bağış yap (yeni sekmede açılır)"
+
+#: includes/class-reslvd-easy-backup.php:153
+msgid "Download backup ZIP"
+msgstr "Yedek ZIP’ini indir"
+
+#: includes/class-reslvd-easy-backup.php:154 includes/class-reslvd-easy-backup.php:1286
+msgid "Download ZIP"
+msgstr "ZIP’i indir"
+
+#: includes/class-reslvd-easy-backup.php:155
+msgid "Your backup is ready. Use Download in the Stored backup section below."
+msgstr "Yedeğiniz hazır. Aşağıdaki “Kayıtlı yedek” bölümünde “ZIP’i indir” düğmesine tıklayın."
+
+#: includes/class-reslvd-easy-backup.php:156
+msgid "Your backup is ready."
+msgstr "Yedeğiniz hazır."
+
+#: includes/class-reslvd-easy-backup.php:157
+msgid "Download your backup ZIP and keep a copy in a safe location."
+msgstr "Yedeğinizin ZIP dosyasını indirin ve bir kopyasını güvenli bir yerde saklayın."
+
+#: includes/class-reslvd-easy-backup.php:158
+msgid "The request could not be completed."
+msgstr "İsteğiniz tamamlanamadı."
+
+#: includes/class-reslvd-easy-backup.php:159 includes/class-reslvd-easy-backup.php:1562
+msgid "No backup is available yet."
+msgstr "Henüz bir yedek yok."
+
+#: includes/class-reslvd-easy-backup.php:160 includes/class-reslvd-easy-backup.php:1572
+msgid "Delete"
+msgstr "Sil"
+
+#: includes/class-reslvd-easy-backup.php:161
+msgid "The connection was interrupted. You can continue the backup with “Resume”."
+msgstr "Bağlantı kesildi. Yedeklemeye devam etmek için “Devam et” düğmesine tıklayın."
+
+#: includes/class-reslvd-easy-backup.php:162
+msgid "Do you really want to cancel this unfinished backup?"
+msgstr "Devam eden yedeklemeyi iptal etmek istiyor musunuz?"
+
+#: includes/class-reslvd-easy-backup.php:163
+msgid "Do you really want to delete this backup?"
+msgstr "Bu yedeği silmek istiyor musunuz?"
+
+#: includes/class-reslvd-easy-backup.php:170 includes/class-reslvd-easy-backup.php:1293
+msgid "You do not have permission to do this."
+msgstr "Bu işlemi yapma izniniz yok."
+
+#: includes/class-reslvd-easy-backup.php:173
+msgid "Your security token is no longer valid. Please reload the page."
+msgstr "Güvenlik belirtecinizin süresi doldu. Sayfayı yeniden yükleyin."
+
+#: includes/class-reslvd-easy-backup.php:179
+msgid "This version does not support WordPress multisite yet."
+msgstr "Bu sürüm henüz WordPress çoklu site özelliğini desteklemiyor."
+
+#: includes/class-reslvd-easy-backup.php:182
+msgid "A 64-bit PHP environment is required for larger backup files."
+msgstr "Büyük yedek dosyaları için 64 bit PHP ortamı gerekir."
+
+#: includes/class-reslvd-easy-backup.php:185
+msgid "The PHP extension zlib (gzencode) is required for database backups."
+msgstr "Veritabanını yedeklemek için PHP zlib uzantısı (gzencode) gerekir."
+
+#: includes/class-reslvd-easy-backup.php:192
+msgid "The WordPress installation path could not be detected."
+msgstr "WordPress kurulum yolu tespit edilemedi."
+
+#: includes/class-reslvd-easy-backup.php:258
+msgid "Please enter an absolute local server path."
+msgstr "Sunucudaki yerel bir klasörün mutlak yolunu girin."
+
+#: includes/class-reslvd-easy-backup.php:261
+msgid "The backup folder must not be a symbolic link."
+msgstr "Yedek klasörü sembolik bağlantı olamaz."
+
+#: includes/class-reslvd-easy-backup.php:265
+msgid "The backup path points to a file, not a folder."
+msgstr "Yedekleme yolu bir klasör yerine bir dosyayı gösteriyor."
+
+#: includes/class-reslvd-easy-backup.php:269
+msgid "The backup folder or its parent folder does not exist."
+msgstr "Yedek klasörü veya üst klasörü bulunamadı."
+
+#: includes/class-reslvd-easy-backup.php:273
+msgid "Please use a dedicated backup subfolder."
+msgstr "Yedekler için ayrı bir alt klasör kullanın."
+
+#: includes/class-reslvd-easy-backup.php:278
+msgid "Backups must not be stored inside a public WordPress or web directory. Please choose a folder outside the web root."
+msgstr "Yedekler herkese açık bir WordPress veya web dizinine kaydedilemez. Web kök dizininin dışında bir klasör seçin."
+
+#: includes/class-reslvd-easy-backup.php:282
+msgid "The backup folder could not be created. Please choose a writable path."
+msgstr "Yedek klasörü oluşturulamadı. Lütfen yazılabilir bir yol seçin."
+
+#: includes/class-reslvd-easy-backup.php:289
+msgid "The backup folder is not writable."
+msgstr "Yedek klasörüne yazılamıyor."
+
+#: includes/class-reslvd-easy-backup.php:297
+msgid "The backup folder must allow private permissions (0700) on this server. Please choose a dedicated writable folder."
+msgstr "Bu sunucuda yedek klasörünün erişim izinleri 0700 olarak ayarlanabilmelidir. Yazma izniniz olan ayrı bir klasör seçin."
+
+#: includes/class-reslvd-easy-backup.php:303
+msgid "This folder belongs to a different installation or contains an invalid ownership marker. Please choose a different folder."
+msgstr "Bu klasör başka bir kuruluma ait veya sahiplik bilgisi geçersiz. Başka bir klasör seçin."
+
+#: includes/class-reslvd-easy-backup.php:308
+msgid "The selected folder is not empty and is not yet managed by this plugin. Please choose a new subfolder."
+msgstr "Seçtiğiniz klasör boş değil ve henüz bu eklenti tarafından yönetilmiyor. Yeni bir alt klasör seçin."
+
+#: includes/class-reslvd-easy-backup.php:311
+msgid "The backup folder could not be initialized."
+msgstr "Yedek klasörü başlatılamadı."
+
+#: includes/class-reslvd-easy-backup.php:330
+msgid "Invalid backup ID."
+msgstr "Geçersiz yedek kimliği."
+
+#: includes/class-reslvd-easy-backup.php:334
+msgid "Invalid file type."
+msgstr "Geçersiz dosya türü."
+
+#: includes/class-reslvd-easy-backup.php:370
+msgid "The backup state could not be encoded."
+msgstr "Yedek durumu kodlanamadı."
+
+#: includes/class-reslvd-easy-backup.php:374
+msgid "The backup state could not be saved."
+msgstr "Yedek durumu kaydedilemedi."
+
+#: includes/class-reslvd-easy-backup.php:380
+msgid "The backup state could not be updated."
+msgstr "Yedek durumu güncellenemedi."
+
+#: includes/class-reslvd-easy-backup.php:386
+msgid "The backup state is missing verification data. Please start a new backup."
+msgstr "Yedekleme durumunda doğrulama bilgileri eksik. Yeni bir yedekleme başlatın."
+
+#. translators: %s: Type of backup file.
+#: includes/class-reslvd-easy-backup.php:394
+#, php-format
+msgid "An interrupted write operation was detected (%s). To avoid a corrupted backup, please start again."
+msgstr "Bir yazma işlemi yarıda kesildi (%s). Yedeğin bozulmaması için yedeklemeyi baştan başlatın."
+
+#: includes/class-reslvd-easy-backup.php:403
+msgid "The backup state is missing or corrupted."
+msgstr "Yedekleme durumu eksik veya bozuk."
+
+#: includes/class-reslvd-easy-backup.php:416
+msgid "Another backup request is still being processed. Please try again."
+msgstr "Bir yedek isteği hâlâ işleniyor. Lütfen tekrar deneyin."
+
+#: includes/class-reslvd-easy-backup.php:432
+msgid "The backup entry list could not be saved."
+msgstr "Yedek öğelerinin listesi kaydedilemedi."
+
+#: includes/class-reslvd-easy-backup.php:447
+msgid "The ZIP entry list could not be read."
+msgstr "ZIP arşivinin girdi listesi okunamadı."
+
+#: includes/class-reslvd-easy-backup.php:453
+msgid "The ZIP entry list is corrupted."
+msgstr "ZIP arşivinin girdi listesi bozuk."
+
+#: includes/class-reslvd-easy-backup.php:458
+msgid "The ZIP entry list could not be read completely."
+msgstr "ZIP arşivinin girdi listesi tümüyle okunamadı."
+
+#: includes/class-reslvd-easy-backup.php:469
+msgid "There is not enough free disk space for the backup."
+msgstr "Yedek için yeterli serbest disk alanı yok."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:484
+#, php-format
+msgid "Directory is not readable: %s"
+msgstr "Klasör okunamıyor: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:494
+#, php-format
+msgid "A symbolic link was found, so a complete backup cannot be guaranteed: %s"
+msgstr "Sembolik bağlantı bulundu. Yedeğin eksiksiz olacağı garanti edilemez: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:498
+#, php-format
+msgid "Filename is not UTF-8 compatible: %s"
+msgstr "Dosya adı UTF-8 ile uyumsuz: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:506
+#, php-format
+msgid "File is not readable: %s"
+msgstr "Dosya okunamıyor: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:511
+#, php-format
+msgid "File size could not be read: %s"
+msgstr "Dosya boyutu okunamadı: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:518
+#, php-format
+msgid "Unsupported file type: %s"
+msgstr "Desteklenmeyen dosya türü: %s"
+
+#: includes/class-reslvd-easy-backup.php:529
+msgid "The external wp-config.php is not readable or is a symbolic link."
+msgstr "Harici wp-config.php dosyası okunamıyor veya sembolik bir bağlantı."
+
+#: includes/class-reslvd-easy-backup.php:545
+msgid "The entry list could not be opened."
+msgstr "Girdi listesi açılamadı."
+
+#: includes/class-reslvd-easy-backup.php:549
+msgid "The entry list could not be positioned."
+msgstr "Girdi listesinde okuma konumu ayarlanamadı."
+
+#: includes/class-reslvd-easy-backup.php:554
+msgid "The entry list could not be read."
+msgstr "Girdi listesi okunamadı."
+
+#: includes/class-reslvd-easy-backup.php:561
+msgid "The entry list is corrupted."
+msgstr "Girdi listesi bozuldu."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:578
+#, php-format
+msgid "The source file was removed or is no longer readable: %s"
+msgstr "Kaynak dosya silindi veya artık okunamaz: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:583
+#, php-format
+msgid "The file size changed during the backup: %s. Please start the backup again."
+msgstr "Yedekleme sırasında dosya boyutu değişti: %s. Yedeklemeyi baştan başlatın."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:589
+#, php-format
+msgid "The file could not be opened: %s"
+msgstr "Dosya açılamadı: %s"
+
+#: includes/class-reslvd-easy-backup.php:593
+msgid "The source file could not be positioned."
+msgstr "Kaynak dosyada okuma konumu ayarlanamadı."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:600
+#, php-format
+msgid "The source file could not be read completely: %s"
+msgstr "Kaynak dosya tam olarak okunamadı: %s"
+
+#: includes/class-reslvd-easy-backup.php:645
+msgid "Unknown entry in the file list."
+msgstr "Dosya listesinde bilinmeyen bir giriş var."
+
+#: includes/class-reslvd-easy-backup.php:667
+msgid "The SQL data could not be compressed."
+msgstr "SQL verisi sıkıştırılamadı."
+
+#: includes/class-reslvd-easy-backup.php:671
+msgid "The database backup could not be written."
+msgstr "Veritabanı yedeği yazılamadı."
+
+#. translators: %s: Database error.
+#: includes/class-reslvd-easy-backup.php:683
+#, php-format
+msgid "The database tables could not be read: %s"
+msgstr "Veritabanı tabloları okunamadı: %s"
+
+#. translators: %s: Database view names.
+#: includes/class-reslvd-easy-backup.php:701
+#, php-format
+msgid "The database contains views that this version cannot export yet: %s"
+msgstr "Veritabanında bu sürümün henüz dışa aktaramadığı görünümler var: %s"
+
+#: includes/class-reslvd-easy-backup.php:704
+msgid "No database tables were found for the selected table prefix."
+msgstr "Seçilen ön eke sahip veritabanı tablosu bulunamadı."
+
+#. translators: 1: Table name, 2: Database error.
+#: includes/class-reslvd-easy-backup.php:729
+#, php-format
+msgid "The CREATE TABLE statement for %1$s could not be read: %2$s"
+msgstr "%1$s için CREATE TABLE ifadesi okunamadı: %2$s"
+
+#. translators: 1: Table name, 2: Database error.
+#: includes/class-reslvd-easy-backup.php:735
+#, php-format
+msgid "Column types for %1$s could not be read: %2$s"
+msgstr "%1$s için sütun türleri okunamadı: %2$s"
+
+#. translators: %s: Table name.
+#: includes/class-reslvd-easy-backup.php:741
+#, php-format
+msgid "Invalid column metadata in table %s"
+msgstr "%s tablosunda geçersiz sütun meta verisi var"
+
+#. translators: %s: Table name.
+#: includes/class-reslvd-easy-backup.php:752
+#, php-format
+msgid "No regular columns were found in table %s"
+msgstr "%s tablosunda normal sütun bulunamadı."
+
+#. translators: 1: Table name, 2: Database error.
+#: includes/class-reslvd-easy-backup.php:770
+#, php-format
+msgid "Table rows from %1$s could not be read: %2$s"
+msgstr "%1$s tablosundaki satırlar okunamadı: %2$s"
+
+#: includes/class-reslvd-easy-backup.php:814
+msgid "The compressed database export is missing or empty."
+msgstr "Sıkıştırılmış veritabanı çıktısı eksik veya boş."
+
+#: includes/class-reslvd-easy-backup.php:827
+msgid "The database export could not be read for the ZIP archive."
+msgstr "ZIP arşivine eklenecek veritabanı çıktısı okunamadı."
+
+#: includes/class-reslvd-easy-backup.php:831
+msgid "The database export could not be positioned."
+msgstr "Veritabanı dışa aktarma dosyasında okuma konumu ayarlanamadı."
+
+#: includes/class-reslvd-easy-backup.php:836
+msgid "The database export could not be read completely."
+msgstr "Veritabanı çıktısı tam olarak okunamadı."
+
+#: includes/class-reslvd-easy-backup.php:861
+msgid "No valid email recipient is configured. Open Settings to add an address."
+msgstr "Geçerli bir alıcı adresi ayarlanmamış. Ayarlar bölümünden bir e-posta adresi ekleyin."
+
+#. translators: 1: Recipient email address, 2: Optional mail server error.
+#: includes/class-reslvd-easy-backup.php:885
+#, php-format
+msgid "WordPress could not send the email to %1$s.%2$s Check your WordPress mail or SMTP configuration."
+msgstr "WordPress %1$s adresine e-posta gönderemedi.%2$s WordPress posta veya SMTP ayarlarınızı kontrol edin."
+
+#. translators: %s: Recipient email address.
+#: includes/class-reslvd-easy-backup.php:891
+#, php-format
+msgid "WordPress accepted the email for sending to %s. Inbox delivery is not guaranteed; check your spam folder if needed."
+msgstr "WordPress %s adresine gönderilecek e-postayı kabul etti. Teslimat garanti edilmez. Gerekirse spam klasörüne bakın."
+
+#: includes/class-reslvd-easy-backup.php:898
+msgid "Email notifications are turned off in Settings."
+msgstr "E-posta bildirimleri Ayarlar'da devre dışı bırakıldı."
+
+#. translators: %s: Website host.
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:904
+#, php-format
+msgid "[RESLVD Easy Backup] Backup completed - %s"
+msgstr "[RESLVD Easy Backup] Yedekleme tamamlandı - %s"
+
+#. translators: %s: Website host.
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:906
+#, php-format
+msgid "[RESLVD Easy Backup] Backup failed - %s"
+msgstr "[RESLVD Easy Backup] Yedekleme başarısız oldu - %s"
+
+#. translators: %s: Site URL.
+#. Translators: Leave the product name unchanged: Easy Backup.
+#: includes/class-reslvd-easy-backup.php:909
+#, php-format
+msgid ""
+"Your manual backup has completed successfully.\n"
+"\n"
+"Site: %s\n"
+"\n"
+"Open Easy Backup in the WordPress admin sidebar to download the ZIP.\n"
+"\n"
+"Only one completed backup is kept on the server. Download and store a copy elsewhere."
+msgstr ""
+"Elle başlattığınız yedekleme başarıyla tamamlandı.\n"
+"\n"
+"Site: %s\n"
+"\n"
+"ZIP dosyasını indirmek için WordPress yönetim panelinin yan menüsünden Easy Backup sayfasını açın.\n"
+"\n"
+"Sunucuda yalnızca son başarılı yedek saklanır. Bir kopyasını indirip başka bir yerde saklayın."
+
+#. translators: 1: Site URL, 2: Error details.
+#. Translators: Leave the product name unchanged: Easy Backup.
+#: includes/class-reslvd-easy-backup.php:911
+#, php-format
+msgid ""
+"Your manual backup could not be completed.\n"
+"\n"
+"Site: %1$s\n"
+"\n"
+"Details: %2$s\n"
+"\n"
+"Open Easy Backup in the WordPress admin sidebar for more information."
+msgstr ""
+"Elle başlattığınız yedekleme tamamlanamadı.\n"
+"\n"
+"Site: %1$s\n"
+"\n"
+"Ayrıntılar: %2$s\n"
+"\n"
+"Daha fazla bilgi için WordPress yönetim panelinin yan menüsünden Easy Backup sayfasını açın."
+
+#. translators: %s: Website host.
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:928
+#, php-format
+msgid "[RESLVD Easy Backup] Test email - %s"
+msgstr "[RESLVD Easy Backup] Deneme e-postası - %s"
+
+#. translators: %s: Site URL.
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:930
+#, php-format
+msgid ""
+"This is a test message from RESLVD Easy Backup.\n"
+"\n"
+"Site: %s\n"
+"\n"
+"If you received this email, your WordPress mail configuration can deliver mail to this address."
+msgstr ""
+"Bu, RESLVD Easy Backup tarafından gönderilen bir deneme mesajıdır.\n"
+"\n"
+"Site: %s\n"
+"\n"
+"Bu e-postayı aldıysanız WordPress posta yapılandırmanız bu adrese e-posta iletebiliyor."
+
+#: includes/class-reslvd-easy-backup.php:969
+msgid "The completed ZIP archive is empty."
+msgstr "Tamamlanmış ZIP arşivi boş."
+
+#: includes/class-reslvd-easy-backup.php:978
+msgid "The backup metadata could not be saved."
+msgstr "Yedek metadataları kaydedilemedi."
+
+#: includes/class-reslvd-easy-backup.php:986
+msgid "The completed backup could not be published."
+msgstr "Tamamlanan yedek indirmeye hazır hâle getirilemedi."
+
+#. translators: %d: Number of files.
+#: includes/class-reslvd-easy-backup.php:1043
+#, php-format
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d dosya"
+msgstr[1] "%d dosya"
+
+#. translators: %d: Number of database tables.
+#: includes/class-reslvd-easy-backup.php:1048
+#, php-format
+msgid "%d table"
+msgid_plural "%d tables"
+msgstr[0] "%d tablo"
+msgstr[1] "%d tablo"
+
+#. translators: Date and time format for wp_date().
+#: includes/class-reslvd-easy-backup.php:1064
+msgid "M j, Y \\a\\t H:i"
+msgstr "d.m.Y H:i"
+
+#. translators: %d: Number of files found.
+#: includes/class-reslvd-easy-backup.php:1079
+#, php-format
+msgid "Scanning files (%d found)."
+msgstr "Dosyalar taranıyor (%d dosya bulundu)."
+
+#. translators: 1: Files backed up, 2: Total number of files.
+#: includes/class-reslvd-easy-backup.php:1083
+#, php-format
+msgid "files: %1$d / %2$d"
+msgstr "Dosyalar: %1$d / %2$d"
+
+#: includes/class-reslvd-easy-backup.php:1086
+msgid "Preparing the database export."
+msgstr "Veritabanı dışa aktarılmaya hazırlanıyor."
+
+#. translators: 1: Completed tables, 2: Total number of tables.
+#: includes/class-reslvd-easy-backup.php:1090
+#, php-format
+msgid "Database: %1$d / %2$d tables"
+msgstr "Veritabanı: %1$d / %2$d tablo"
+
+#: includes/class-reslvd-easy-backup.php:1094
+msgid "Finalizing the archive."
+msgstr "Arşiv tamamlanıyor."
+
+#: includes/class-reslvd-easy-backup.php:1095
+msgid "Adding the database export to the ZIP archive."
+msgstr "Veritabanı çıktısı ZIP arşivine ekleniyor."
+
+#: includes/class-reslvd-easy-backup.php:1098
+msgid "Backup completed successfully."
+msgstr "Yedekleme başarıyla tamamlandı."
+
+#: includes/class-reslvd-easy-backup.php:1101
+msgid "Unknown status."
+msgstr "Bilinmeyen durum."
+
+#: includes/class-reslvd-easy-backup.php:1116
+msgid "Settings cannot be changed while a backup is running."
+msgstr "Yedekleme sırasında ayarlar değiştirilemez."
+
+#: includes/class-reslvd-easy-backup.php:1124
+msgid "Only one backup is kept in this version."
+msgstr "Bu sürümde sadece bir yedek saklanıyor."
+
+#: includes/class-reslvd-easy-backup.php:1127
+msgid "Invalid table selection."
+msgstr "Geçersiz tablo seçimi."
+
+#: includes/class-reslvd-easy-backup.php:1130
+msgid "Please enter a valid email address."
+msgstr "Geçerli bir e-posta adresi girin."
+
+#: includes/class-reslvd-easy-backup.php:1134
+msgid "Settings saved."
+msgstr "Ayarlar kaydedildi."
+
+#: includes/class-reslvd-easy-backup.php:1148
+msgid "A backup is already running. Please resume or cancel it first."
+msgstr "Bir yedekleme zaten devam ediyor. Önce bu işleme devam edin veya işlemi iptal edin."
+
+#: includes/class-reslvd-easy-backup.php:1161
+msgid "Temporary backup files could not be created."
+msgstr "Geçici yedek dosyaları oluşturulamadı."
+
+#: includes/class-reslvd-easy-backup.php:1186
+msgid "There is no active backup."
+msgstr "Devam eden bir yedekleme yok."
+
+#: includes/class-reslvd-easy-backup.php:1208
+msgid "The backup is in an invalid state."
+msgstr "Yedek, geçersiz bir durumda."
+
+#: includes/class-reslvd-easy-backup.php:1213
+msgid "Email status could not be confirmed."
+msgstr "E-posta durumu doğrulanamadı."
+
+#: includes/class-reslvd-easy-backup.php:1247
+msgid "The unfinished backup was removed."
+msgstr "Tamamlanmamış yedek silindi."
+
+#: includes/class-reslvd-easy-backup.php:1267
+msgid "The backup could not be deleted."
+msgstr "Yedek silinemedi."
+
+#: includes/class-reslvd-easy-backup.php:1271
+msgid "The backup was deleted."
+msgstr "Yedek silindi."
+
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:1298
+msgid "Please use the Download ZIP button in RESLVD Easy Backup."
+msgstr "RESLVD Easy Backup içindeki “ZIP’i indir” düğmesini kullanın."
+
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: includes/class-reslvd-easy-backup.php:1302
+msgid "Your session has expired. Reload RESLVD Easy Backup and try downloading again."
+msgstr "Oturumunuz sona erdi. RESLVD Easy Backup sayfasını yenileyip indirmeyi tekrar deneyin."
+
+#: includes/class-reslvd-easy-backup.php:1309
+msgid "The backup file could not be found."
+msgstr "Yedek dosyası bulunamadı."
+
+#. Translators: Leave the product name unchanged: Easy Backup.
+#: includes/class-reslvd-easy-backup.php:1395
+msgid "How’s Easy Backup working for you?"
+msgstr "Easy Backup hakkında ne düşünüyorsunuz?"
+
+#: includes/class-reslvd-easy-backup.php:1396
+msgid "We’d love to hear from you on WordPress.org. Even a few words help us improve. Thank you!"
+msgstr "Deneyiminizi WordPress.org’da paylaşın. Birkaç söz bile gelişmemize yardımcı olur. Teşekkürler!"
+
+#: includes/class-reslvd-easy-backup.php:1399
+msgid "Write a review"
+msgstr "Yorum yaz"
+
+#: includes/class-reslvd-easy-backup.php:1400
+msgid "on WordPress.org (opens in a new tab)"
+msgstr "WordPress.org’da (yeni sekmede açılır)"
+
+#. Translators: Leave the product name unchanged: Easy Backup.
+#: includes/class-reslvd-easy-backup.php:1420
+msgid "Your support helps me improve Easy Backup."
+msgstr "Desteğinizle Easy Backup eklentisini geliştirebiliyorum."
+
+#: includes/class-reslvd-easy-backup.php:1425 includes/class-reslvd-easy-backup.php:1486
+msgid "(opens in a new tab)"
+msgstr "(yeni sekmede açılır)"
+
+#: includes/class-reslvd-easy-backup.php:1430 includes/pro-comparison.php:59
+msgid "Compare Free & Pro"
+msgstr "Free ve Pro’yu karşılaştır"
+
+#. Translators: Leave the product name unchanged: Easy Backup Free.
+#: includes/class-reslvd-easy-backup.php:1471
+msgid "Easy Backup Free on RESLVD.com (opens in a new tab)"
+msgstr "RESLVD.com’da Easy Backup Free (yeni sekmede açılır)"
+
+#: includes/class-reslvd-easy-backup.php:1478
+msgid "FREE VERSION"
+msgstr "ÜCRETSİZ SÜRÜM"
+
+#: includes/class-reslvd-easy-backup.php:1481
+msgid "Manual backup"
+msgstr "Elle yedekleme"
+
+#: includes/class-reslvd-easy-backup.php:1488
+msgid "Link copied"
+msgstr "Bağlantı kopyalandı"
+
+#: includes/class-reslvd-easy-backup.php:1488
+msgid "Copy plugin link"
+msgstr "Eklenti bağlantısını kopyala"
+
+#: includes/class-reslvd-easy-backup.php:1492
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+#: includes/class-reslvd-easy-backup.php:1513
+msgid "Create a new backup"
+msgstr "Yeni bir yedek oluştur"
+
+#. translators: %s: Database table prefix.
+#: includes/class-reslvd-easy-backup.php:1518
+#, php-format
+msgid "Complete WordPress files and database tables with prefix %s."
+msgstr "Tüm WordPress dosyaları ve %s ön ekli veritabanı tabloları."
+
+#: includes/class-reslvd-easy-backup.php:1520
+msgid "Complete WordPress files and all database tables."
+msgstr "Tüm WordPress dosyaları ve tüm veritabanı tabloları."
+
+#: includes/class-reslvd-easy-backup.php:1532
+msgid "An existing backup can be resumed."
+msgstr "Başlatılmış bir yedeklemeyi sürdürebilirsiniz."
+
+#: includes/class-reslvd-easy-backup.php:1536
+msgid "Create backup"
+msgstr "Yedek oluştur"
+
+#: includes/class-reslvd-easy-backup.php:1537
+msgid "Resume"
+msgstr "Devam et"
+
+#: includes/class-reslvd-easy-backup.php:1538
+msgid "Cancel"
+msgstr "İptal"
+
+#: includes/class-reslvd-easy-backup.php:1541
+msgid "Only one completed backup is kept in this version."
+msgstr "Yalnızca başarıyla tamamlanan son yedek saklanır."
+
+#: includes/class-reslvd-easy-backup.php:1544
+msgid "Please keep this page open while the backup is running. If the connection is interrupted, you can return and continue later. To keep the backup consistent, avoid updating the website while a backup is in progress."
+msgstr "Yedekleme sırasında bu sayfayı açık tutun. Bağlantı kesilirse daha sonra geri dönüp devam edebilirsiniz. Verilerin tutarlı kalması için yedekleme sırasında siteyi güncellemeyin."
+
+#: includes/class-reslvd-easy-backup.php:1550
+msgid "Stored backup"
+msgstr "Kayıtlı yedek"
+
+#: includes/class-reslvd-easy-backup.php:1551
+msgid "Free keeps your latest completed backup on this server."
+msgstr "Ücretsiz sürüm, tamamlanan son yedeği bu sunucuda saklar."
+
+#: includes/class-reslvd-easy-backup.php:1591
+msgid "Most technical values are detected automatically. You can adjust only what needs manual control."
+msgstr "Teknik değerlerin çoğu otomatik algılanır. Yalnızca elle ayarlanması gerekenleri değiştirebilirsiniz."
+
+#: includes/class-reslvd-easy-backup.php:1599
+msgid "Backup storage path"
+msgstr "Yedekleme yolu"
+
+#: includes/class-reslvd-easy-backup.php:1599
+msgid "absolute server path, outside the web root"
+msgstr "sunucuda herkese açık web kök dizininin dışında mutlak yol"
+
+#: includes/class-reslvd-easy-backup.php:1601
+msgid "The folder will be created if needed. Example: /home/account/easybackup-backups-my-site. Do not place it inside public_html, www or wp-content."
+msgstr "Gerekirse klasör oluşturulur. Örnek: /home/account/easybackup-backups-my-site. Klasörü public_html, www veya wp-content içine yerleştirmeyin."
+
+#: includes/class-reslvd-easy-backup.php:1606
+msgid "Database tables"
+msgstr "Veritabanı tabloları"
+
+#: includes/class-reslvd-easy-backup.php:1608
+msgid "WordPress prefix only"
+msgstr "WordPress ön ekli olanlar"
+
+#: includes/class-reslvd-easy-backup.php:1609
+msgid "All tables in this database"
+msgstr "Tüm tablolar"
+
+#. translators: %s: Database table prefix, wrapped in code tags.
+#: includes/class-reslvd-easy-backup.php:1613
+#, php-format
+msgid "We recommend backing up tables with the detected prefix %s."
+msgstr "Algılanan %s ön ekine sahip tabloları yedeklemenizi öneririz."
+
+#: includes/class-reslvd-easy-backup.php:1617
+msgid "Notification email"
+msgstr "Bildirim e-postası"
+
+#: includes/class-reslvd-easy-backup.php:1619
+msgid "Your WordPress administrator email is used automatically unless you enter another address. Email delivery depends on your server's mail configuration."
+msgstr "Başka bir adres girmezseniz WordPress yönetici e-postası kullanılır. Teslimat, sunucunuzun e-posta ayarlarına bağlıdır."
+
+#: includes/class-reslvd-easy-backup.php:1620
+msgid "Send notifications after backup completion or failure"
+msgstr "Yedekleme tamamlandığında veya başarısız olduğunda bildirim gönder"
+
+#: includes/class-reslvd-easy-backup.php:1625
+msgid "WordPress path"
+msgstr "WordPress yolu"
+
+#: includes/class-reslvd-easy-backup.php:1626
+msgid "Database"
+msgstr "Veritabanı"
+
+#: includes/class-reslvd-easy-backup.php:1627
+msgid "64-bit"
+msgstr "64 bit"
+
+#: includes/class-reslvd-easy-backup.php:1627
+msgid "32-bit"
+msgstr "32 bit"
+
+#: includes/class-reslvd-easy-backup.php:1629
+msgid "Storage policy"
+msgstr "Saklama ilkesi"
+
+#: includes/class-reslvd-easy-backup.php:1631
+msgid "One completed backup maximum"
+msgstr "En fazla bir tamamlanmış yedek"
+
+#: includes/class-reslvd-easy-backup.php:1633
+msgid "Explore Pro for up to 90 restore points"
+msgstr "Pro ile 90’a kadar geri yükleme noktası oluşturun"
+
+#: includes/class-reslvd-easy-backup.php:1639
+msgid "Save settings"
+msgstr "Ayarları kaydet"
+
+#: includes/class-reslvd-easy-backup.php:1640
+msgid "Send test email"
+msgstr "Deneme e-postası gönder"
+
+#: includes/class-reslvd-easy-backup.php:1648
+#, php-format
+msgid "Backups contain sensitive data. Store ZIP files securely. A backup stored on the same server is not a substitute for an off-site backup. Each archive contains %1$s, %2$s and %3$s. Restore is manual in this version."
+msgstr "Yedekler hassas veriler içerir. ZIP dosyalarını güvenli bir yerde saklayın. Aynı sunucudaki yedek, başka bir konumdaki yedeğin yerini tutmaz. Her arşiv %1$s, %2$s ve %3$s içerir. Bu sürümde geri yükleme elle yapılır."
+
+#. Translators: Leave the product name unchanged: Easy Backup Pro.
+#: includes/pro-comparison.php:24
+msgid "Easy Backup Pro"
+msgstr "Easy Backup Pro"
+
+#: includes/pro-comparison.php:25
+msgid "Back up automatically."
+msgstr "Otomatik yedekleme."
+
+#: includes/pro-comparison.php:25
+msgid "Restore with confidence."
+msgstr "Güvenle geri yükleyin."
+
+#: includes/pro-comparison.php:34
+msgid "On your schedule"
+msgstr "Sizin planınıza göre"
+
+#: includes/pro-comparison.php:35
+msgid "Run backups hourly, every 12 hours, daily or weekly."
+msgstr "Saatte bir, 12 saatte bir, günlük veya haftalık yedek alın."
+
+#: includes/pro-comparison.php:43 includes/pro-comparison.php:85
+msgid "Up to 90 restore points"
+msgstr "90’a kadar geri yükleme noktası"
+
+#: includes/pro-comparison.php:44
+msgid "Choose an earlier version and test it before you restore."
+msgstr "Önceki bir sürümü seçin ve geri yüklemeden önce test edin."
+
+#: includes/pro-comparison.php:53
+msgid "Encrypted off-site copies"
+msgstr "Şifreli harici kopyalar"
+
+#: includes/pro-comparison.php:54
+msgid "Use your own NAS, SFTP, WebDAV or S3-compatible storage."
+msgstr "Kendi NAS, SFTP, WebDAV veya S3 uyumlu depolama alanınızı kullanın."
+
+#: includes/pro-comparison.php:60
+msgid "Hide comparison"
+msgstr "Karşılaştırmayı gizle"
+
+#: includes/pro-comparison.php:63
+msgid "Hide Pro suggestion"
+msgstr "Pro önerisini gizle"
+
+#: includes/pro-comparison.php:68
+msgid "Compare Free and Pro"
+msgstr "Free ve Pro’yu karşılaştır"
+
+#: includes/pro-comparison.php:71
+msgid "Features"
+msgstr "Özellikler"
+
+#: includes/pro-comparison.php:72
+msgid "Free"
+msgstr "Free"
+
+#: includes/pro-comparison.php:73
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/pro-comparison.php:79
+msgid "Manual"
+msgstr "Elle"
+
+#: includes/pro-comparison.php:80
+msgid "Manual, hourly, every 12 hours, daily or weekly"
+msgstr "Elle, saatte bir, 12 saatte bir, günlük veya haftalık"
+
+#: includes/pro-comparison.php:83
+msgid "Local history"
+msgstr "Yerel geçmiş"
+
+#: includes/pro-comparison.php:84
+msgid "Latest backup only"
+msgstr "Yalnızca son yedek"
+
+#: includes/pro-comparison.php:88
+msgid "Files"
+msgstr "Dosyalar"
+
+#: includes/pro-comparison.php:89
+msgid "Full ZIP each time"
+msgstr "Her seferinde tam ZIP"
+
+#: includes/pro-comparison.php:90
+msgid "Incremental backups of changed files"
+msgstr "Değişen dosyaların artımlı yedekleri"
+
+#: includes/pro-comparison.php:93
+msgid "Storage"
+msgstr "Depolama"
+
+#: includes/pro-comparison.php:94
+msgid "Local ZIP"
+msgstr "Yerel ZIP"
+
+#: includes/pro-comparison.php:95
+msgid "Local backups and encrypted copies on your own NAS, SFTP, WebDAV or S3-compatible storage"
+msgstr "Yerel yedekler ve kendi NAS, SFTP, WebDAV veya S3 uyumlu depolama alanınızda şifreli kopyalar"
+
+#: includes/pro-comparison.php:98
+msgid "Recovery"
+msgstr "Kurtarma"
+
+#: includes/pro-comparison.php:99
+msgid "Manual restore guide"
+msgstr "Elle geri yükleme kılavuzu"
+
+#: includes/pro-comparison.php:100
+msgid "Test restores and offline recovery tools"
+msgstr "Deneme amaçlı geri yüklemeler ve çevrimdışı kurtarma araçları"
+
+#: includes/pro-comparison.php:103
+msgid "Price"
+msgstr "Fiyat"
+
+#: includes/pro-comparison.php:104
+msgid "CHF 0"
+msgstr "CHF 0"
+
+#: includes/pro-comparison.php:105
+msgid "CHF 49 once (planned)"
+msgstr "Tek seferlik 49 CHF (planlanan)"
+
+#: includes/pro-comparison.php:111
+msgid "One-time purchase, no subscription"
+msgstr "Tek seferlik satın alma, abonelik yok"
+
+#: includes/pro-comparison.php:112
+msgid "Includes the purchased Pro release and support for one site. Future feature releases are sold separately."
+msgstr "Satın alınan Pro sürümünü ve tek site için desteği içerir. Yeni özellikler içeren sonraki sürümler ayrı satılır."
+
+#: includes/pro-comparison.php:114
+msgid "Separate plugin for a single WordPress site. Requires 64-bit PHP 8.2 or later."
+msgstr "Tek bir WordPress sitesi için ayrı bir eklenti. 64 bit PHP 8.2 veya üzeri gerekir."
+
+#: includes/pro-comparison.php:117
+msgid "Ask about Pro"
+msgstr "Pro hakkında soru sor"
+
+#. Translators: Leave the product name unchanged: Easy Backup.
+#: includes/class-reslvd-easy-backup-support.php:16
+msgid "Easy Backup Support"
+msgstr "Easy Backup · Destek"
+
+#: includes/class-reslvd-easy-backup-support.php:16
+msgid "Support"
+msgstr "Destek"
+
+#: includes/class-reslvd-easy-backup-support.php:39
+msgid "Other question"
+msgstr "Başka bir soru"
+
+#: includes/class-reslvd-easy-backup-support.php:40
+msgid "Backup error"
+msgstr "Yedekleme hatası"
+
+#: includes/class-reslvd-easy-backup-support.php:41
+msgid "Restore or data loss"
+msgstr "Geri yükleme veya veri kaybı"
+
+#: includes/class-reslvd-easy-backup-support.php:42
+msgid "Security concern"
+msgstr "Güvenlik sorunu"
+
+#: includes/class-reslvd-easy-backup-support.php:43
+msgid "How do I download my backup?"
+msgstr "Yedeğimi nasıl indiririm?"
+
+#: includes/class-reslvd-easy-backup-support.php:44
+msgid "Does the free version schedule backups?"
+msgstr "Ücretsiz sürümde yedekleme zamanlanabilir mi?"
+
+#: includes/class-reslvd-easy-backup-support.php:45
+msgid "What is included in the ZIP?"
+msgstr "ZIP içinde ne var?"
+
+#. translators: 1: Plugin version, 2: WordPress version, 3: PHP version, 4: zlib availability.
+#: includes/class-reslvd-easy-backup-support.php:53
+#, php-format
+msgid "Plugin %1$s · WordPress %2$s · PHP %3$s · zlib %4$s"
+msgstr "Eklenti %1$s · WordPress %2$s · PHP %3$s · zlib %4$s"
+
+#: includes/class-reslvd-easy-backup-support.php:53
+msgid "yes"
+msgstr "evet"
+
+#: includes/class-reslvd-easy-backup-support.php:53
+msgid "no"
+msgstr "hayır"
+
+#: includes/class-reslvd-easy-backup-support.php:94 includes/class-reslvd-easy-backup-support.php:236
+msgid "Administrator access required."
+msgstr "Yönetici erişimi gerekli."
+
+#: includes/class-reslvd-easy-backup-support.php:99
+msgid "Please confirm the support connection."
+msgstr "Destek hizmetine bağlanmayı onaylayın."
+
+#: includes/class-reslvd-easy-backup-support.php:103
+msgid "Private support requires HTTPS on this WordPress installation."
+msgstr "Özel destek, bu WordPress kurulumunda HTTPS gerektirir."
+
+#: includes/class-reslvd-easy-backup-support.php:111
+msgid "Unable to verify this administrator."
+msgstr "Bu yönetici doğrulanamadı."
+
+#: includes/class-reslvd-easy-backup-support.php:160
+msgid "Could not reach private support. Check My tickets before resending or contact hello@reslvd.com."
+msgstr "Özel desteğe ulaşılamadı. Yeniden göndermeden önce “Taleplerim” bölümünü kontrol edin veya hello@reslvd.com adresine yazın."
+
+#: includes/class-reslvd-easy-backup-support.php:167
+msgid "Connect to reslvd.com for this request"
+msgstr "Bu istek için reslvd.com’a bağlan"
+
+#: includes/class-reslvd-easy-backup-support.php:184 includes/class-reslvd-easy-backup-support.php:250
+msgid "New ticket"
+msgstr "Yeni talep"
+
+#: includes/class-reslvd-easy-backup-support.php:185
+msgid "Topic"
+msgstr "Konu"
+
+#: includes/class-reslvd-easy-backup-support.php:191
+msgid "Subject (optional)"
+msgstr "Başlık (isteğe bağlı)"
+
+#: includes/class-reslvd-easy-backup-support.php:193
+msgid "Message"
+msgstr "Mesaj"
+
+#: includes/class-reslvd-easy-backup-support.php:195
+msgid "For a preset question, leave the subject and message blank. Otherwise describe what happened. Never include passwords, logs or private files."
+msgstr "Hazır bir soru için başlığı ve mesajı boş bırakın. Aksi hâlde ne olduğunu açıklayın. Asla parola, günlük kaydı veya özel dosya eklemeyin."
+
+#: includes/class-reslvd-easy-backup-support.php:196
+msgid "Include these system details"
+msgstr "Bu sistem bilgilerini ekle"
+
+#: includes/class-reslvd-easy-backup-support.php:197
+msgid "Send this ticket to RESLVD support."
+msgstr "Bu talebi RESLVD desteğine gönder."
+
+#: includes/class-reslvd-easy-backup-support.php:199
+msgid "Send private ticket"
+msgstr "Özel destek talebi gönder"
+
+#: includes/class-reslvd-easy-backup-support.php:205
+msgid "Open"
+msgstr "Açık"
+
+#: includes/class-reslvd-easy-backup-support.php:206
+msgid "Pending"
+msgstr "Beklemede"
+
+#: includes/class-reslvd-easy-backup-support.php:207
+msgid "Answered"
+msgstr "Yanıtlandı"
+
+#: includes/class-reslvd-easy-backup-support.php:208 includes/class-reslvd-easy-backup-support.php:209
+msgid "Resolved"
+msgstr "Çözüldü"
+
+#: includes/class-reslvd-easy-backup-support.php:210
+msgid "Closed"
+msgstr "Kapalı"
+
+#: includes/class-reslvd-easy-backup-support.php:216
+msgid "You"
+msgstr "Siz"
+
+#: includes/class-reslvd-easy-backup-support.php:223
+msgid "Reopen ticket"
+msgstr "Talebi yeniden aç"
+
+#: includes/class-reslvd-easy-backup-support.php:225
+msgid "Reply"
+msgstr "Yanıt"
+
+#: includes/class-reslvd-easy-backup-support.php:226
+msgid "Send reply"
+msgstr "Yanıt gönder"
+
+#: includes/class-reslvd-easy-backup-support.php:227
+msgid "Contact the support team"
+msgstr "Destek ekibiyle iletişime geç"
+
+#: includes/class-reslvd-easy-backup-support.php:228
+msgid "Mark resolved"
+msgstr "Çözüldü olarak işaretle"
+
+#: includes/class-reslvd-easy-backup-support.php:230
+msgid "Refresh"
+msgstr "Yenile"
+
+#. Translators: Leave the product name unchanged: Easy Backup.
+#: includes/class-reslvd-easy-backup-support.php:241
+msgid "Easy Backup · Support"
+msgstr "Easy Backup · Destek"
+
+#: includes/class-reslvd-easy-backup-support.php:243
+msgid "Private tickets are linked to this site and your WordPress account. Check My tickets here for replies."
+msgstr "Özel talepler bu siteye ve WordPress hesabınıza bağlıdır. Yanıtları “Taleplerim” bölümünden takip edin."
+
+#: includes/class-reslvd-easy-backup-support.php:244
+msgid "By submitting a form below you connect to reslvd.com and share the site URL, a pseudonymous account identifier and the submitted ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may receive a standard FAQ answer."
+msgstr "Aşağıdaki formlardan birini gönderdiğinizde reslvd.com’a bağlanarak site adresini, takma adlı bir hesap kimliğini ve talep bilgilerini paylaşırsınız. RESLVD isteği siteniz üzerinden doğrular. Yedekler ve günlükler eklenmez. Hazır sorulara SSS bölümünden standart bir yanıt verilebilir."
+
+#: includes/class-reslvd-easy-backup-support.php:245
+msgid "Support & privacy"
+msgstr "Destek ve gizlilik"
+
+#: includes/class-reslvd-easy-backup-support.php:249
+msgid "My tickets"
+msgstr "Taleplerim"
+
+#: includes/class-reslvd-easy-backup-support.php:256
+msgid "Your unsent text. Copy it before reopening My tickets."
+msgstr "Metniniz gönderilmedi. “Taleplerim” bölümünü yeniden açmadan önce kopyalayın."
+
+#: includes/class-reslvd-easy-backup-support.php:262
+msgid "No tickets yet."
+msgstr "Henüz talep yok."
+
+#: includes/class-reslvd-easy-backup-zip.php:19
+msgid "The ZIP archive could not be written. Please check disk space and file permissions."
+msgstr "ZIP arşivinin oluşturulması başarısız oldu. Lütfen disk alanını ve dosya izinlerini kontrol edin."
+
+#: includes/class-reslvd-easy-backup-zip.php:27
+msgid "ZIP64 requires a 64-bit PHP environment."
+msgstr "ZIP64, 64-bit PHP ortamı gerektirir."
+
+#: includes/class-reslvd-easy-backup-zip.php:36
+msgid "The ZIP archive could not be opened."
+msgstr "ZIP arşivi açılamadı."
+
+#: includes/class-reslvd-easy-backup-zip.php:41
+msgid "The ZIP archive could not be positioned."
+msgstr "ZIP arşivinde yazma konumu ayarlanamadı."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup-zip.php:49
+#, php-format
+msgid "Invalid or excessively long filename for ZIP: %s"
+msgstr "ZIP için geçersiz veya çok uzun dosya adı: %s"
+
+#: includes/class-reslvd-easy-backup-zip.php:55
+msgid "The ZIP position could not be determined."
+msgstr "ZIP pozisyonu belirlenemedi."
+
+#: includes/class-reslvd-easy-backup-zip.php:142
+msgid "The ZIP header could not be updated."
+msgstr "ZIP başlığı güncellenemedi."
+
+#: includes/class-reslvd-easy-backup-zip.php:146
+msgid "The ZIP64 header could not be updated."
+msgstr "ZIP64 başlığı güncellenemedi."
+
+#: includes/class-reslvd-easy-backup-zip.php:150
+msgid "The ZIP data could not be written to disk."
+msgstr "ZIP verileri diske yazılamadı."
+
+#: includes/class-reslvd-easy-backup-zip.php:185
+msgid "The ZIP archive could not be finalized."
+msgstr "ZIP arşivi sonlandırılamadı."
+
+#: reslvd-easy-backup.php
+msgid "https://reslvd.com/reslvd-easy-backup/"
+msgstr "https://reslvd.com/reslvd-easy-backup/"
+
+#: reslvd-easy-backup.php
+msgid "FREE VERSION — Now in 13 languages. Back up your WordPress files and database to one downloadable ZIP on your server. No cloud account needed."
+msgstr "ÜCRETSİZ SÜRÜM — Artık 13 dilde. WordPress dosyalarınızı ve veritabanınızı sunucunuza yedekleyip tek bir ZIP olarak indirin. Bulut hesabı gerekmez."
+
+#: reslvd-easy-backup.php
+msgid "https://reslvd.com"
+msgstr "https://reslvd.com"
+
+#: reslvd-easy-backup.php
+msgid "RESLVD.com"
+msgstr "RESLVD.com"
+
+#. Translators: Leave the product name unchanged: RESLVD Easy Backup.
+#: reslvd-easy-backup.php
+msgid "RESLVD Easy Backup"
+msgstr "RESLVD Easy Backup"
+
+#: includes/class-reslvd-easy-backup.php:956
+msgid "WordPress files"
+msgstr "WordPress dosyaları"
+
+#: includes/class-reslvd-easy-backup.php:957
+msgid "SQL dump in gzip format (possibly multiple gzip members)"
+msgstr "gzip biçiminde SQL dökümü (birden fazla gzip akışı içerebilir)"
+
+#: includes/class-reslvd-easy-backup.php:958
+msgid "External wp-config.php, if present"
+msgstr "Varsa harici wp-config.php dosyası"
+
+#: includes/class-reslvd-easy-backup.php:960
+msgid "This backup is not a verified restore test. Data may change while the backup is running."
+msgstr "Bu yedeğin geri yüklenebildiği doğrulanmadı. Yedekleme sırasında veriler değişebilir."
+
+#: includes/pro-comparison.php:113 includes/class-reslvd-easy-backup-support.php:242
+msgid "RESLVD provides support in English and German only."
+msgstr "RESLVD yalnızca İngilizce ve Almanca destek sunar."

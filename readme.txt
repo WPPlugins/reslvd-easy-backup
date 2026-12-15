@@ -5,13 +5,19 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.21
+Stable tag: 2.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-FREE VERSION — Back up your WordPress files and database to a downloadable ZIP on your own server. No cloud account or external service required.
+FREE VERSION — Now in 13 languages. Back up your WordPress files and database to one downloadable ZIP on your server. No cloud account needed.
 
 == Description ==
+
+= RESLVD Easy Backup now speaks 13 languages =
+
+New in 2.0.1 — Follow your backup from the first click to the confirmation email in your language. You’ll also find a step-by-step guide to restoring your site in each of the 13 languages.
+
+English · Deutsch (Deutschland, Schweiz) · Español (España, México) · Français · Bahasa Indonesia · Italiano · 日本語 · Nederlands · Polski · Português (Brasil) · Русский · Türkçe · Tiếng Việt
 
 **FREE VERSION** — Before you update WordPress, a theme or a plugin, download a copy of your site files and database in one ZIP.
 
@@ -71,8 +77,13 @@ Need scheduled backups or a longer history? Easy Backup Pro is a separate plugin
 2. Follow the progress bar as Easy Backup prepares the database export.
 3. Choose a private backup folder, select which tables to include and set up optional email notifications.
 4. Check the date and size of your latest backup and download the ZIP on mobile.
+5. The backup screen in Japanese, one of 13 languages available in the free version.
 
 == FAQ ==
+
+= How do I change the plugin language? =
+
+In WordPress, go to Users → Profile → Language. Choose an installed language and save your profile. RESLVD Easy Backup follows your selection without changing the language visitors see.
 
 = What does RESLVD Easy Backup back up? =
 
@@ -130,9 +141,20 @@ The Free and Pro comparison runs locally. If you dismiss the suggestion, your br
 
 Private support is optional and requires HTTPS. In Easy Backup → Support, submitting a form connects to [RESLVD support](https://reslvd.com/support/). RESLVD receives the site URL, a pseudonymous administrator identifier and the submitted ticket data, then verifies the request over HTTPS using admin-ajax.php. You can choose to include the plugin, WordPress and PHP versions and zlib availability. No backup or log is attached. Return to My tickets for replies. [Public support on WordPress.org](https://wordpress.org/support/plugin/reslvd-easy-backup/) is also available.
 
+RESLVD provides support in English and German only.
+
 You can also email hello@reslvd.com. [RESLVD support terms and privacy](https://reslvd.com/support/).
 
+== Upgrade Notice ==
+
+= 2.0.1 =
+Back up WordPress in 13 languages. Version 2.0.1 includes translated progress messages, emails and manual restore guides. Your existing backup settings stay the same.
+
 == Changelog ==
+
+= 2.0.1 =
+* Added translations for 14 WordPress locales, including backup messages, emails, support and restore instructions.
+* Fixed a problem that could block new backups after a database restore. New backups now omit the temporary job status.
 
 = 1.1.21 =
 * Moved the optional coffee invitation directly below Stored backup and added a Donate via PayPal button. The cup animation respects reduced motion preferences.

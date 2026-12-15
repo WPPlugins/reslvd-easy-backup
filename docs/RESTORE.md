@@ -1,12 +1,14 @@
 # RESLVD Easy Backup: Backup and Restore Guide
 
+[Deutsch (Deutschland)](RESTORE.de_DE.md) · [Deutsch (Schweiz)](RESTORE.de_CH.md) · [Español (España)](RESTORE.es_ES.md) · [Español (México)](RESTORE.es_MX.md) · [Français](RESTORE.fr_FR.md) · [Bahasa Indonesia](RESTORE.id_ID.md) · [Italiano](RESTORE.it_IT.md) · [日本語](RESTORE.ja.md) · [Nederlands](RESTORE.nl_NL.md) · [Polski](RESTORE.pl_PL.md) · [Português (Brasil)](RESTORE.pt_BR.md) · [Русский](RESTORE.ru_RU.md) · [Türkçe](RESTORE.tr_TR.md) · [Tiếng Việt](RESTORE.vi.md)
+
 Manual backups for **single WordPress installations**. No Bash, no `mysqldump`, no server cron job, no external sign-up and no cloud dependency.
 
 ## Installation
 
 [See the backup workflow and screenshots](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
-1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup.1.1.21.zip`.
+1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `reslvd-easy-backup.2.0.1.zip`.
 2. Activate the plugin and select **Easy Backup** near the top of the WordPress admin sidebar.
 3. Review the suggested backup folder. It must be **outside the public web root** and writable by PHP. If WordPress cannot create the folder automatically, enter a suitable absolute server path and click **Save settings**.
 4. Optionally choose whether only the WordPress table prefix or all tables in the database should be exported, and adjust the notification email address. By default, RESLVD Easy Backup uses your WordPress administrator email. Notifications can be turned off in Settings.
@@ -23,7 +25,7 @@ Manual backups for **single WordPress installations**. No Bash, no `mysqldump`, 
 
 ## Manual restore
 
-**Test on a staging or development environment first.** Version 1.1 does **not** include a restore button and has not been verified on production systems.
+**Test on a staging or development environment first.** Version 2.0.1 does **not** include a restore button and has not been verified on production systems.
 
 1. Extract the ZIP file locally and read `manifest.json`. Confirm that the archive belongs to the correct site and table scope.
 2. Before making changes, create an additional backup of the target site and database.
@@ -43,7 +45,7 @@ A WordPress database may change while the multi-step backup is running. The expo
 - Database views are not exported yet; existing views in the selected scope trigger a clear error.
 - Very large database fields, huge tables, proxy limits, low PHP memory or very large directory listings may still prevent the backup despite the chunked design.
 - ZIP CRC checksums are calculated while writing. The plugin does **not** perform an automated restore verification.
-- No automatic backups, cloud storage, incremental backups, multisite backups or one-click restore in version 1.1.
+- No automatic backups, cloud storage, incremental backups, multisite backups or one-click restore in version 2.0.1.
 - Administrative permissions (`manage_options`) are required to run, download and delete backups. WordPress nonces are used as well.
 - The backup folder remains on the server after deactivation or uninstallation. **Do not delete backups unless you have your own external copy.**
 
@@ -55,6 +57,8 @@ A WordPress database may change while the multi-step backup is running. The expo
 - Success and error notifications use `wp_mail()`. Use the **Send test email** button to check whether WordPress accepts a message. A successful result does not guarantee inbox delivery; configure a reliable SMTP transport and check spam filtering if mail is missing.
 
 ## Private support
+
+RESLVD provides support in English and German only.
 
 Backups run locally without a support connection. To contact RESLVD over HTTPS, open **Easy Backup → Support**. Submitting a support form sends the site URL, a pseudonymous administrator ID and the request details to RESLVD. The plugin does not attach backups or logs. Never paste passwords or other secrets into a ticket.
 

@@ -109,7 +109,8 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div class="rb-pro-offer">
             <div>
                 <strong><?php esc_html_e( 'One-time purchase, no subscription', 'reslvd-easy-backup' ); ?></strong>
-                <p><?php esc_html_e( 'Includes the purchased Pro release and support for one site. Future feature releases are sold separately.', 'reslvd-easy-backup' ); ?></p>
+                <p><?php esc_html_e( 'Includes the purchased Pro release and support for one site. Future feature releases are sold separately.', 'reslvd-easy-backup' ); ?>
+                    <?php esc_html_e( 'RESLVD provides support in English and German only.', 'reslvd-easy-backup' ); ?></p>
                 <p><?php esc_html_e( 'Separate plugin for a single WordPress site. Requires 64-bit PHP 8.2 or later.', 'reslvd-easy-backup' ); ?></p>
             </div>
             <a class="rb-pro-contact" href="<?php echo esc_url( 'mailto:hello@reslvd.com?subject=Easy%20Backup%20Pro' ); ?>">
