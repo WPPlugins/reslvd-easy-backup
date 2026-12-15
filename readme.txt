@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.17
+Stable tag: 1.1.18
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,8 @@ FREE VERSION — Back up your WordPress files and database to a downloadable ZIP
 == Description ==
 
 **FREE VERSION** — Before you update WordPress, a theme or a plugin, download a copy of your site files and database in one ZIP.
+
+[Watch the 20-second tour and see screenshots](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 Open **Easy Backup** in your WordPress dashboard and click **Create backup**. Follow the progress on screen, then click **Download ZIP** to save the archive to your computer. It includes your site files and a gzip-compressed SQL export of your database.
 
@@ -116,6 +118,8 @@ Backups stay on your server and the plugin sends no telemetry. If you enable not
 
 RESLVD Easy Backup processes website files and database contents locally on your server. It does not send backups, usage data or telemetry to third-party services. If email notifications are enabled, WordPress sends an email containing your site address and backup status to the address you configure using your site's own mail transport. Backups can contain personal data and credentials; protect and store them accordingly.
 
+The optional tour and product links open the Easy Backup website in a new tab. The copy button copies only the public product URL. It does not include your site address or backup details.
+
 The optional review link opens WordPress.org in a new tab. The plugin does not track clicks or send backup details to WordPress.org.
 
 The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
@@ -129,6 +133,10 @@ Private support is optional and requires HTTPS. In Easy Backup → Support, subm
 You can also email hello@reslvd.com. [RESLVD support terms and privacy](https://reslvd.com/support/).
 
 == Changelog ==
+
+= 1.1.18 =
+* Open the 20-second backup tour and screenshots from Easy Backup or the Installed Plugins screen.
+* Copy the public plugin link from the dashboard to share it with a colleague.
 
 = 1.1.17 =
 * Added an optional Free and Pro comparison under Easy Backup → Explore Pro and a dismissible suggestion below completed backups.

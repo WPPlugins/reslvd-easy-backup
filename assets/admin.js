@@ -20,6 +20,24 @@
     let running = false;
     let active = !!RESLVD_EASY_BACKUP.active;
 
+    const copyLink = app.querySelector('.rb-guide button');
+    if (copyLink) {
+        const status = copyLink.nextElementSibling;
+        let clearStatus;
+        copyLink.hidden = false;
+        copyLink.addEventListener('click', async () => {
+            clearTimeout(clearStatus);
+            status.textContent = '';
+            try {
+                await navigator.clipboard.writeText(copyLink.dataset.url);
+                status.textContent = copyLink.dataset.copied;
+                clearStatus = setTimeout(() => { status.textContent = ''; }, 2200);
+            } catch {
+                window.prompt(copyLink.title, copyLink.dataset.url);
+            }
+        });
+    }
+
     const pro = $('rb-pro');
     const compare = $('rb-pro-toggle');
     const again = $('rb-pro-again');

@@ -9,6 +9,8 @@ final class RESLVD_Easy_Backup {
     const NONCE    = 'reslvd_easy_backup_admin';
     const PAGE     = 'reslvd-easy-backup';
     const ADMIN_PAGE = 'admin.php?page=' . self::PAGE;
+    const PRODUCT_URL = 'https://reslvd.com/reslvd-easy-backup/';
+    const TOUR_URL = self::PRODUCT_URL . '#tour-title';
     const DONATE_URL = 'https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF';
 
     private static $page_hook;
@@ -112,9 +114,9 @@ final class RESLVD_Easy_Backup {
             return $links;
         }
         $logo_url = plugins_url( 'assets/reslvd-logo.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' );
-        $links[] = '<a class="reslvd-easy-backup-brand-meta" href="' . esc_url( 'https://reslvd.com' ) . '" target="_blank" rel="noopener noreferrer" aria-label="Visit RESLVD.com (opens in a new tab)">' .
+        $links[] = '<a class="reslvd-easy-backup-brand-meta" href="' . esc_url( self::TOUR_URL ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr__( 'Easy Backup 20-second tour (opens in a new tab)', 'reslvd-easy-backup' ) . '">' .
             '<img src="' . esc_url( $logo_url ) . '" alt="RESLVD" width="91" height="14" loading="lazy" style="width:91px;height:auto;vertical-align:middle;margin-right:6px;" />' .
-            esc_html__( 'Visit website', 'reslvd-easy-backup' ) . '</a>';
+            esc_html__( '20-second tour', 'reslvd-easy-backup' ) . '</a>';
         if ( current_user_can( 'manage_options' ) ) {
             $links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer" title="' . esc_attr__( 'Donate via PayPal', 'reslvd-easy-backup' ) . '"><strong>' .
                 esc_html__( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ) . '</strong> ' .
@@ -1332,7 +1334,7 @@ final class RESLVD_Easy_Backup {
             <div class="rb-shell">
                 <div class="rb-heading">
                     <div class="rb-heading-main">
-                        <a class="rb-brand-logo" href="<?php echo esc_url( 'https://reslvd.com' ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Visit RESLVD.com (opens in a new tab)">
+                        <a class="rb-brand-logo" href="<?php echo esc_url( self::PRODUCT_URL ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Easy Backup Free on RESLVD.com (opens in a new tab)', 'reslvd-easy-backup' ); ?>">
                             <img src="<?php echo esc_url( plugins_url( 'assets/reslvd-logo.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="RESLVD" width="255" height="37" />
                             <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
                         </a>
@@ -1341,7 +1343,23 @@ final class RESLVD_Easy_Backup {
                             <img src="<?php echo esc_url( plugins_url( 'assets/easy-backup.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="Easy Backup" width="353" height="63" />
                             <span class="rb-edition"><?php esc_html_e( 'FREE VERSION', 'reslvd-easy-backup' ); ?></span>
                         </h1>
-                        <p>Manual backup <span aria-hidden="true">·</span> v<?php echo esc_html( RESLVD_EASY_BACKUP_VERSION ); ?></p>
+                        <div class="rb-intro">
+                            <p>Manual backup <span aria-hidden="true">·</span> v<?php echo esc_html( RESLVD_EASY_BACKUP_VERSION ); ?></p>
+                            <div class="rb-guide">
+                                <a href="<?php echo esc_url( self::TOUR_URL ); ?>" target="_blank" rel="noopener noreferrer">
+                                    <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor" stroke="none"/></svg>
+                                    <?php esc_html_e( '20-second tour', 'reslvd-easy-backup' ); ?>
+                                    <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
+                                </a>
+                                <button type="button" hidden data-url="<?php echo esc_url( self::PRODUCT_URL ); ?>" data-copied="<?php esc_attr_e( 'Link copied', 'reslvd-easy-backup' ); ?>" aria-label="<?php esc_attr_e( 'Copy plugin link', 'reslvd-easy-backup' ); ?>" title="<?php esc_attr_e( 'Copy plugin link', 'reslvd-easy-backup' ); ?>">
+                                    <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                    <span><?php esc_html_e( 'Copy link', 'reslvd-easy-backup' ); ?></span>
+                                </button>
+                                <span role="status"></span>
+                            </div>
+                        </div>
                     </div>
                     <div class="rb-art" aria-hidden="true">
                         <img src="<?php echo esc_url( plugins_url( 'assets/backup.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" alt="" width="360" height="220" />
