@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Mencadangkan dan memulihkan situs
 
-Sebelum memperbarui situs, simpan berkas WordPress dan basis data dalam satu ZIP. Simpan ZIP di komputer Anda atau pilih folder server di pengaturan.
+Sebelum memperbarui situs, simpan berkas dan basis data WordPress dalam satu ZIP di komputer atau server Anda.
 
 [Lihat tur 20 detik](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## Pengaturan awal
 
-1. Pasang **RESLVD Easy Backup** dari direktori WordPress atau unggah `reslvd-easy-backup.2.1.1.zip` melalui **Plugin → Tambah Plugin Baru → Unggah Plugin**. Aktifkan plugin.
-2. **Easy Backup → Pengaturan** · **Pilih folder cadangan secara otomatis**.
+1. Pasang **RESLVD Easy Backup** dari direktori WordPress atau unggah `reslvd-easy-backup.2.1.2.zip` melalui **Plugin → Tambah Plugin Baru → Unggah Plugin**. Aktifkan plugin.
+2. Buka **Easy Backup → Pengaturan**. Untuk mencadangkan ke server, biarkan **Pilih folder cadangan secara otomatis** aktif. Untuk menentukan jalur sendiri, nonaktifkan opsi ini. Di **Folder cadangan**, pilih folder privat yang dapat ditulisi di luar WordPress dan direktori web publik.
 3. Di bagian **Tabel basis data**, pilihan **Dengan awalan WordPress** biasanya cukup. Jika Anda memilih **Semua tabel**, tabel aplikasi lain di basis data ini juga dicadangkan dan akan ditimpa saat pemulihan.
 4. Ingin menerima notifikasi? Periksa alamat email dan aktifkan notifikasi. Gunakan **Kirim email uji coba** untuk memeriksa penerimaan email tanpa menyimpan perubahan.
 5. Klik **Simpan pengaturan**.
 
 ## Simpan ZIP ke komputer
 
-**Easy Backup → Cadangan → Simpan ZIP ke komputer**. Biarkan tab ini terbuka selama ekspor. Simpan ZIP yang tidak terenkripsi di tempat aman.
+**Easy Backup → Cadangan → Simpan ZIP ke komputer**. Biarkan tab ini terbuka. Tunggu hingga pencadangan selesai sebelum menyunting situs. Simpan ZIP yang tidak terenkripsi di tempat aman.
 
-Gunakan HTTPS dan peramban terbaru untuk mengunduh langsung. Peramban ini dapat menyimpan sementara hingga 256 MiB. Untuk cadangan yang lebih besar, gunakan peramban dengan akses berkas langsung.
+Gunakan HTTPS dan peramban terbaru. Tanpa akses berkas langsung, peramban dapat menyimpan hingga 256 MiB di memori. Untuk cadangan yang lebih besar, gunakan peramban dengan akses langsung atau simpan ZIP di server.
 
-## Membuat cadangan
+## ZIP di server Anda
 
 1. Buka **Easy Backup → Cadangan**. Periksa cakupan cadangan di bagian **Cadangkan situs Anda**.
 2. Klik **Buat cadangan**. Biarkan tab terbuka dan jangan sunting situs hingga pencadangan selesai.
@@ -34,7 +34,7 @@ Gunakan HTTPS dan peramban terbaru untuk mengunduh langsung. Peramban ini dapat 
 - `site/` berisi semua berkas biasa dan folder di bawah `ABSPATH`, termasuk folder kosong.
 - `database.sql.gz` berisi ekspor SQL terkompresi dari tabel yang dipilih.
 - `manifest.json` mencantumkan situs, waktu, versi WordPress, cakupan tabel, dan jumlah berkas.
-- Jika berkas konfigurasi ditemukan satu tingkat di atas `ABSPATH`, berkas itu disertakan sebagai `external-config/wp-config.php`.
+- Jika berkas konfigurasi ditemukan satu tingkat di atas `ABSPATH`, berkas itu disertakan sebagai `external-config/wp-config.php`. Berkas eksternal lainnya tidak disertakan.
 
 ## Memulihkan situs secara manual
 
@@ -49,18 +49,20 @@ Gunakan HTTPS dan peramban terbaru untuk mengunduh langsung. Peramban ini dapat 
 5. Periksa data akses basis data dan awalan tabel di `wp-config.php`. Periksa URL situs. Jika berganti domain, gunakan alat pencarian dan penggantian yang mendukung data berseri.
 6. Masuk ke WordPress dan periksa halaman, pos, gambar, serta fungsi utama situs.
 
-## Persyaratan
+## Persyaratan dan batasan
 
 - WordPress 6.4 atau lebih baru untuk satu situs, PHP 7.4 64-bit atau lebih baru, dan zlib dengan `gzencode()`. Arsip besar menggunakan ZIP64.
-- **ZIP lokal** — Folder privat yang dapat ditulisi. Server Unix harus mendukung izin `0700`. Pastikan alias server web tidak membuat folder ini bisa diakses publik.
+- **ZIP di server Anda** — Folder privat yang dapat ditulisi. Server Unix harus mendukung izin `0700`. Pastikan alias server web tidak membuat folder ini bisa diakses publik.
 - Hak administrator (`manage_options`). Nonce WordPress turut melindungi permintaan. **Simpan ZIP ke komputer** (`install_plugins`).
+- Free membuat cadangan penuh secara manual. Penjadwalan, pencadangan inkremental, penyimpanan cloud, dan Multisite tidak didukung.
+- Tautan simbolis atau tampilan basis data yang dipilih akan menghentikan pencadangan. Tabel, bidang, atau folder besar bisa melampaui batas memori atau waktu.
 - Folder cadangan tetap ada setelah plugin dihapus. Simpan salinan di luar server sebelum menghapus folder.
 
 ## Catatan teknis
 
-**ZIP lokal** · **Ruang penyimpanan.** Sediakan ruang untuk berkas situs tanpa kompresi, ekspor SQL dalam format gzip, berkas sementara, dan cadangan sebelumnya.
+**ZIP di server Anda** · **Ruang penyimpanan.** Sediakan ruang untuk berkas situs tanpa kompresi, ekspor SQL dalam format gzip, berkas sementara, dan cadangan sebelumnya.
 
-**ZIP lokal** · **Proses.** Pencadangan berlangsung bertahap tanpa Bash, `mysqldump`, atau cron. Berkas kerja tetap di folder privat. ID tugas yang sedang berjalan tidak disertakan dalam ekspor.
+**ZIP di server Anda** · **Proses.** Pencadangan berlangsung bertahap tanpa Bash, `mysqldump`, atau cron. Berkas kerja tetap di folder privat. ID tugas yang sedang berjalan tidak disertakan dalam ekspor.
 
 **Konsistensi.** Tabel dibaca berurutan. Pesanan baru bisa mengubah data saat pencadangan. Jika perlu, hentikan penulisan sementara dan buat cadangan server terpisah dengan data yang konsisten. Pemeriksaan CRC pada ZIP tidak memastikan pemulihan berhasil.
 

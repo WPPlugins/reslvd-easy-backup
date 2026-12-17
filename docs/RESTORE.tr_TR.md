@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Sitenizi yedekleme ve geri yükleme
 
-Güncellemeden önce WordPress dosyalarınızı ve veritabanınızı tek bir ZIP dosyasına kaydedin. ZIP dosyasını bilgisayarınıza kaydedin veya ayarlardan sunucuda bir klasör seçin.
+Güncellemeden önce WordPress dosyalarınızı ve veritabanınızı bilgisayarınızda veya sunucunuzda tek bir ZIP dosyasına kaydedin.
 
 [20 saniyelik tanıtımı izleyin](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## İlk kurulum
 
-1. **RESLVD Easy Backup** eklentisini WordPress dizininden kurun veya **Eklentiler → Yeni eklenti ekle → Eklenti yükle** yoluyla `reslvd-easy-backup.2.1.1.zip` dosyasını yükleyin. Eklentiyi etkinleştirin.
-2. **Easy Backup → Ayarlar** · **Yedekleme klasörünü otomatik seç**.
+1. **RESLVD Easy Backup** eklentisini WordPress dizininden kurun veya **Eklentiler → Yeni eklenti ekle → Eklenti yükle** yoluyla `reslvd-easy-backup.2.1.2.zip` dosyasını yükleyin. Eklentiyi etkinleştirin.
+2. **Easy Backup → Ayarlar** bölümünü açın. Sunucu yedekleri için **Yedekleme klasörünü otomatik seç** seçeneğini açık bırakın. Yolu kendiniz belirlemek için bu seçeneği kapatın. **Yedek klasörü** alanına WordPress ve web kök dizini dışında, yazılabilir ve özel bir klasörün yolunu girin.
 3. **Veritabanı tabloları** bölümünde genellikle **WordPress ön ekli olanlar** yeterlidir. **Tüm tablolar** seçeneği, aynı veritabanındaki diğer uygulamaların tablolarını da yedekler. Geri yüklemede bu tabloların da üzerine yazılır.
 4. Bildirim almak için e-posta adresinizi kontrol edip bildirimleri açın. **Deneme e-postası gönder** ile ayarları kaydetmeden teslimatı sınayabilirsiniz.
 5. **Ayarları kaydet** düğmesine tıklayın.
 
 ## ZIP dosyasını bilgisayara kaydet
 
-**Easy Backup → Yedekler → ZIP dosyasını bilgisayara kaydet**. Dışa aktarma sırasında bu sekmeyi açık tutun. Şifrelenmemiş ZIP dosyasını güvenli bir yerde saklayın.
+**Easy Backup → Yedekler → ZIP dosyasını bilgisayara kaydet**. Bu sekmeyi açık tutun. Sitenizi düzenlemek için yedeklemenin bitmesini bekleyin. Şifrelenmemiş ZIP dosyasını güvenli bir yerde saklayın.
 
-Doğrudan indirmek için HTTPS ve güncel bir tarayıcı kullanın. Bu tarayıcı geçici olarak 256 MiB’a kadar veri saklayabilir. Daha büyük yedekler için dosyalara doğrudan erişebilen bir tarayıcı kullanın.
+HTTPS ve güncel bir tarayıcı kullanın. Dosyalara doğrudan erişimi olmayan tarayıcılar bellekte en fazla 256 MiB tutabilir. Daha büyük yedekler için doğrudan erişimi olan bir tarayıcı kullanın veya ZIP dosyasını sunucuya kaydedin.
 
-## Yedek oluşturma
+## Sunucunuzdaki ZIP dosyası
 
 1. **Easy Backup → Yedekler** bölümünü açın. **Sitenizi yedekleyin** başlığı altında nelerin yedekleneceğini kontrol edin.
 2. **Yedek oluştur** düğmesine tıklayın. Yedekleme bitene kadar sekmeyi açık tutun ve sitenizde değişiklik yapmayın.
@@ -34,7 +34,7 @@ Doğrudan indirmek için HTTPS ve güncel bir tarayıcı kullanın. Bu tarayıc�
 - `site/`, `ABSPATH` altındaki tüm normal dosyaları ve boş klasörler dâhil tüm klasörleri içerir.
 - `database.sql.gz`, seçili tabloların sıkıştırılmış SQL dökümüdür.
 - `manifest.json` dosyasında site, zaman, WordPress sürümü, tablo kapsamı ve dosya sayısı bulunur.
-- Yapılandırma dosyası `ABSPATH` dizininin bir üstünde bulunursa `external-config/wp-config.php` olarak eklenir.
+- Yapılandırma dosyası `ABSPATH` dizininin bir üstünde bulunursa `external-config/wp-config.php` olarak eklenir. Diğer harici dosyalar yedeklenmez.
 
 ## Siteyi elle geri yükleme
 
@@ -49,18 +49,20 @@ Doğrudan indirmek için HTTPS ve güncel bir tarayıcı kullanın. Bu tarayıc�
 5. `wp-config.php` içindeki veritabanı erişim bilgilerini ve tablo ön ekini kontrol edin. Site adreslerini doğrulayın. Alan adı değişiyorsa serileştirilmiş verileri destekleyen bir arama ve değiştirme aracı kullanın.
 6. WordPress’te oturum açın. Sayfaları, yazıları, görselleri ve temel işlevleri kontrol edin.
 
-## Gereksinimler
+## Gereksinimler ve sınırlar
 
 - Tek siteli WordPress 6.4 veya üzeri, 64 bit PHP 7.4 veya üzeri ve `gzencode()` destekli zlib gerekir. Büyük arşivlerde ZIP64 kullanılır.
-- **Yerel ZIP** — Özel ve yazılabilir bir klasör gerekir. Unix sunucusunda `0700` izinleri verilebilmelidir. Web sunucusundaki takma adların klasörü dışarıya açmadığından emin olun.
+- **Sunucunuzdaki ZIP dosyası** — Özel ve yazılabilir bir klasör gerekir. Unix sunucusunda `0700` izinleri verilebilmelidir. Web sunucusundaki takma adların klasörü dışarıya açmadığından emin olun.
 - Yönetici yetkisi (`manage_options`) gerekir. WordPress nonce değerleri isteklere ek koruma sağlar. **ZIP dosyasını bilgisayara kaydet** (`install_plugins`).
+- Free ile tam yedekleri elle oluşturursunuz. Zamanlama, artımlı yedekleme, bulut depolama ve Multisite desteği yoktur.
+- Sembolik bağlantılar ve seçilen veritabanı görünümleri yedeklemeyi durdurur. Büyük tablolar, alanlar veya klasörler bellek ya da süre sınırını aşabilir.
 - Eklentiyi kaldırdığınızda yedek klasörü kalır. Klasörü silmeden önce sunucu dışında bir kopya saklayın.
 
 ## Teknik bilgiler
 
-**Yerel ZIP** · **Disk alanı.** Sıkıştırılmamış site dosyaları, gzip biçimindeki SQL dökümü, geçici dosyalar ve önceki yedek için yer ayırın.
+**Sunucunuzdaki ZIP dosyası** · **Disk alanı.** Sıkıştırılmamış site dosyaları, gzip biçimindeki SQL dökümü, geçici dosyalar ve önceki yedek için yer ayırın.
 
-**Yerel ZIP** · **İlerleme.** Yedekleme Bash, `mysqldump` veya cron olmadan kısa adımlarla çalışır. Çalışma dosyaları özel klasörde kalır. Etkin işlemin kimliği dışa aktarılmaz.
+**Sunucunuzdaki ZIP dosyası** · **İlerleme.** Yedekleme Bash, `mysqldump` veya cron olmadan kısa adımlarla çalışır. Çalışma dosyaları özel klasörde kalır. Etkin işlemin kimliği dışa aktarılmaz.
 
 **Tutarlılık.** Tablolar sırayla okunur. Bu sırada yeni siparişler verileri değiştirebilir. Gerekirse yazma işlemlerini durdurup sunucuda ayrı bir tutarlı yedek oluşturun. ZIP için CRC denetimi geri yüklemeyi doğrulamaz.
 

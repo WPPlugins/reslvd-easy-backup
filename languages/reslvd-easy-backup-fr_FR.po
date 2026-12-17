@@ -2,8 +2,8 @@
 # Distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: RESLVD Easy Backup 2.1.1\n"
-"PO-Revision-Date: 2026-12-17 10:00+0000\n"
+"Project-Id-Version: RESLVD Easy Backup 2.1.2\n"
+"PO-Revision-Date: 2026-12-17 10:43+0000\n"
 "Last-Translator: RESLVD Easy Backup\n"
 "Language-Team: fr_FR\n"
 "Language: fr_FR\n"
@@ -716,8 +716,8 @@ msgid "Latest backup"
 msgstr "Dernière sauvegarde"
 
 #: includes/class-reslvd-easy-backup.php:1690
-msgid "Download your latest server backup again whenever you like."
-msgstr "Téléchargez à nouveau la dernière sauvegarde du serveur à tout moment."
+msgid "The server keeps only your last completed backup. You can download it again anytime."
+msgstr "Le serveur ne conserve que la dernière sauvegarde terminée. Vous pouvez la télécharger à nouveau à tout moment."
 
 #: includes/class-reslvd-easy-backup.php:1729
 msgid "Choose a folder, database tables and an email address."
@@ -799,8 +799,8 @@ msgstr "Envoyer un e-mail de test"
 
 #: includes/class-reslvd-easy-backup.php:1793
 #, php-format
-msgid "The ZIP contains %1$s, %2$s and %3$s. It may include credentials. Keep a copy somewhere safe off the server."
-msgstr "Le ZIP contient %1$s, %2$s et %3$s, et peut inclure des identifiants. Gardez une copie en lieu sûr hors du serveur."
+msgid "The ZIP contains %1$s, %2$s and %3$s. It may include credentials. Keep a copy somewhere safe off the server. Restores are manual."
+msgstr "Le ZIP contient %1$s, %2$s et %3$s, et peut inclure des identifiants. Gardez une copie en lieu sûr hors du serveur. La restauration est manuelle."
 
 #. Translators: Leave the product name unchanged: Easy Backup Pro.
 #: includes/pro-comparison.php:24
@@ -897,7 +897,7 @@ msgstr "Stockage"
 
 #: includes/pro-comparison.php:94
 msgid "ZIP on your server"
-msgstr "ZIP local"
+msgstr "ZIP sur votre serveur"
 
 #: includes/pro-comparison.php:95
 msgid "Local backups plus encrypted copies on a NAS or S3-compatible storage, or via SFTP or WebDAV"
@@ -1226,9 +1226,9 @@ msgstr "Utilisez Easy Backup sur un site WordPress individuel."
 msgid "Save a ZIP to your computer or choose a server folder in settings."
 msgstr "Enregistrez un ZIP sur votre ordinateur ou choisissez un dossier du serveur dans les réglages."
 
-#: includes/class-reslvd-easy-backup.php:1059
-msgid "Test on a separate installation first."
-msgstr "Testez d’abord sur une installation distincte."
+#: includes/class-reslvd-easy-backup.php:1059 includes/trait-reslvd-easy-backup-portable.php:167
+msgid "Data may change during backup. Test your restore separately. The plugin doesn’t verify restores automatically."
+msgstr "Les données peuvent changer pendant la sauvegarde. Testez la restauration à part. L’extension ne la vérifie pas automatiquement."
 
 #: includes/class-reslvd-easy-backup.php:1665
 msgid "Server folder ready"
@@ -1239,8 +1239,8 @@ msgid "Save ZIP to computer"
 msgstr "Enregistrer le ZIP sur l’ordinateur"
 
 #: includes/class-reslvd-easy-backup.php:1682
-msgid "Keep this tab open during export. Store the unencrypted ZIP securely."
-msgstr "Gardez cet onglet ouvert pendant l’export. Conservez le ZIP non chiffré en lieu sûr."
+msgid "Keep this tab open and wait until the backup finishes before editing your site. Store the unencrypted ZIP securely."
+msgstr "Gardez cet onglet ouvert et attendez la fin de la sauvegarde avant de modifier le site. Conservez le ZIP non chiffré en lieu sûr."
 
 #: includes/class-reslvd-easy-backup.php:1736
 msgid "Choose the backup folder automatically"

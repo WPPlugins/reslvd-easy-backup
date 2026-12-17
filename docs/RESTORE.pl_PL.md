@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Tworzenie i przywracanie kopii zapasowej
 
-Przed aktualizacją zapisz pliki WordPressa i bazę danych w jednym archiwum ZIP. Zapisz ZIP na komputerze lub wybierz folder na serwerze w ustawieniach.
+Przed aktualizacją zapisz pliki i bazę danych WordPressa w jednym archiwum ZIP na komputerze lub serwerze.
 
 [Zobacz 20-sekundową prezentację](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## Pierwsza konfiguracja
 
-1. Zainstaluj **RESLVD Easy Backup** z katalogu WordPressa lub prześlij `reslvd-easy-backup.2.1.1.zip` w sekcji **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Włącz wtyczkę.
-2. **Easy Backup → Ustawienia** · **Automatycznie wybierz folder kopii zapasowych**.
+1. Zainstaluj **RESLVD Easy Backup** z katalogu WordPressa lub prześlij `reslvd-easy-backup.2.1.2.zip` w sekcji **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Włącz wtyczkę.
+2. Otwórz **Easy Backup → Ustawienia**. Przy zapisie na serwerze pozostaw włączoną opcję **Automatycznie wybierz folder kopii zapasowych**. Aby podać własną ścieżkę, wyłącz tę opcję. W polu **Katalog kopii** wskaż prywatny katalog z prawem zapisu poza WordPressem i publicznym katalogiem witryny.
 3. W sekcji **Tabele bazy danych** zwykle wystarczy opcja **Z prefiksem WordPressa**. Opcja **Wszystkie tabele** obejmuje też tabele innych aplikacji w tej bazie. Import zastąpi również te tabele.
 4. Chcesz otrzymywać powiadomienia? Sprawdź adres i zaznacz pole wyboru. Opcja **Wyślij e-mail testowy** sprawdza wysyłkę bez zapisywania zmian.
 5. Kliknij **Zapisz ustawienia**.
 
 ## Zapisz ZIP na komputerze
 
-**Easy Backup → Kopie zapasowe → Zapisz ZIP na komputerze**. Podczas eksportu pozostaw tę kartę otwartą. Przechowuj niezaszyfrowany plik ZIP w bezpiecznym miejscu.
+**Easy Backup → Kopie zapasowe → Zapisz ZIP na komputerze**. Zostaw tę kartę otwartą. Z edycją witryny poczekaj na zakończenie tworzenia kopii. Przechowuj niezaszyfrowany plik ZIP w bezpiecznym miejscu.
 
-Do bezpośredniego pobierania użyj HTTPS i aktualnej przeglądarki. Ta przeglądarka może tymczasowo przechować do 256 MiB. Do większych kopii użyj przeglądarki z bezpośrednim dostępem do plików.
+Użyj HTTPS i aktualnej przeglądarki. Bez bezpośredniego dostępu do plików przeglądarka może przechować w pamięci do 256 MiB. Przy większych kopiach użyj przeglądarki z bezpośrednim dostępem lub zapisz ZIP na serwerze.
 
-## Tworzenie kopii
+## ZIP na serwerze
 
 1. Otwórz **Easy Backup → Kopie zapasowe**. Sprawdź zakres w sekcji **Utwórz kopię witryny**.
 2. Kliknij **Utwórz kopię**. Nie zamykaj karty ani nie zmieniaj witryny do zakończenia operacji.
@@ -34,7 +34,7 @@ Opcja **Anuluj** odrzuca niedokończoną kopię. **Usuń** usuwa gotowe archiwum
 - `site/` zawiera zwykłe pliki i wszystkie katalogi w `ABSPATH`, także puste.
 - `database.sql.gz` zawiera skompresowany eksport SQL wybranych tabel.
 - `manifest.json` podaje adres witryny, datę, wersję WordPressa, zakres tabel i liczbę plików.
-- `external-config/wp-config.php` trafia do archiwum, jeśli konfiguracja znajduje się poziom wyżej niż `ABSPATH`.
+- `external-config/wp-config.php` trafia do archiwum, jeśli konfiguracja znajduje się poziom wyżej niż `ABSPATH`. Pozostałe pliki zewnętrzne są pomijane.
 
 ## Ręczne przywracanie witryny
 
@@ -49,18 +49,20 @@ Opcja **Anuluj** odrzuca niedokończoną kopię. **Usuń** usuwa gotowe archiwum
 5. Sprawdź dane logowania i prefiks tabel w `wp-config.php` oraz adresy URL witryny. Przy zmianie domeny użyj narzędzia do wyszukiwania i zamiany obsługującego dane serializowane.
 6. Zaloguj się i sprawdź strony, wpisy, obrazki oraz najważniejsze funkcje.
 
-## Wymagania
+## Wymagania i ograniczenia
 
 - Pojedyncza witryna z WordPressem 6.4 lub nowszym, 64-bitowy PHP od wersji 7.4 i zlib z `gzencode()`. Duże archiwa korzystają z ZIP64.
-- **Lokalny ZIP** — Prywatny katalog z prawem zapisu. W systemie Unix musi obsługiwać uprawnienia `0700`. Sprawdź, czy aliasy serwera WWW nie udostępniają katalogu publicznie.
+- **ZIP na serwerze** — Prywatny katalog z prawem zapisu. W systemie Unix musi obsługiwać uprawnienia `0700`. Sprawdź, czy aliasy serwera WWW nie udostępniają katalogu publicznie.
 - Uprawnienia administratora (`manage_options`). WordPress dodatkowo zabezpiecza żądania za pomocą tokenów nonce. **Zapisz ZIP na komputerze** (`install_plugins`).
+- Wersja bezpłatna tworzy pełne kopie ręcznie. Nie obsługuje harmonogramów, kopii przyrostowych, chmury ani sieci witryn.
+- Dowiązania symboliczne i wybrane widoki bazy danych przerywają tworzenie kopii. Duże tabele, pola i katalogi mogą przekroczyć limity czasu lub pamięci.
 - Po odinstalowaniu wtyczki katalog pozostaje na serwerze. Przed usunięciem zachowaj kopię poza serwerem.
 
 ## Informacje techniczne
 
-**Lokalny ZIP** · **Miejsce.** Uwzględnij nieskompresowane pliki, eksport SQL w gzip, pliki tymczasowe i poprzednią kopię.
+**ZIP na serwerze** · **Miejsce.** Uwzględnij nieskompresowane pliki, eksport SQL w gzip, pliki tymczasowe i poprzednią kopię.
 
-**Lokalny ZIP** · **Przebieg.** Kopia powstaje etapami bez użycia Bash, `mysqldump` ani cron. Pliki robocze pozostają w prywatnym katalogu. Eksport pomija identyfikator bieżącego zadania.
+**ZIP na serwerze** · **Przebieg.** Kopia powstaje etapami bez użycia Bash, `mysqldump` ani cron. Pliki robocze pozostają w prywatnym katalogu. Eksport pomija identyfikator bieżącego zadania.
 
 **Spójność.** Tabele są odczytywane kolejno. Nowe zamówienia mogą zmienić dane. W razie potrzeby wstrzymaj zapis i wykonaj dodatkową spójną kopię serwera. Sumy CRC w ZIP nie zastępują próby przywrócenia.
 

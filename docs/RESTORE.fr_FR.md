@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Sauvegarde et restauration
 
-Avant une mise à jour, enregistrez les fichiers WordPress et la base de données dans un ZIP. Enregistrez un ZIP sur votre ordinateur ou choisissez un dossier du serveur dans les réglages.
+Avant une mise à jour, sauvegardez les fichiers et la base de données de WordPress dans un seul ZIP, sur votre ordinateur ou votre serveur.
 
 [Voir la visite guidée de 20 secondes](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## Configuration initiale
 
-1. Installez **RESLVD Easy Backup** depuis le répertoire WordPress ou téléversez `reslvd-easy-backup.2.1.1.zip` via **Extensions → Ajouter une extension → Téléverser une extension**. Activez l’extension.
-2. **Easy Backup → Réglages** · **Choisir automatiquement le dossier de sauvegarde**.
+1. Installez **RESLVD Easy Backup** depuis le répertoire WordPress ou téléversez `reslvd-easy-backup.2.1.2.zip` via **Extensions → Ajouter une extension → Téléverser une extension**. Activez l’extension.
+2. Ouvrez **Easy Backup → Réglages**. Pour sauvegarder sur le serveur, laissez **Choisir automatiquement le dossier de sauvegarde** activé. Pour choisir le chemin, désactivez cette option et indiquez sous **Dossier de sauvegarde** un dossier privé accessible en écriture hors de WordPress et de la racine web publique.
 3. Sous **Tables de la base de données**, **Avec préfixe WordPress** suffit généralement. L’option **Toutes les tables** inclut les tables des autres applications de cette base. L’importation les remplacera aussi.
 4. Pour recevoir les notifications, vérifiez l’adresse et cochez la case. **Envoyer un e-mail de test** permet de tester l’envoi sans enregistrer les modifications.
 5. Cliquez sur **Enregistrer les réglages**.
 
 ## Enregistrer le ZIP sur l’ordinateur
 
-**Easy Backup → Sauvegardes → Enregistrer le ZIP sur l’ordinateur**. Gardez cet onglet ouvert pendant l’export. Conservez le ZIP non chiffré en lieu sûr.
+**Easy Backup → Sauvegardes → Enregistrer le ZIP sur l’ordinateur**. Gardez cet onglet ouvert et attendez la fin de la sauvegarde avant de modifier le site. Conservez le ZIP non chiffré en lieu sûr.
 
-Utilisez HTTPS et un navigateur récent pour le téléchargement direct. Ce navigateur peut stocker temporairement jusqu’à 256 Mio. Pour les sauvegardes plus volumineuses, utilisez un navigateur avec accès direct aux fichiers.
+Utilisez HTTPS et un navigateur récent. Sans accès direct aux fichiers, le navigateur peut garder jusqu’à 256 Mio en mémoire. Pour les sauvegardes plus volumineuses, utilisez un navigateur avec accès direct ou enregistrez le ZIP sur le serveur.
 
-## Créer une sauvegarde
+## ZIP sur votre serveur
 
 1. Ouvrez **Easy Backup → Sauvegardes** et vérifiez le contenu prévu sous **Sauvegarder votre site**.
 2. Cliquez sur **Sauvegarder**. Gardez cet onglet ouvert et attendez la fin de la sauvegarde avant de modifier le site.
@@ -34,7 +34,7 @@ Utilisez HTTPS et un navigateur récent pour le téléchargement direct. Ce navi
 - `site/` contient les fichiers ordinaires et les dossiers de `ABSPATH`, même vides.
 - `database.sql.gz` contient l’export SQL compressé des tables choisies.
 - `manifest.json` précise le site, la date, la version de WordPress, la sélection de tables et le nombre de fichiers.
-- `external-config/wp-config.php` est inclus si le fichier de configuration est détecté juste au-dessus de `ABSPATH`.
+- `external-config/wp-config.php` est inclus si le fichier de configuration est détecté juste au-dessus de `ABSPATH`. Les autres fichiers externes sont exclus.
 
 ## Restaurer le site manuellement
 
@@ -49,18 +49,20 @@ Utilisez HTTPS et un navigateur récent pour le téléchargement direct. Ce navi
 5. Vérifiez les identifiants et le préfixe des tables dans `wp-config.php` ainsi que les URL du site. Pour changer de domaine, utilisez un outil de recherche et de remplacement compatible avec les données sérialisées.
 6. Connectez-vous. Vérifiez les pages, les articles, les images et les fonctions principales.
 
-## Prérequis
+## Prérequis et limites
 
 - WordPress 6.4 ou version ultérieure en site unique, PHP 7.4 ou version ultérieure en 64 bits et zlib avec `gzencode()`. Les grandes archives utilisent ZIP64.
-- **ZIP local** — Dossier privé accessible en écriture. Sous Unix, les droits `0700` doivent être possibles. Vérifiez que les alias du serveur web ne rendent pas le dossier public.
+- **ZIP sur votre serveur** — Dossier privé accessible en écriture. Sous Unix, les droits `0700` doivent être possibles. Vérifiez que les alias du serveur web ne rendent pas le dossier public.
 - Droits d’administration (`manage_options`). Les nonces de WordPress protègent aussi les requêtes. **Enregistrer le ZIP sur l’ordinateur** (`install_plugins`).
+- La version gratuite crée des sauvegardes complètes manuelles, sans planification, sauvegarde incrémentielle, stockage cloud ni multisite.
+- Les liens symboliques et les vues sélectionnées interrompent la sauvegarde. Des tables, champs ou dossiers volumineux peuvent dépasser les limites de mémoire ou de temps.
 - Le dossier reste en place après la désinstallation. Conservez une copie externe avant de le supprimer.
 
 ## Notes techniques
 
-**ZIP local** · **Espace.** Prévoyez de la place pour les fichiers non compressés, l’export SQL gzip, les fichiers temporaires et la sauvegarde précédente.
+**ZIP sur votre serveur** · **Espace.** Prévoyez de la place pour les fichiers non compressés, l’export SQL gzip, les fichiers temporaires et la sauvegarde précédente.
 
-**ZIP local** · **Déroulement.** Le traitement se fait par étapes, sans Bash, `mysqldump` ni cron. Les fichiers de travail restent dans le dossier privé. L’identifiant de la tâche en cours est exclu de l’export.
+**ZIP sur votre serveur** · **Déroulement.** Le traitement se fait par étapes, sans Bash, `mysqldump` ni cron. Les fichiers de travail restent dans le dossier privé. L’identifiant de la tâche en cours est exclu de l’export.
 
 **Cohérence.** Les tables sont lues successivement. De nouvelles commandes peuvent modifier les données. Au besoin, suspendez les écritures et faites aussi une sauvegarde cohérente du serveur. Les contrôles CRC du ZIP ne remplacent pas un test de restauration.
 

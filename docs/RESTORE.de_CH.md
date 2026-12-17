@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Sichern und wiederherstellen
 
-Sichere vor einem Update deine WordPress-Dateien und die Datenbank in einer ZIP-Datei. Speichere die ZIP-Datei auf deinem Computer oder wähle in den Einstellungen einen Serverordner.
+Sichere vor einem Update deine WordPress-Dateien und die Datenbank als ZIP auf deinem Computer oder Server.
 
 [20-Sekunden-Tour ansehen](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## Einmal einrichten
 
-1. Installiere **RESLVD Easy Backup** über das WordPress-Verzeichnis. Alternativ wählst du `reslvd-easy-backup.2.1.1.zip` unter **Plugins → Neues Plugin hinzufügen → Plugin hochladen** aus. Aktiviere das Plugin.
-2. **Easy Backup → Einstellungen** · **Backup-Ordner automatisch auswählen**.
+1. Installiere **RESLVD Easy Backup** über das WordPress-Verzeichnis. Alternativ wählst du `reslvd-easy-backup.2.1.2.zip` unter **Plugins → Neues Plugin hinzufügen → Plugin hochladen** aus. Aktiviere das Plugin.
+2. Öffne **Easy Backup → Einstellungen**. Für Server-Backups kannst du **Backup-Ordner automatisch auswählen** aktiviert lassen. Für einen eigenen Pfad deaktiviere die Option und gib unter **Backup-Ordner** einen privaten, beschreibbaren Ordner ausserhalb von WordPress und des öffentlichen Webverzeichnisses an.
 3. Unter **Datenbanktabellen** genügt meist **Mit WordPress-Präfix**. **Alle Tabellen** sichert auch Tabellen anderer Anwendungen in derselben Datenbank. Beim Import werden diese ebenfalls ersetzt.
 4. Möchtest du E-Mails erhalten? Prüfe die Adresse und aktiviere die Benachrichtigungen. Mit **Test-E-Mail senden** prüfst du den Versand, ohne Änderungen zu speichern.
 5. Klicke auf **Einstellungen speichern**.
 
 ## ZIP auf dem Computer speichern
 
-**Easy Backup → Backups → ZIP auf dem Computer speichern**. Lass den Tab während des Exports offen. Bewahre die unverschlüsselte ZIP-Datei sicher auf.
+**Easy Backup → Backups → ZIP auf dem Computer speichern**. Lass den Tab offen und warte mit Änderungen an deiner Website, bis das Backup fertig ist. Bewahre die unverschlüsselte ZIP-Datei sicher auf.
 
-Nutze für den Direktdownload HTTPS und einen aktuellen Browser. Dein Browser kann bis zu 256 MiB zwischenspeichern. Nutze für grössere Backups einen Browser mit direktem Dateizugriff.
+Nutze HTTPS und einen aktuellen Browser. Ohne direkten Dateizugriff kann der Browser bis zu 256 MiB zwischenspeichern. Für grössere Backups nutze einen Browser mit direktem Dateizugriff oder speichere das ZIP auf dem Server.
 
-## Backup erstellen
+## ZIP auf deinem Server
 
 1. Öffne **Easy Backup → Backups**. Prüfe den Umfang unter **Deine Website sichern**.
 2. Klicke auf **Backup erstellen**. Lass den Tab offen und ändere währenddessen nichts an deiner Website.
@@ -34,7 +34,7 @@ Nutze für den Direktdownload HTTPS und einen aktuellen Browser. Dein Browser ka
 - `site/` enthält die regulären Dateien und alle Ordner unter `ABSPATH`, auch leere Ordner.
 - `database.sql.gz` enthält die ausgewählten Tabellen als komprimierten SQL-Export.
 - `manifest.json` nennt Website, Zeitpunkt, WordPress-Version, Tabellenumfang und Dateianzahl.
-- `external-config/wp-config.php` ist enthalten, wenn das Plugin die Konfiguration eine Ebene über `ABSPATH` erkennt.
+- `external-config/wp-config.php` ist enthalten, wenn das Plugin die Konfiguration eine Ebene über `ABSPATH` erkennt. Andere externe Dateien sind ausgeschlossen.
 
 ## Website manuell wiederherstellen
 
@@ -49,11 +49,13 @@ Nutze für den Direktdownload HTTPS und einen aktuellen Browser. Dein Browser ka
 5. Prüfe Datenbankzugang und Tabellenpräfix in `wp-config.php` sowie die Website-Adressen. Nutze beim Domainwechsel ein Werkzeug, das serialisierte Daten korrekt ersetzt.
 6. Melde dich an. Prüfe Seiten, Beiträge, Bilder und die wichtigsten Funktionen.
 
-## Voraussetzungen
+## Voraussetzungen und Grenzen
 
 - WordPress ab 6.4 als Einzelinstallation, 64-Bit-PHP ab 7.4 und zlib mit `gzencode()`. Grosse Archive nutzen ZIP64.
 - **ZIP auf deinem Server** — Ein beschreibbarer, privater Backup-Ordner. Unter Unix muss `0700` möglich sein. Prüfe auch, ob Webserver-Aliase den Ordner öffentlich zugänglich machen.
 - Administratorrechte (`manage_options`). WordPress-Nonces schützen die Aktionen zusätzlich. **ZIP auf dem Computer speichern** (`install_plugins`).
+- Die kostenlose Version erstellt vollständige, manuelle Backups. Sie unterstützt keine Zeitpläne, inkrementellen Backups, Cloud-Speicher oder Multisite.
+- Symbolische Links und ausgewählte Datenbankansichten (Views) führen zum Abbruch. Sehr grosse Tabellen, Felder und Ordner können Speicher- oder Zeitlimits überschreiten.
 - Bei der Deinstallation bleibt der Backup-Ordner erhalten. Lösche ihn erst, wenn du eine externe Kopie hast.
 
 ## Technische Hinweise

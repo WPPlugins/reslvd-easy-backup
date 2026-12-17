@@ -2,25 +2,25 @@
 
 [Deutsch (Deutschland)](RESTORE.de_DE.md) · [Deutsch (Schweiz)](RESTORE.de_CH.md) · [Español (España)](RESTORE.es_ES.md) · [Español (México)](RESTORE.es_MX.md) · [Français](RESTORE.fr_FR.md) · [Bahasa Indonesia](RESTORE.id_ID.md) · [Italiano](RESTORE.it_IT.md) · [日本語](RESTORE.ja.md) · [Nederlands](RESTORE.nl_NL.md) · [Polski](RESTORE.pl_PL.md) · [Português (Brasil)](RESTORE.pt_BR.md) · [Русский](RESTORE.ru_RU.md) · [Türkçe](RESTORE.tr_TR.md) · [Tiếng Việt](RESTORE.vi.md)
 
-Before an update, save your WordPress files and database in one ZIP. Save a ZIP to your computer or choose a server folder in settings.
+Before an update, save your WordPress files and database in one ZIP on your computer or server.
 
 [Watch the 20-second tour](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## First-time setup
 
-1. Install **RESLVD Easy Backup** from the WordPress directory or upload `reslvd-easy-backup.2.1.1.zip` under **Plugins → Add New → Upload Plugin**. Activate the plugin.
-2. **Easy Backup → Settings** · **Choose the backup folder automatically**.
+1. Install **RESLVD Easy Backup** from the WordPress directory or upload `reslvd-easy-backup.2.1.2.zip` under **Plugins → Add New → Upload Plugin**. Activate the plugin.
+2. Open **Easy Backup → Settings**. For a server backup, leave **Choose the backup folder automatically** enabled. To set your own path, turn it off and enter a private, writable folder outside WordPress and the public web root under **Backup folder**.
 3. Under **Database tables**, **With WordPress prefix** is usually enough. **All tables** also backs up other apps’ tables in this database. Restoring replaces those tables too.
 4. Want email updates? Check the address and enable notifications. **Send test email** checks delivery without saving changes.
 5. Click **Save settings**.
 
 ## Save ZIP to computer
 
-**Easy Backup → Backups → Save ZIP to computer**. Keep this tab open during export. Store the unencrypted ZIP securely.
+**Easy Backup → Backups → Save ZIP to computer**. Keep this tab open and wait until the backup finishes before editing your site. Store the unencrypted ZIP securely.
 
-Use HTTPS and a current browser for direct downloads. This browser can buffer up to 256 MiB. Use a browser with direct file access for larger backups.
+Use HTTPS and an up-to-date browser. Without direct file access, the browser can buffer up to 256 MiB. For larger backups, use a browser with direct file access or save the ZIP on the server.
 
-## Create a backup
+## ZIP on your server
 
 1. Open **Easy Backup → Backups**. Check what’s included under **Back up your site**.
 2. Click **Create backup**. Keep the tab open and avoid editing your site until the backup finishes.
@@ -36,7 +36,7 @@ Use HTTPS and a current browser for direct downloads. This browser can buffer up
 - `site/` contains all regular files and folders under `ABSPATH`, including empty folders.
 - `database.sql.gz` contains the selected tables as a compressed SQL export.
 - `manifest.json` lists the site, time, WordPress version, table scope and file count.
-- `external-config/wp-config.php` is included if the configuration file is detected one level above `ABSPATH`.
+- `external-config/wp-config.php` is included if the configuration file is detected one level above `ABSPATH`. Other external files are excluded.
 
 ## Restore your site manually
 
@@ -51,11 +51,13 @@ Use HTTPS and a current browser for direct downloads. This browser can buffer up
 5. Check the database credentials and table prefix in `wp-config.php`. Verify your site URLs. When changing domains, use a search-and-replace tool that handles serialized data.
 6. Sign in and check your pages, posts, images and key features.
 
-## Requirements
+## Requirements and limits
 
 - Single-site WordPress 6.4 or later, 64-bit PHP 7.4 or later and zlib with `gzencode()`. Large archives use ZIP64.
 - **ZIP on your server** — A private, writable folder. Unix servers must allow `0700`. Check that web server aliases don’t expose the folder.
 - Administrator access (`manage_options`). WordPress nonces also protect requests. **Save ZIP to computer** (`install_plugins`).
+- Free creates full backups manually. No schedules, incremental backups, cloud storage or Multisite.
+- Symbolic links or selected database views stop the backup. Large tables, fields or folders may exceed memory or time limits.
 - Uninstalling leaves the backup folder in place. Keep an off-site copy before deleting it.
 
 ## Technical notes

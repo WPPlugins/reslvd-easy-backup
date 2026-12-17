@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Backup e ripristino
 
-Prima di un aggiornamento, salva i file di WordPress e il database in uno ZIP. Salva uno ZIP sul computer o scegli una cartella del server nelle impostazioni.
+Prima di un aggiornamento, salva i file e il database di WordPress in un unico ZIP sul computer o sul server.
 
 [Guarda la guida di 20 secondi](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## Prima configurazione
 
-1. Installa **RESLVD Easy Backup** dalla directory di WordPress o carica `reslvd-easy-backup.2.1.1.zip` da **Plugin → Aggiungi plugin → Carica plugin**. Attiva il plugin.
-2. **Easy Backup → Impostazioni** · **Scegli automaticamente la cartella dei backup**.
+1. Installa **RESLVD Easy Backup** dalla directory di WordPress o carica `reslvd-easy-backup.2.1.2.zip` da **Plugin → Aggiungi plugin → Carica plugin**. Attiva il plugin.
+2. Apri **Easy Backup → Impostazioni**. Per i backup sul server lascia attiva l’opzione **Scegli automaticamente la cartella dei backup**. Per impostare il percorso, disattivala e indica in **Cartella dei backup** una cartella privata con permessi di scrittura fuori da WordPress e dalla radice web pubblica.
 3. In **Tabelle del database** di solito basta **Con prefisso WordPress**. Con **Tutte le tabelle** includi anche le tabelle di altre applicazioni nello stesso database. L’importazione sostituisce anche quelle.
 4. Vuoi ricevere avvisi? Controlla l’indirizzo e attiva le notifiche. Usa **Invia email di prova** per provare l’invio senza salvare le modifiche.
 5. Fai clic su **Salva le impostazioni**.
 
 ## Salva ZIP sul computer
 
-**Easy Backup → Backup → Salva ZIP sul computer**. Tieni aperta questa scheda durante l’esportazione. Conserva lo ZIP non cifrato in un luogo sicuro.
+**Easy Backup → Backup → Salva ZIP sul computer**. Tieni aperta questa scheda e aspetta che il backup finisca prima di modificare il sito. Conserva lo ZIP non cifrato in un luogo sicuro.
 
-Per il download diretto usa HTTPS e un browser aggiornato. Questo browser può memorizzare temporaneamente fino a 256 MiB. Per backup più grandi usa un browser con accesso diretto ai file.
+Usa HTTPS e un browser aggiornato. Senza accesso diretto ai file, il browser può tenere in memoria fino a 256 MiB. Per backup più grandi, usa un browser con accesso diretto o salva lo ZIP sul server.
 
-## Creare un backup
+## ZIP sul tuo server
 
 1. Apri **Easy Backup → Backup** e controlla cosa è incluso in **Fai il backup del sito**.
 2. Fai clic su **Crea backup**. Tieni aperta la scheda e non modificare il sito fino al termine del backup.
@@ -34,7 +34,7 @@ Per il download diretto usa HTTPS e un browser aggiornato. Questo browser può m
 - `site/` contiene i file normali e le cartelle di `ABSPATH`, comprese quelle vuote.
 - `database.sql.gz` contiene l’esportazione SQL compressa delle tabelle selezionate.
 - `manifest.json` indica sito, data, versione di WordPress, selezione delle tabelle e numero di file.
-- `external-config/wp-config.php` è incluso se la configurazione viene rilevata un livello sopra `ABSPATH`.
+- `external-config/wp-config.php` è incluso se la configurazione viene rilevata un livello sopra `ABSPATH`. Gli altri file esterni sono esclusi.
 
 ## Ripristinare il sito manualmente
 
@@ -49,18 +49,20 @@ Per il download diretto usa HTTPS e un browser aggiornato. Questo browser può m
 5. Verifica le credenziali e il prefisso delle tabelle in `wp-config.php` e controlla gli URL del sito. Se cambi dominio, usa uno strumento di ricerca e sostituzione che gestisca i dati serializzati.
 6. Accedi. Controlla pagine, articoli, immagini e funzioni principali.
 
-## Requisiti
+## Requisiti e limiti
 
 - WordPress 6.4 o successivo su sito singolo, PHP 7.4 o successivo a 64 bit e zlib con `gzencode()`. Gli archivi grandi usano ZIP64.
-- **ZIP locale** — Cartella privata scrivibile. Su Unix deve consentire i permessi `0700`. Verifica che gli alias del server web non la rendano pubblica.
+- **ZIP sul tuo server** — Cartella privata scrivibile. Su Unix deve consentire i permessi `0700`. Verifica che gli alias del server web non la rendano pubblica.
 - Permessi di amministrazione (`manage_options`). I nonce di WordPress proteggono le richieste. **Salva ZIP sul computer** (`install_plugins`).
+- La versione gratuita crea backup completi manuali. Non include pianificazione, backup incrementali, cloud o multisito.
+- I link simbolici e le viste selezionate interrompono il backup. Tabelle, campi o cartelle molto grandi possono superare i limiti di memoria o tempo.
 - Dopo la disinstallazione la cartella rimane sul server. Salva una copia esterna prima di eliminarla.
 
 ## Note tecniche
 
-**ZIP locale** · **Spazio.** Considera i file non compressi, l’esportazione SQL in gzip, i file temporanei e il backup precedente.
+**ZIP sul tuo server** · **Spazio.** Considera i file non compressi, l’esportazione SQL in gzip, i file temporanei e il backup precedente.
 
-**ZIP locale** · **Avanzamento.** Il backup procede per fasi senza Bash, `mysqldump` o cron. I file di lavoro restano nella cartella privata. L’ID dell’operazione in corso è escluso dall’esportazione.
+**ZIP sul tuo server** · **Avanzamento.** Il backup procede per fasi senza Bash, `mysqldump` o cron. I file di lavoro restano nella cartella privata. L’ID dell’operazione in corso è escluso dall’esportazione.
 
 **Coerenza.** Le tabelle vengono lette in sequenza. I nuovi ordini possono modificare i dati. Se necessario, sospendi le scritture e crea anche un backup coerente del server. I controlli CRC dello ZIP non sostituiscono una prova di ripristino.
 

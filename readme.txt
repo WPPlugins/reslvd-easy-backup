@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,8 @@ Prefer to keep a copy on the server? Easy Backup finds a protected folder outsid
 Follow progress, read email updates and restore your site with step-by-step guides in 13 languages.
 
 English · Deutsch (Deutschland, Schweiz) · Español (España, México) · Français · Bahasa Indonesia · Italiano · 日本語 · Nederlands · Polski · Português (Brasil) · Русский · Türkçe · Tiếng Việt
+
+**Help translate RESLVD Easy Backup.** [Choose a language you speak fluently](https://translate.wordpress.org/projects/wp-plugins/reslvd-easy-backup/stable-readme/) and start with the short description. Spotted an awkward phrase in the plugin? [Suggest a correction in the support forum](https://wordpress.org/support/plugin/reslvd-easy-backup/) and include your WordPress language setting.
 
 [Watch the 20-second tour and view screenshots](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
@@ -117,7 +119,7 @@ The Free and Pro comparison runs locally. Your browser remembers if you hide it 
 
 Private tickets require HTTPS. Submitting a form in Easy Backup → Support sends your site URL, a pseudonymous account ID and ticket details to [RESLVD support](https://reslvd.com/support/). RESLVD verifies the request via admin-ajax.php on your site. Plugin, WordPress and PHP versions and zlib status are optional. No backups or logs are attached. See replies under “My tickets” or use the [public WordPress.org forum](https://wordpress.org/support/plugin/reslvd-easy-backup/).
 
-Support is available in English and German.
+Support is available in English and German only.
 
 Email hello@reslvd.com. [RESLVD support and privacy](https://reslvd.com/support/)
 
@@ -130,6 +132,10 @@ Save your ZIP directly to your computer or let Easy Backup choose a protected se
 Version 2.0.1 brings backup messages, emails and guides in 13 languages. Your settings stay the same.
 
 == Changelog ==
+
+= 2.1.2 =
+* Clarified server storage, direct downloads and manual restores in all 13 languages.
+* Both ZIP downloads and server backups now include the same restore warning in `manifest.json`.
 
 = 2.1.1 =
 * After a backup, the optional review link appears below the result. The download stays first.

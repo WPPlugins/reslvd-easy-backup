@@ -164,6 +164,7 @@ trait RESLVD_Easy_Backup_Portable {
             }
             $manifest = array(
                 'format' => 'RESLVD Easy Backup 1.1.4',
+                'limits' => __( 'Data may change during backup. Test your restore separately. The plugin doesn’t verify restores automatically.', 'reslvd-easy-backup' ),
                 'selection' => $mode, 'plugin_version' => RESLVD_EASY_BACKUP_VERSION, 'created_utc' => gmdate( 'c' ),
                 'site_url' => site_url( '/' ), 'home_url' => home_url( '/' ), 'wordpress_version' => $wp_version,
                 'table_prefix' => $wpdb->prefix, 'database_scope' => $scope, 'table_count' => $state['tables'] ?? 0,

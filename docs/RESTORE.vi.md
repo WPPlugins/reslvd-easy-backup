@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Sao lưu và khôi phục trang web
 
-Trước khi cập nhật, hãy lưu các tệp WordPress và cơ sở dữ liệu vào một tệp ZIP. Lưu ZIP vào máy tính hoặc chọn thư mục trên máy chủ trong phần cài đặt.
+Trước khi cập nhật, hãy lưu các tệp và cơ sở dữ liệu WordPress vào một tệp ZIP trên máy tính hoặc máy chủ của bạn.
 
 [Xem video giới thiệu 20 giây](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## Thiết lập lần đầu
 
-1. Cài **RESLVD Easy Backup** từ thư mục plugin WordPress hoặc tải `reslvd-easy-backup.2.1.1.zip` lên qua **Plugin → Thêm plugin mới → Tải plugin lên**. Kích hoạt plugin.
-2. **Easy Backup → Cài đặt** · **Tự động chọn thư mục sao lưu**.
+1. Cài **RESLVD Easy Backup** từ thư mục plugin WordPress hoặc tải `reslvd-easy-backup.2.1.2.zip` lên qua **Plugin → Thêm plugin mới → Tải plugin lên**. Kích hoạt plugin.
+2. Mở **Easy Backup → Cài đặt**. Để sao lưu trên máy chủ, hãy bật **Tự động chọn thư mục sao lưu**. Để tự đặt đường dẫn, hãy tắt tùy chọn này. Trong mục **Thư mục sao lưu**, chọn một thư mục riêng có quyền ghi nằm ngoài WordPress và thư mục gốc công khai của máy chủ web.
 3. Trong mục **Bảng cơ sở dữ liệu**, thường chỉ cần chọn **Có tiền tố WordPress**. Nếu chọn **Tất cả các bảng**, các bảng của ứng dụng khác trong cùng cơ sở dữ liệu cũng được sao lưu và sẽ bị ghi đè khi khôi phục.
 4. Để nhận thông báo, hãy kiểm tra địa chỉ email và bật thông báo. Dùng **Gửi email thử** để thử nhận thư mà không cần lưu thay đổi.
 5. Nhấp vào **Lưu cài đặt**.
 
 ## Lưu ZIP vào máy tính
 
-**Easy Backup → Bản sao lưu → Lưu ZIP vào máy tính**. Giữ thẻ này mở trong khi xuất. Hãy bảo quản tệp ZIP chưa mã hóa ở nơi an toàn.
+**Easy Backup → Bản sao lưu → Lưu ZIP vào máy tính**. Giữ thẻ này mở và đợi sao lưu xong rồi mới chỉnh sửa trang web. Hãy bảo quản tệp ZIP chưa mã hóa ở nơi an toàn.
 
-Dùng HTTPS và trình duyệt mới để tải trực tiếp. Trình duyệt này có thể lưu tạm tối đa 256 MiB. Với bản sao lưu lớn hơn, hãy dùng trình duyệt có quyền truy cập trực tiếp vào tệp.
+Dùng HTTPS và trình duyệt mới nhất. Nếu không thể truy cập trực tiếp vào tệp, trình duyệt có thể lưu tạm tối đa 256 MiB. Với bản sao lưu lớn hơn, hãy dùng trình duyệt có quyền truy cập trực tiếp hoặc lưu ZIP trên máy chủ.
 
-## Tạo bản sao lưu
+## ZIP trên máy chủ của bạn
 
 1. Mở **Easy Backup → Bản sao lưu**. Kiểm tra nội dung sẽ sao lưu trong mục **Sao lưu trang web của bạn**.
 2. Nhấp vào **Tạo bản sao lưu**. Giữ thẻ này mở và đợi sao lưu xong rồi mới chỉnh sửa trang web.
@@ -34,7 +34,7 @@ Dùng HTTPS và trình duyệt mới để tải trực tiếp. Trình duyệt n
 - `site/` chứa mọi tệp thông thường và thư mục trong `ABSPATH`, kể cả thư mục trống.
 - `database.sql.gz` chứa bản xuất SQL đã nén của các bảng đã chọn.
 - `manifest.json` ghi lại trang web, thời gian, phiên bản WordPress, phạm vi các bảng và số lượng tệp.
-- Nếu tìm thấy tệp cấu hình ở thư mục ngay trên `ABSPATH`, plugin sẽ lưu tệp đó vào `external-config/wp-config.php`.
+- Nếu tìm thấy tệp cấu hình ở thư mục ngay trên `ABSPATH`, plugin sẽ lưu tệp đó vào `external-config/wp-config.php`. Các tệp khác bên ngoài không được sao lưu.
 
 ## Khôi phục trang web theo cách thủ công
 
@@ -49,18 +49,20 @@ Dùng HTTPS và trình duyệt mới để tải trực tiếp. Trình duyệt n
 5. Kiểm tra thông tin kết nối cơ sở dữ liệu và tiền tố bảng trong `wp-config.php`. Kiểm tra các URL của trang web. Nếu đổi tên miền, hãy dùng công cụ tìm và thay thế hỗ trợ dữ liệu đã tuần tự hóa.
 6. Đăng nhập vào WordPress. Kiểm tra các trang, bài viết, hình ảnh và chức năng chính.
 
-## Yêu cầu
+## Yêu cầu và giới hạn
 
 - WordPress 6.4 trở lên cho một trang web, PHP 64 bit từ phiên bản 7.4 trở lên và zlib có `gzencode()`. Tệp nén lớn dùng ZIP64.
-- **ZIP cục bộ** — Cần có thư mục riêng cho phép ghi. Máy chủ Unix phải hỗ trợ quyền `0700`. Kiểm tra để đảm bảo không thể truy cập công khai thư mục qua bí danh trên máy chủ web.
+- **ZIP trên máy chủ của bạn** — Cần có thư mục riêng cho phép ghi. Máy chủ Unix phải hỗ trợ quyền `0700`. Kiểm tra để đảm bảo không thể truy cập công khai thư mục qua bí danh trên máy chủ web.
 - Cần có quyền quản trị viên (`manage_options`). WordPress cũng dùng nonce để bảo vệ các yêu cầu. **Lưu ZIP vào máy tính** (`install_plugins`).
+- Bản Free cho phép sao lưu toàn bộ theo cách thủ công. Không hỗ trợ đặt lịch, sao lưu gia tăng, lưu trữ đám mây hoặc Multisite.
+- Liên kết tượng trưng hoặc khung nhìn cơ sở dữ liệu được chọn sẽ khiến quá trình sao lưu dừng lại. Bảng, trường hoặc thư mục lớn có thể vượt quá giới hạn bộ nhớ hoặc thời gian.
 - Thư mục sao lưu vẫn còn sau khi gỡ plugin. Hãy giữ một bản ngoài máy chủ trước khi xóa thư mục.
 
 ## Lưu ý kỹ thuật
 
-**ZIP cục bộ** · **Dung lượng.** Dành đủ chỗ cho các tệp chưa nén của trang web, bản xuất SQL nén bằng gzip, tệp tạm và bản sao lưu trước.
+**ZIP trên máy chủ của bạn** · **Dung lượng.** Dành đủ chỗ cho các tệp chưa nén của trang web, bản xuất SQL nén bằng gzip, tệp tạm và bản sao lưu trước.
 
-**ZIP cục bộ** · **Tiến trình.** Plugin sao lưu theo từng bước ngắn, không cần Bash, `mysqldump` hay cron. Tệp làm việc nằm trong thư mục riêng. Bản xuất không chứa mã tác vụ đang chạy.
+**ZIP trên máy chủ của bạn** · **Tiến trình.** Plugin sao lưu theo từng bước ngắn, không cần Bash, `mysqldump` hay cron. Tệp làm việc nằm trong thư mục riêng. Bản xuất không chứa mã tác vụ đang chạy.
 
 **Tính nhất quán.** Các bảng được đọc lần lượt. Đơn hàng mới có thể làm thay đổi dữ liệu trong lúc sao lưu. Nếu cần, hãy tạm dừng ghi dữ liệu và tạo thêm một bản sao lưu nhất quán trên máy chủ. Kiểm tra CRC của ZIP không xác nhận khả năng khôi phục.
 

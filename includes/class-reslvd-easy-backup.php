@@ -1056,7 +1056,7 @@ final class RESLVD_Easy_Backup {
                 'database.sql.gz'  => __( 'Gzip-compressed SQL export, possibly in multiple streams', 'reslvd-easy-backup' ),
                 'external-config/' => __( 'External wp-config.php, if present', 'reslvd-easy-backup' ),
             ),
-            'limits' => __( 'Test on a separate installation first.', 'reslvd-easy-backup' ),
+            'limits' => __( 'Data may change during backup. Test your restore separately. The plugin doesn’t verify restores automatically.', 'reslvd-easy-backup' ),
         );
         $json = wp_json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE );
         $entry = RESLVD_Easy_Backup_Zip::add_text( $archive, 'manifest.json', $json . "\n" );
@@ -1679,7 +1679,7 @@ final class RESLVD_Easy_Backup {
                             <span id="reb-size" role="status"></span>
                         </div>
                         <p id="reb-buffer" hidden><?php esc_html_e('The browser encrypts temporary data with AES-GCM.', 'reslvd-easy-backup'); ?></p>
-                        <p><?php echo esc_html( __('Keep this tab open during export. Store the unencrypted ZIP securely.', 'reslvd-easy-backup') ); ?></p>
+                        <p><?php echo esc_html( __('Keep this tab open and wait until the backup finishes before editing your site. Store the unencrypted ZIP securely.', 'reslvd-easy-backup') ); ?></p>
                     </div>
                 </div>
 
@@ -1687,7 +1687,7 @@ final class RESLVD_Easy_Backup {
                     <div class="rb-card-top">
                         <div>
                             <h2><?php esc_html_e( 'Latest backup', 'reslvd-easy-backup' ); ?></h2>
-                            <p><?php esc_html_e( 'Download your latest server backup again whenever you like.', 'reslvd-easy-backup' ); ?></p>
+                            <p><?php esc_html_e( 'The server keeps only your last completed backup. You can download it again anytime.', 'reslvd-easy-backup' ); ?></p>
                         </div>
                         <div class="rb-card-count">
                             <span class="rb-count" id="rb-count"><?php echo esc_html( count( $history ) ); ?></span>
@@ -1790,7 +1790,7 @@ final class RESLVD_Easy_Backup {
                 <p class="rb-footer"><?php
                     /* translators: 1: Site directory, 2: Database export, 3: Manifest file. */
                     printf(
-                        esc_html__( 'The ZIP contains %1$s, %2$s and %3$s. It may include credentials. Keep a copy somewhere safe off the server.', 'reslvd-easy-backup' ),
+                        esc_html__( 'The ZIP contains %1$s, %2$s and %3$s. It may include credentials. Keep a copy somewhere safe off the server. Restores are manual.', 'reslvd-easy-backup' ),
                         '<code>site/</code>', '<code>database.sql.gz</code>', '<code>manifest.json</code>'
                     );
                 ?></p>

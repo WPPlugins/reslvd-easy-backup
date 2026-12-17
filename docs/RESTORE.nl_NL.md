@@ -1,24 +1,24 @@
 # RESLVD Easy Backup – Back-up maken en terugzetten
 
-Sla vóór een update je WordPress-bestanden en database op in één ZIP-bestand. Sla een ZIP op je computer op of kies een servermap in de instellingen.
+Bewaar vóór een update de WordPress-bestanden en database in één ZIP-bestand op je computer of server.
 
 [Bekijk de rondleiding van 20 seconden](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 ## Eenmalig instellen
 
-1. Installeer **RESLVD Easy Backup** vanuit de WordPress-pluginbibliotheek of upload `reslvd-easy-backup.2.1.1.zip` via **Plugins → Nieuwe plugin toevoegen → Plugin uploaden**. Activeer de plugin.
-2. **Easy Backup → Instellingen** · **Back-upmap automatisch kiezen**.
+1. Installeer **RESLVD Easy Backup** vanuit de WordPress-pluginbibliotheek of upload `reslvd-easy-backup.2.1.2.zip` via **Plugins → Nieuwe plugin toevoegen → Plugin uploaden**. Activeer de plugin.
+2. Open **Easy Backup → Instellingen**. Laat **Back-upmap automatisch kiezen** aan voor back-ups op de server. Wil je zelf het pad kiezen? Zet de optie uit en vul bij **Back-upmap** een beschrijfbare privémap buiten WordPress en de openbare webmap in.
 3. Bij **Databasetabellen** volstaat meestal **Met WordPress-voorvoegsel**. Met **Alle tabellen** neem je ook tabellen van andere toepassingen in dezelfde database mee. Bij het terugzetten worden die ook vervangen.
 4. Wil je e-mail ontvangen? Controleer het adres en schakel meldingen in. Met **Testmail verzenden** test je de verzending zonder wijzigingen op te slaan.
 5. Klik op **Instellingen opslaan**.
 
 ## ZIP op computer opslaan
 
-**Easy Backup → Back-ups → ZIP op computer opslaan**. Houd dit tabblad open tijdens het exporteren. Bewaar het onversleutelde ZIP-bestand op een veilige plek.
+**Easy Backup → Back-ups → ZIP op computer opslaan**. Houd dit tabblad open en wacht met het bewerken van je site tot de back-up klaar is. Bewaar het onversleutelde ZIP-bestand op een veilige plek.
 
-Gebruik HTTPS en een actuele browser voor directe downloads. Deze browser kan tot 256 MiB tijdelijk opslaan. Gebruik voor grotere back-ups een browser met directe bestandstoegang.
+Gebruik HTTPS en een actuele browser. Zonder directe bestandstoegang kan de browser tot 256 MiB in het geheugen bewaren. Gebruik voor grotere back-ups een browser met directe bestandstoegang of sla het ZIP-bestand op de server op.
 
-## Een back-up maken
+## ZIP-bestand op je server
 
 1. Open **Easy Backup → Back-ups** en controleer de selectie onder **Maak een back-up van je site**.
 2. Klik op **Back-up maken**. Laat het tabblad open en wacht met wijzigingen tot de back-up klaar is.
@@ -34,7 +34,7 @@ Met **Annuleren** stop je de lopende back-up. Met **Verwijderen** verwijder je d
 - `site/` bevat alle gewone bestanden en mappen onder `ABSPATH`, ook lege mappen.
 - `database.sql.gz` bevat de gecomprimeerde SQL-export van de gekozen tabellen.
 - `manifest.json` vermeldt de site, datum, WordPress-versie, tabelkeuze en het aantal bestanden.
-- `external-config/wp-config.php` wordt opgenomen als het configuratiebestand één niveau boven `ABSPATH` staat.
+- `external-config/wp-config.php` wordt opgenomen als het configuratiebestand één niveau boven `ABSPATH` staat. Andere externe bestanden vallen buiten de back-up.
 
 ## Je site handmatig terugzetten
 
@@ -49,18 +49,20 @@ Met **Annuleren** stop je de lopende back-up. Met **Verwijderen** verwijder je d
 5. Controleer de databasegegevens en het tabelvoorvoegsel in `wp-config.php` en de URL’s van de site. Gebruik bij een domeinwissel een zoek-en-vervangtool die geserialiseerde gegevens ondersteunt.
 6. Log in en controleer pagina’s, berichten, afbeeldingen en belangrijke functies.
 
-## Vereisten
+## Vereisten en beperkingen
 
 - Eén WordPress-site vanaf 6.4, 64-bits PHP vanaf 7.4 en zlib met `gzencode()`. Grote archieven gebruiken ZIP64.
-- **Lokaal ZIP-bestand** — Een beschrijfbare privémap. Op Unix moet `0700` mogelijk zijn. Controleer of aliassen van de webserver de map openbaar maken.
+- **ZIP-bestand op je server** — Een beschrijfbare privémap. Op Unix moet `0700` mogelijk zijn. Controleer of aliassen van de webserver de map openbaar maken.
 - Beheerdersrechten (`manage_options`). WordPress-nonces beveiligen de aanvragen ook. **ZIP op computer opslaan** (`install_plugins`).
+- De gratis versie maakt handmatig volledige back-ups. Geen planning, incrementele back-ups, cloudopslag of multisite.
+- Symbolische links en geselecteerde databaseviews stoppen de back-up. Grote tabellen, velden en mappen kunnen tijd- of geheugenlimieten overschrijden.
 - Na de-installatie blijft de map bestaan. Bewaar een externe kopie voordat je de map verwijdert.
 
 ## Technische informatie
 
-**Lokaal ZIP-bestand** · **Ruimte.** Reken op de ongecomprimeerde bestanden, de SQL-export in gzip, tijdelijke bestanden en de vorige back-up.
+**ZIP-bestand op je server** · **Ruimte.** Reken op de ongecomprimeerde bestanden, de SQL-export in gzip, tijdelijke bestanden en de vorige back-up.
 
-**Lokaal ZIP-bestand** · **Voortgang.** De back-up verloopt in korte stappen zonder Bash, `mysqldump` of cron. Werkbestanden blijven in de privémap. De ID van de lopende taak wordt niet geëxporteerd.
+**ZIP-bestand op je server** · **Voortgang.** De back-up verloopt in korte stappen zonder Bash, `mysqldump` of cron. Werkbestanden blijven in de privémap. De ID van de lopende taak wordt niet geëxporteerd.
 
 **Consistentie.** Tabellen worden na elkaar gelezen. Nieuwe bestellingen kunnen de gegevens wijzigen. Pauzeer zo nodig schrijfacties en maak ook een consistente serverback-up. CRC-controles in het ZIP-bestand vervangen geen hersteltest.
 
