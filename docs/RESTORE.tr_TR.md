@@ -1,77 +1,93 @@
-# RESLVD Easy Backup: Yedekleme ve Yeniden Kurulum Rehberi
+# RESLVD Easy Backup – Sitenizi yedekleme ve geri yükleme
 
-**Tek bir WordPress kurulumu için manuel yedeklemeler.** Hiçbir Bash komutu, `mysqldump` aracı, sunucu üzerinde bir cron işlemi, dışarıdan kayıt olma işlemi veya bulut tabanlı bir sistem gerekmiyor.
+Güncellemeden önce WordPress dosyalarınızı ve veritabanınızı tek bir ZIP dosyasına kaydedin. ZIP dosyasını bilgisayarınıza kaydedin veya ayarlardan sunucuda bir klasör seçin.
 
-## Yükleme
+[20 saniyelik tanıtımı izleyin](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
-[Yedekleme akışı ve ekran görüntülerini görün](https://reslvd.com/reslvd-easy-backup/#tour-title)
+## İlk kurulum
 
-1. WordPress'te, **Eklentiler → Yeni eklenti ekle → Eklenti yükle** seçeneğine tıklayıp `reslvd-easy-backup.2.0.1.zip` dosyasını seçin.
-2. Eklentiyi etkinleştirin ve WordPress yönetim panelinin sol kenar çubuğunda üst sıralarda yer alan **Easy Backup** seçeneğine tıklayın.
-3. Önerilen yedek klasörünü inceleyin. Bu klasör, **public web kökten dışarda** olmalı ve PHP tarafından yazılabilir olmalı. WordPress, klasörü otomatik olarak oluşturamazsa, uygun bir sunucu yolu girin ve **Ayarları kaydet** butonuna tıklayın.
-4. Yalnızca WordPress ön ekine sahip tabloları mı yoksa veritabanındaki tüm tabloları mı dışa aktaracağınızı seçin. Bildirim adresini değiştirebilirsiniz. RESLVD Easy Backup varsayılan olarak WordPress yöneticisinin e-posta adresini kullanır. Bildirimleri Ayarlar bölümünden kapatabilirsiniz.
-5. **Yedek oluştur** düğmesine tıklayın ve tarayıcı sekmesini açık tutun. İşlem tamamlandığında ZIP dosyasını indirin. Bağlantı kesilirse sayfayı yeniden açıp **Devam et** düğmesine tıklayın. Sunucu yazma işleminin yarıda kesildiğini algılarsa kısmi yedek silinir ve baştan başlamanız gerekir.
+1. **RESLVD Easy Backup** eklentisini WordPress dizininden kurun veya **Eklentiler → Yeni eklenti ekle → Eklenti yükle** yoluyla `reslvd-easy-backup.2.1.0.zip` dosyasını yükleyin. Eklentiyi etkinleştirin.
+2. **Easy Backup → Ayarlar** · **Yedekleme klasörünü otomatik seç**.
+3. **Veritabanı tabloları** bölümünde genellikle **WordPress ön ekli olanlar** yeterlidir. **Tüm tablolar** seçeneği, aynı veritabanındaki diğer uygulamaların tablolarını da yedekler. Geri yüklemede bu tabloların da üzerine yazılır.
+4. Bildirim almak için e-posta adresinizi kontrol edip bildirimleri açın. **Deneme e-postası gönder** ile ayarları kaydetmeden teslimatı sınayabilirsiniz.
+5. **Ayarları kaydet** düğmesine tıklayın.
 
-## Yedekleme içinde ne var?
+## ZIP dosyasını bilgisayara kaydet
 
-- `site/`: Tüm düzenli dosyalar ve boş klasörler **`ABSPATH` içinde** (WordPress kurulum klasörü).
-- `database.sql.gz` varsayılan olarak WordPress ön ekine sahip tabloların SQL dökümünü içerir. İsterseniz aynı veritabanındaki tüm temel tabloları da seçebilirsiniz.
-- `external-config/wp-config.php`: WordPress yapı dosyasının `ABSPATH`'in bir üst klasöründe olduğu durumda, ek olarak dahil edilir.
-- `manifest.json`: Site URL'si, oluşturulma zamanı, WordPress sürümü, tablo kapsamı ve dosya sayısı gibi temel bilgileri içerir.
+**Easy Backup → Yedekler → ZIP dosyasını bilgisayara kaydet**. Dışa aktarma sırasında bu sekmeyi açık tutun. Şifrelenmemiş ZIP dosyasını güvenli bir yerde saklayın.
 
-**Önemli:** Düzenli olarak güncellenen web sitesi dosyaları, ekstra sıkıştırma işlemi yapılmadan saklanır. Böylece arşiv, kısa adımlarla yazılabilir. SQL dizesi ise gzip ile sıkıştırılmıştır ve teknik olarak birden fazla gzip dosyasından oluşur. Veritabanı çıktısını açmak için, gzip’in çalıştığı bir sistemde `gzip -dc database.sql.gz > database.sql` gibi bir komut kullanılabilir. `ABSPATH` dışındaki dış web sitesi dosyaları (tanımlanan `wp-config.php` dışında), arşivde yer almamaktadır.
+Doğrudan indirmek için HTTPS ve güncel bir tarayıcı kullanın. Bu tarayıcı geçici olarak 256 MiB’a kadar veri saklayabilir. Daha büyük yedekler için dosyalara doğrudan erişebilen bir tarayıcı kullanın.
 
-## El ile yeniden kurulum
+## Yedek oluşturma
 
-**Geri yüklemeyi önce bir test veya geliştirme ortamında deneyin.** 2.0.1 sürümünde geri yükleme düğmesi **yoktur**. Bu sürüm canlı sistemlerde doğrulanmamıştır.
+1. **Easy Backup → Yedekler** bölümünü açın. **Sitenizi yedekleyin** başlığı altında nelerin yedekleneceğini kontrol edin.
+2. **Yedek oluştur** düğmesine tıklayın. Yedekleme bitene kadar sekmeyi açık tutun ve sitenizde değişiklik yapmayın.
+3. **Yedeği indir** düğmesine tıklayın. Daha sonra **Son yedek → ZIP’i indir** yolunu kullanabilirsiniz.
+4. Sunucu dışında güvenli bir yerde bir kopya saklayın. ZIP dosyası giriş bilgileri ve kişisel veriler içerebilir.
 
-1. ZIP dosyasını bilgisayarınızda açın ve `manifest.json` dosyasını okuyun. Arşivin doğru siteye ait olduğunu ve istediğiniz tabloları içerdiğini doğrulayın.
-2. Değişiklik yapmadan önce hedef sitenin ve veritabanının ek bir yedeğini alın.
-3. `site/` klasörünün içeriğini doğru WordPress kurulum dizinine geri kopyalayın. `wp-config.php` başlangıçta bu dizinin bir üst dizinindeyse `external-config/wp-config.php` dosyasını özgün konumuna geri kopyalayın. **Dosyayı otomatik olarak herkese açık web kök dizinine taşımayın.**
-4. `database.sql.gz` dosyasını gzip uyumlu bir programla tamamen açın. Uygun bir istemciyle SQL dökümünü doğru MySQL veya MariaDB veritabanına aktarın. Döküm `DROP TABLE IF EXISTS` komutları içerir ve **kapsadığı tabloların üzerine yazar**. Canlı bir siteye aktarım, verilerin geri alınamayacak şekilde üzerine yazılmasına neden olabilir.
-5. Veritabanı erişim bilgilerini, tablo ön ekini ve URL’leri kontrol edin. Farklı bir alan adına geri yüklerken serileştirilmiş verileri destekleyen bir bul ve değiştir aracı kullanın.
+**Bağlantı mı kesildi?** Easy Backup ekranını yeniden açıp **Devam et** düğmesine tıklayın. Yazma işlemi yarıda kaldıysa yeni bir yedek başlatmanız gerekebilir.
 
-Çok adımlı yedekleme sırasında WordPress veritabanı değişebilir. Dışa aktarılan dosya **işlem tutarlılığı garantili bir veritabanı anlık görüntüsü değildir**. İşlem tutarlılığının kritik olduğu sitelerde bakım modunu etkinleştirin veya yazma işlemlerini durdurun ve ayrıca sunucunun tutarlı bir yedeğini harici bir konuma alın.
+**İptal** ile tamamlanmamış yedek silinir. **Sil** ile tamamlanan ZIP dosyası sunucudan kaldırılır. İndirdiğiniz kopyalar korunur.
 
-## Gereksinimler ve sınırlamalar
+## ZIP içeriği
 
-- WordPress 6.4+ ve PHP 7.4+.
-- **64-bit PHP** gerekli çünkü büyük yedekler için ZIP64 desteği gereklidir.
-- PHP uzantısı **zlib**, gzip ile kaydedilen veriler için kullanılabilir olmalıdır.
-- Yerel bir yazılabilir klasör, **public web root dışına** ve yeterince boş depolama alanına sahip olmalıdır. Gerçek dosya izinleri ve ek web sunucu aliasları aracılığıyla erişim, sunucu ortamına göre değişir.
-- **Sembolik bağlantılar desteklenmez.** Kurulum dizininde sembolik bağlantı bulunursa eksik bir yedeği başarılı olarak göstermemek için işlem durur.
-- Veritabanı görünümleri henüz dışa aktarılamaz. Seçilen kapsamda bir görünüm varsa eklenti hata iletisi gösterir.
-- Çok büyük veri alanları, çok büyük tablolar, proxy sınırları, düşük PHP belleği veya çok büyük dizin listeleri, chunk yapısı nedeniyle yedekleme başarısız olabilir.
-- ZIP dosyası yazılırken CRC sağlama toplamları hesaplanır. Eklenti, geri yüklemeyi otomatik olarak **doğrulamaz**.
-- 2.0.1 sürümünde otomatik yedekleme, bulut depolama, artışsal yedekleme, multisite yedekleme veya tek tıkla restore yoktur.
-- Yedekleme, indirme ve silme işlemleri için yönetici izni (`manage_options`) gerekir. WordPress nonce'ları da kullanılır.
-- Eklenti devre dışı bırakıldığında veya kaldırıldığında yedek klasörü sunucuda kalır. **Harici bir kopyanız yoksa yedekleri silmeyin.**
+- `site/`, `ABSPATH` altındaki tüm normal dosyaları ve boş klasörler dâhil tüm klasörleri içerir.
+- `database.sql.gz`, seçili tabloların sıkıştırılmış SQL dökümüdür.
+- `manifest.json` dosyasında site, zaman, WordPress sürümü, tablo kapsamı ve dosya sayısı bulunur.
+- Yapılandırma dosyası `ABSPATH` dizininin bir üstünde bulunursa `external-config/wp-config.php` olarak eklenir.
 
-## Teknik notlar
+## Siteyi elle geri yükleme
 
-- Eklenti, geçici dosyaları ve işlem durumunu yalnızca özel yedek klasöründe saklar. Yeni yedek ancak arşivin tamamı başarıyla yazıldıktan sonra kullanıma sunulur. Önceki yedek bundan sonra silinir.
-- Arşiv verisi parçalara bölünerek yazılır. Ağ bağlantısı kesildiğinde devam eden görevler devam edebilir. Eklenti, tamamlanmamış bir yazma işlemi tespit edirse, kısmi yedekleme atlanır.
-- Dış kullanım yaklaşık olarak sıkışmadan WordPress dosyalarının boyutu **plus** SQL yedek ve geçici arşiv verileri. ZIP arşivinde dosya yükleri sıkıştırılmamıştır, bu yüzden yeterli boş alan olmalı.
-- Başarılı ve hata bildirimleri `wp_mail()` kullanılır. **Deneme e-postası gönder** butonunu kullanarak WordPress'in bir mesajı kabul etip etmediğini kontrol edin. Başarılı sonuç, e-posta kutusuna ulaşmayı garanti etmez; e-posta eksikse, güvenilir bir SMTP taşımacını yapılandırın ve spam filtresi kontrol edin.
+**Önce ayrı bir kurulumda deneyin.**
 
-## Özel destek
+**Önce hedefteki dosyaları ve veritabanını yedekleyin.** İçe aktarırken `DROP TABLE IF EXISTS` komutuyla aynı adlı tablolar silinip yeniden oluşturulur. Daha yeni veriler kalıcı olarak kaybolabilir.
 
-RESLVD yalnızca İngilizce ve Almanca destek sunar.
+1. ZIP dosyasını açın. `manifest.json` içindeki siteyi, tarihi ve kapsamı kontrol edin.
+2. `site/` içeriğini WordPress klasörüne kopyalayın. `wp-config.php` bir üst dizindeyse `external-config/wp-config.php` dosyasını oraya geri koyun.
+3. `database.sql.gz` içindeki **tüm** gzip akışlarını açın. Boş bir çalışma klasöründe `gzip -dc database.sql.gz > database.sql` komutunu çalıştırın.
+4. **Hedef veritabanını** kontrol edin. SQL dosyasını MySQL veya MariaDB istemcisiyle içe aktarın.
+5. `wp-config.php` içindeki veritabanı erişim bilgilerini ve tablo ön ekini kontrol edin. Site adreslerini doğrulayın. Alan adı değişiyorsa serileştirilmiş verileri destekleyen bir arama ve değiştirme aracı kullanın.
+6. WordPress’te oturum açın. Sayfaları, yazıları, görselleri ve temel işlevleri kontrol edin.
 
-Yedekleme, destek bağlantısı olmadan yerel olarak çalışır. RESLVD'ye HTTPS üzerinden ulaşmak isterseniz, **Easy Backup → Destek**'e tıklayınız. Destek formunu göndermek, sitenizin URL'sini, anonim bir yönetici kimliğini ve istenen bilgileri RESLVD'e gönderir. Eklenti, yedekler veya log dosyalarını eklemeyi yapmaz. Şifreler veya diğer gizli bilgileri bir destek talepinde yapmamalısınız.
+## Gereksinimler
 
-Sistem bilgilerinin dahil edilmesi isteğe bağlıdır. Cevapları okumak ve takip etmek için **Taleplerim**'i açın veya [hello@reslvd.com](mailto:hello@reslvd.com) adresine e-posta gönderin. Destek ve gizlilik hakkında bilgi için [Destek ve gizlilik](https://reslvd.com/support/) bağlantısını tıklayınız.
+- Tek siteli WordPress 6.4 veya üzeri, 64 bit PHP 7.4 veya üzeri ve `gzencode()` destekli zlib gerekir. Büyük arşivlerde ZIP64 kullanılır.
+- **Yerel ZIP** — Özel ve yazılabilir bir klasör gerekir. Unix sunucusunda `0700` izinleri verilebilmelidir. Web sunucusundaki takma adların klasörü dışarıya açmadığından emin olun.
+- Yönetici yetkisi (`manage_options`) gerekir. WordPress nonce değerleri isteklere ek koruma sağlar. **ZIP dosyasını bilgisayara kaydet** (`install_plugins`).
+- Eklentiyi kaldırdığınızda yedek klasörü kalır. Klasörü silmeden önce sunucu dışında bir kopya saklayın.
 
-## Easy Backup projesine destek olun
+## Teknik bilgiler
 
-**[Bana bir kahve ısmarlar mısınız? Belki iki?](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Çok teşekkür ederim ♥
+**Yerel ZIP** · **Disk alanı.** Sıkıştırılmamış site dosyaları, gzip biçimindeki SQL dökümü, geçici dosyalar ve önceki yedek için yer ayırın.
+
+**Yerel ZIP** · **İlerleme.** Yedekleme Bash, `mysqldump` veya cron olmadan kısa adımlarla çalışır. Çalışma dosyaları özel klasörde kalır. Etkin işlemin kimliği dışa aktarılmaz.
+
+**Tutarlılık.** Tablolar sırayla okunur. Bu sırada yeni siparişler verileri değiştirebilir. Gerekirse yazma işlemlerini durdurup sunucuda ayrı bir tutarlı yedek oluşturun. ZIP için CRC denetimi geri yüklemeyi doğrulamaz.
+
+**E-posta.** `wp_mail()` iletiyi kabul etse bile teslimat garanti edilmez. Test iletisi gelmezse adresi, istenmeyen posta klasörünü ve SMTP ayarlarını kontrol edin.
+
+## Destek
+
+Yalnızca İngilizce ve Almanca destek verilir.
+
+**Easy Backup → Destek** bölümünü açın veya [hello@reslvd.com](mailto:hello@reslvd.com) adresine yazın. Yanıtları **Taleplerim** bölümünde bulabilirsiniz.
+
+Formu gönderdiğinizde sitenizin adresi, takma bir hesap kimliği ve talep ayrıntıları HTTPS üzerinden RESLVD’ye iletilir. RESLVD isteği siteniz üzerinden doğrular. Eklenti, WordPress ve PHP sürümleri ile zlib durumu isteğe bağlıdır. Yedekleme için destek bağlantısı gerekmez.
+
+Yedekler ve günlükler eklenmez. Parola, günlük veya özel dosya göndermeyin. [Destek ve gizlilik](https://reslvd.com/support/)
+
+## Easy Backup projesini destekleyin
+
+**[Bana bir kahve ısmarlar mısınız? Belki iki?](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Çok teşekkürler! ♥
 
 ## Lisans
 
-GPL-2.0-or-later · [LICENSE.txt](../LICENSE.txt)
+GPL-2.0-or-later · [Lisans metni](../LICENSE.txt)
 
-## Plugin Check ve eklenti dizininin adı
+## Plugin Check eski klasör adını gösteriyor
 
-Metin alanı `reslvd-easy-backup` olmasına rağmen Plugin Check `reslvd-manual-backup` bekliyorsa **Araçlar → Plugin Check** bölümünde yeni eklentiyi seçtiğinizi doğrulayın. Dosya `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php` konumunda olmalıdır. Eski eklentiyi devre dışı bırakın ve güncel ZIP dosyasını **Eklentiler → Yeni eklenti ekle → Eklenti yükle** yoluyla yükleyin. Yeni kurulumun çalıştığını doğruladıktan sonra eski eklentinin etkin olmayan klasörünü kaldırın. Özel yedek klasörünü asla silmeyin.
+Plugin Check `reslvd-manual-backup` adını bekliyorsa **Araçlar → Plugin Check** bölümünden mevcut kurulumu seçin. Doğru yol `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php` şeklindedir.
 
-WordPress.org başvurularında inceleme ekibinin istenen `reslvd-easy-backup` kalıcı bağlantısını ataması gerekir. ZIP dosyası, WordPress.org üzerinde ayrılan kalıcı bağlantıyı değiştiremez. Eklenti adı **RESLVD Easy Backup**, metin alanı ise `reslvd-easy-backup` olarak kalır.
+Eski sürümü devre dışı bırakıp güncel eklenti ZIP dosyasını kurun. Eski eklenti klasörünü silmeden önce yeni kurulumu kontrol edin. **Özel yedek klasörünüzü silmeyin.**
+
+Eklentinin adı **RESLVD Easy Backup**, metin alanı ise `reslvd-easy-backup` şeklindedir. Dizin kısa adını WordPress.org inceleme ekibi belirler. ZIP dosyasının adını değiştirmek bunu etkilemez.

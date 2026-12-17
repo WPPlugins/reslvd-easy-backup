@@ -16,7 +16,7 @@ final class RESLVD_Easy_Backup_Zip {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- ZIP64 writer must append precise binary chunks and patch ZIP headers in place; WP_Filesystem buffers whole files.
             $written = fwrite( $handle, substr( $data, $pos ) );
             if ( false === $written || 0 === $written ) {
-                throw new RuntimeException( __( 'The ZIP archive could not be written. Please check disk space and file permissions.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t write the ZIP. Check free space and write permissions.', 'reslvd-easy-backup' ) );
             }
             $pos += $written;
         }
@@ -24,7 +24,7 @@ final class RESLVD_Easy_Backup_Zip {
 
     private static function le64( $number ) {
         if ( PHP_INT_SIZE < 8 || $number < 0 ) {
-            throw new RuntimeException( __( 'ZIP64 requires a 64-bit PHP environment.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'ZIP64 requires 64-bit PHP.', 'reslvd-easy-backup' ) );
         }
         return pack( 'P', $number );
     }
@@ -33,12 +33,12 @@ final class RESLVD_Easy_Backup_Zip {
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- ZIP64 writer needs a seekable binary stream and append semantics for multi-GB files.
         $handle = @fopen( $path, 'c+b' );
         if ( false === $handle ) {
-            throw new RuntimeException( __( 'The ZIP archive could not be opened.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Can’t open the ZIP. Check file permissions.', 'reslvd-easy-backup' ) );
         }
         if ( 0 !== fseek( $handle, 0, SEEK_END ) ) {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the seekable ZIP64 binary stream after writing and patching headers.
             fclose( $handle );
-            throw new RuntimeException( __( 'The ZIP archive could not be positioned.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Can’t set the write position in the ZIP.', 'reslvd-easy-backup' ) );
         }
         return $handle;
     }
@@ -46,13 +46,13 @@ final class RESLVD_Easy_Backup_Zip {
     public static function start_entry( $path, $name ) {
         if ( '' === $name || strlen( $name ) > 65535 || ! preg_match( '//u', $name ) || strpos( $name, '\\' ) !== false || strpos( $name, '../' ) !== false || '/' === $name[0] ) {
             /* translators: %s: File or directory name. */
-            throw new RuntimeException( sprintf( __( 'Invalid or excessively long filename for ZIP: %s', 'reslvd-easy-backup' ), esc_html( $name ) ) );
+            throw new RuntimeException( sprintf( __( 'Invalid or overly long ZIP filename: %s', 'reslvd-easy-backup' ), esc_html( $name ) ) );
         }
         $handle = self::open_archive( $path );
         try {
             $offset = ftell( $handle );
             if ( false === $offset ) {
-                throw new RuntimeException( __( 'The ZIP position could not be determined.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Can’t determine the current ZIP position.', 'reslvd-easy-backup' ) );
             }
             // UTF-8 filename flag; uncompressed entry; ZIP64 sizes are patched when complete.
             self::write( $handle, pack( 'VvvvvvVVVvv', 0x04034b50, 45, 0x0800, 0, 0, 0, 0, 0xffffffff, 0xffffffff, strlen( $name ), 20 ) );
@@ -139,15 +139,15 @@ final class RESLVD_Easy_Backup_Zip {
         $handle = self::open_archive( $path );
         try {
             if ( 0 !== fseek( $handle, $entry['offset'] + 14 ) ) {
-                throw new RuntimeException( __( 'The ZIP header could not be updated.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t update the ZIP header.', 'reslvd-easy-backup' ) );
             }
             self::write( $handle, pack( 'V', $entry['crc'] ) );
             if ( 0 !== fseek( $handle, $entry['offset'] + 30 + strlen( $entry['name'] ) + 4 ) ) {
-                throw new RuntimeException( __( 'The ZIP64 header could not be updated.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t update the ZIP64 header.', 'reslvd-easy-backup' ) );
             }
             self::write( $handle, self::le64( $entry['size'] ) . self::le64( $entry['size'] ) );
             if ( ! fflush( $handle ) ) {
-                throw new RuntimeException( __( 'The ZIP data could not be written to disk.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t save ZIP data. Check free space.', 'reslvd-easy-backup' ) );
             }
         } finally {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the seekable ZIP64 binary stream after writing and patching headers.
@@ -182,7 +182,7 @@ final class RESLVD_Easy_Backup_Zip {
             self::write( $handle, pack( 'VV', 0x07064b50, 0 ) . self::le64( $zip64 ) . pack( 'V', 1 ) );
             self::write( $handle, pack( 'VvvvvVVv', 0x06054b50, 0, 0, min( $count, 65535 ), min( $count, 65535 ), min( $size, 0xffffffff ), min( $start, 0xffffffff ), 0 ) );
             if ( ! fflush( $handle ) ) {
-                throw new RuntimeException( __( 'The ZIP archive could not be finalized.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t finish the ZIP. Start a new backup.', 'reslvd-easy-backup' ) );
             }
         } finally {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the seekable ZIP64 binary stream after writing and patching headers.

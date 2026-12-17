@@ -694,3 +694,30 @@
     .reslvd-easy-backup .rb-history-actions .button { padding-inline: 10px; }
     .reslvd-easy-backup .rb-cta-download { padding-inline: 10px; font-size: 13px; white-space: normal; }
 }
+
+.reb-portable {margin:16px 0 10px;padding:14px 0 0;border-top:1px solid #dedce9}
+.reb-portable-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reb-portable .button,.reb-portable select {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.reb-portable p {font-size:13px;line-height:1.5;margin:7px 0;color:#53576b}
+.reb-storage-ok {display:block;color:#14714c;margin:0 0 12px}
+#reb-custom[hidden],.reb-portable [hidden] {display:none!important}
+#reb-custom {margin:12px 0}
+
+.reslvd-easy-backup .reb-requirements span {display:inline-block;margin-right:.6rem}
+.reslvd-easy-backup .rb-pro-offer {flex-wrap:wrap}
+.reslvd-easy-backup .rb-invite .rb-review-star * {animation:none!important}
+
+#reb-custom {margin-bottom:20px}
+.reb-auto-field {display:flex;align-items:center;gap:9px;margin:0 0 18px;line-height:1.5;font-weight:600}
+.reb-portable-actions > * {min-width:0;max-width:100%;box-sizing:border-box}
+.reb-portable-actions .button {height:auto;line-height:1.4;padding:9px 15px}
+.reb-storage-ok {font-size:13px;font-weight:600;line-height:1.45}
+.reslvd-easy-backup .rb-card .reb-storage-ok {color:#14714c}
+.reslvd-easy-backup .rb-invite {min-height:0;padding-block:10px;gap:16px;grid-template-columns:auto minmax(0,1fr) auto}
+.reslvd-easy-backup .rb-invite :is(.rb-review-star,.rb-coffee-cup) {width:74px;height:auto}
+.reslvd-easy-backup .rb-invite :is(h2,h3) {font-size:18px}
+.reslvd-easy-backup .rb-review {margin-bottom:12px}
+@media(max-width:600px) {
+    .reslvd-easy-backup .rb-invite {grid-template-columns:auto minmax(0,1fr)}
+    .reslvd-easy-backup .rb-invite a {grid-column:1/-1}
+}

@@ -2,8 +2,8 @@
 # Distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: RESLVD Easy Backup 2.0.1\n"
-"PO-Revision-Date: 2026-12-15 10:01+0100\n"
+"Project-Id-Version: RESLVD Easy Backup 2.1.0\n"
+"PO-Revision-Date: 2026-12-17 09:27+0100\n"
 "Last-Translator: RESLVD Easy Backup\n"
 "Language-Team: vi\n"
 "Language: vi\n"
@@ -13,429 +13,425 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: reslvd-easy-backup\n"
 
-#: includes/class-reslvd-easy-backup.php:56 includes/pro-comparison.php:78
+#: includes/class-reslvd-easy-backup.php:61 includes/pro-comparison.php:78
 msgid "Backups"
 msgstr "Bản sao lưu"
 
-#: includes/class-reslvd-easy-backup.php:57 includes/class-reslvd-easy-backup.php:1590
+#: includes/class-reslvd-easy-backup.php:62 includes/class-reslvd-easy-backup.php:1728
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: includes/class-reslvd-easy-backup.php:59
+#: includes/class-reslvd-easy-backup.php:64 includes/pro-comparison.php:132
 msgid "Explore Pro"
 msgstr "Khám phá Pro"
 
-#: includes/class-reslvd-easy-backup.php:61
+#: includes/class-reslvd-easy-backup.php:66
 msgid "Buy me a coffee"
 msgstr "Mời cà phê"
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:102
-msgid "RESLVD Easy Backup is installed in a folder with an outdated name. The plugin directory must be named"
+#: includes/class-reslvd-easy-backup.php:107
+msgid "RESLVD Easy Backup is in an outdated folder. The folder name must be"
 msgstr "RESLVD Easy Backup được cài trong thư mục có tên cũ. Thư mục plugin phải có tên là"
 
-#: includes/class-reslvd-easy-backup.php:104
-msgid "Deactivate this copy, install the current plugin ZIP, and run Plugin Check against the new installation. Do not delete your separate private backup folder."
+#: includes/class-reslvd-easy-backup.php:109
+msgid "Deactivate the old version, install the latest plugin ZIP and run Plugin Check. Keep your private backup folder."
 msgstr "Tắt bản plugin này, cài đặt phiên bản mới nhất từ tệp ZIP rồi dùng Plugin Check để kiểm tra bản cài đặt mới. Không xóa thư mục riêng chứa các bản sao lưu."
 
-#: includes/class-reslvd-easy-backup.php:114
-msgid "Upgrade to Pro"
-msgstr "Nâng cấp lên Pro"
+#: includes/class-reslvd-easy-backup.php:119
+msgid "Compare with Pro"
+msgstr "So sánh với Pro"
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:116
+#: includes/class-reslvd-easy-backup.php:121
 msgid "Open RESLVD Easy Backup"
 msgstr "Mở RESLVD Easy Backup"
 
 #. Translators: Leave the product name unchanged: Easy Backup.
-#: includes/class-reslvd-easy-backup.php:127
-msgid "Easy Backup 20-second tour (opens in a new tab)"
+#: includes/class-reslvd-easy-backup.php:132
+msgid "Easy Backup in 20 seconds (opens in a new tab)"
 msgstr "Giới thiệu Easy Backup trong 20 giây (mở trong thẻ mới)"
 
-#: includes/class-reslvd-easy-backup.php:129 includes/class-reslvd-easy-backup.php:1485
+#: includes/class-reslvd-easy-backup.php:134 includes/class-reslvd-easy-backup.php:1615
 msgid "20-second tour"
 msgstr "Xem nhanh 20 giây"
 
-#: includes/class-reslvd-easy-backup.php:131 includes/class-reslvd-easy-backup.php:1424
+#: includes/class-reslvd-easy-backup.php:136 includes/class-reslvd-easy-backup.php:1553
 msgid "Donate via PayPal"
 msgstr "Ủng hộ qua PayPal"
 
-#: includes/class-reslvd-easy-backup.php:134 includes/class-reslvd-easy-backup.php:1419
+#: includes/class-reslvd-easy-backup.php:139 includes/class-reslvd-easy-backup.php:1548
 msgid "Buy me a coffee, or two!"
 msgstr "Mời tôi một ly cà phê nhé? Hai ly cũng được!"
 
-#: includes/class-reslvd-easy-backup.php:135 includes/class-reslvd-easy-backup.php:1421
+#: includes/class-reslvd-easy-backup.php:140 includes/class-reslvd-easy-backup.php:1550
 msgid "Thank you very much"
-msgstr "Cảm ơn bạn rất nhiều"
+msgstr "Cảm ơn bạn rất nhiều!"
 
-#: includes/class-reslvd-easy-backup.php:136
+#: includes/class-reslvd-easy-backup.php:141
 msgid "Donate via PayPal (opens in a new tab)"
 msgstr "Ủng hộ qua PayPal (mở trong thẻ mới)"
 
-#: includes/class-reslvd-easy-backup.php:153
-msgid "Download backup ZIP"
-msgstr "Tải bản sao lưu ZIP"
+#: includes/class-reslvd-easy-backup.php:162
+msgid "Download backup"
+msgstr "Tải bản sao lưu"
 
-#: includes/class-reslvd-easy-backup.php:154 includes/class-reslvd-easy-backup.php:1286
+#: includes/class-reslvd-easy-backup.php:163 includes/class-reslvd-easy-backup.php:1415
 msgid "Download ZIP"
 msgstr "Tải ZIP"
 
-#: includes/class-reslvd-easy-backup.php:155
-msgid "Your backup is ready. Use Download in the Stored backup section below."
-msgstr "Bản sao lưu đã sẵn sàng. Nhấn “Tải ZIP” trong mục “Bản sao lưu gần nhất” bên dưới."
+#: includes/class-reslvd-easy-backup.php:164
+msgid "Your backup is ready. Find the download under “Latest backup”."
+msgstr "Bản sao lưu đã sẵn sàng. Hãy tải xuống trong mục “Bản sao lưu gần nhất”."
 
-#: includes/class-reslvd-easy-backup.php:156
-msgid "Your backup is ready."
-msgstr "Bản sao lưu của bạn đã sẵn sàng."
+#: includes/class-reslvd-easy-backup.php:165
+msgid "Your backup is ready"
+msgstr "Bản sao lưu đã sẵn sàng"
 
-#: includes/class-reslvd-easy-backup.php:157
-msgid "Download your backup ZIP and keep a copy in a safe location."
-msgstr "Hãy tải tệp ZIP và lưu một bản sao ở nơi an toàn."
+#: includes/class-reslvd-easy-backup.php:166
+msgid "Keep the ZIP somewhere safe off this server."
+msgstr "Giữ tệp ZIP ở nơi an toàn ngoài máy chủ này."
 
-#: includes/class-reslvd-easy-backup.php:158
-msgid "The request could not be completed."
-msgstr "Yêu cầu không thể hoàn thành."
+#: includes/class-reslvd-easy-backup.php:167
+msgid "Request failed. Reload the page and try again."
+msgstr "Yêu cầu không thành công. Hãy tải lại trang rồi thử lại."
 
-#: includes/class-reslvd-easy-backup.php:159 includes/class-reslvd-easy-backup.php:1562
-msgid "No backup is available yet."
-msgstr "Chưa có bản sao lưu nào sẵn sàng."
+#: includes/class-reslvd-easy-backup.php:168 includes/class-reslvd-easy-backup.php:1701
+msgid "Your first backup will appear here when it’s ready."
+msgstr "Bản sao lưu đầu tiên sẽ xuất hiện ở đây khi hoàn tất."
 
-#: includes/class-reslvd-easy-backup.php:160 includes/class-reslvd-easy-backup.php:1572
+#: includes/class-reslvd-easy-backup.php:169 includes/class-reslvd-easy-backup.php:1711
 msgid "Delete"
 msgstr "Xóa"
 
-#: includes/class-reslvd-easy-backup.php:161
-msgid "The connection was interrupted. You can continue the backup with “Resume”."
-msgstr "Kết nối bị gián đoạn. Nhấn “Tiếp tục” để tiếp tục quá trình sao lưu."
+#: includes/class-reslvd-easy-backup.php:170
+msgid "Couldn’t read the server’s response. Reload the page and select “Resume” if a backup is in progress."
+msgstr "Không đọc được phản hồi. Hãy tải lại trang. Nếu đang sao lưu, hãy chọn “Tiếp tục”."
 
-#: includes/class-reslvd-easy-backup.php:162
-msgid "Do you really want to cancel this unfinished backup?"
-msgstr "Bạn có muốn hủy bản sao lưu đang thực hiện không?"
+#: includes/class-reslvd-easy-backup.php:171
+msgid "Cancel this backup? You’ll lose your progress. Your last completed backup will stay on the server."
+msgstr "Hủy sao lưu? Bạn sẽ mất phần đã thực hiện. Bản sao lưu hoàn tất gần nhất vẫn được giữ lại."
 
-#: includes/class-reslvd-easy-backup.php:163
-msgid "Do you really want to delete this backup?"
-msgstr "Bạn có muốn xóa bản sao lưu này không?"
+#: includes/class-reslvd-easy-backup.php:172
+msgid "Permanently delete this backup from the server? Downloaded copies won’t be affected."
+msgstr "Xóa vĩnh viễn bản sao lưu này khỏi máy chủ? Các bản đã tải xuống sẽ không bị ảnh hưởng."
 
-#: includes/class-reslvd-easy-backup.php:170 includes/class-reslvd-easy-backup.php:1293
-msgid "You do not have permission to do this."
+#: includes/class-reslvd-easy-backup.php:179 includes/class-reslvd-easy-backup.php:1422
+msgid "You don’t have permission to do that."
 msgstr "Bạn không có quyền thực hiện thao tác này."
 
-#: includes/class-reslvd-easy-backup.php:173
-msgid "Your security token is no longer valid. Please reload the page."
-msgstr "Token bảo mật của bạn đã hết hạn. Vui lòng tải lại trang."
-
-#: includes/class-reslvd-easy-backup.php:179
-msgid "This version does not support WordPress multisite yet."
-msgstr "Phiên bản này chưa hỗ trợ WordPress multisite."
-
 #: includes/class-reslvd-easy-backup.php:182
-msgid "A 64-bit PHP environment is required for larger backup files."
-msgstr "Cần môi trường PHP 64-bit để xử lý các tệp sao lưu lớn."
+msgid "Security check failed. Reload the page."
+msgstr "Kiểm tra bảo mật không thành công. Hãy tải lại trang."
 
-#: includes/class-reslvd-easy-backup.php:185
-msgid "The PHP extension zlib (gzencode) is required for database backups."
+#: includes/class-reslvd-easy-backup.php:191
+msgid "Backups require 64-bit PHP."
+msgstr "Bạn cần PHP 64 bit để sao lưu."
+
+#: includes/class-reslvd-easy-backup.php:194
+msgid "Database exports require the PHP zlib extension with gzencode()."
 msgstr "Cần có phần mở rộng zlib của PHP (gzencode) để sao lưu cơ sở dữ liệu."
 
-#: includes/class-reslvd-easy-backup.php:192
-msgid "The WordPress installation path could not be detected."
+#: includes/class-reslvd-easy-backup.php:201
+msgid "WordPress folder not found."
 msgstr "Không thể phát hiện đường dẫn cài đặt WordPress."
 
-#: includes/class-reslvd-easy-backup.php:258
-msgid "Please enter an absolute local server path."
-msgstr "Nhập đường dẫn tuyệt đối đến một thư mục cục bộ trên máy chủ."
+#: includes/class-reslvd-easy-backup.php:332 includes/class-reslvd-easy-backup.php:335
+msgid "Enter the full server path to your backup folder."
+msgstr "Nhập đường dẫn đầy đủ đến thư mục sao lưu trên máy chủ."
 
-#: includes/class-reslvd-easy-backup.php:261
-msgid "The backup folder must not be a symbolic link."
+#: includes/class-reslvd-easy-backup.php:338
+msgid "Choose a backup folder that isn’t a symbolic link."
 msgstr "Thư mục sao lưu không được là liên kết tượng trưng."
 
-#: includes/class-reslvd-easy-backup.php:265
-msgid "The backup path points to a file, not a folder."
+#: includes/class-reslvd-easy-backup.php:342
+msgid "This path points to a file. Enter a folder path."
 msgstr "Đường dẫn sao lưu chỉ đến một tệp, không phải một thư mục."
 
-#: includes/class-reslvd-easy-backup.php:269
-msgid "The backup folder or its parent folder does not exist."
-msgstr "Thư mục sao lưu hoặc thư mục cha của nó không tồn tại."
+#: includes/class-reslvd-easy-backup.php:346
+msgid "Parent folder not found. Check the path."
+msgstr "Không tìm thấy thư mục cha. Hãy kiểm tra đường dẫn."
 
-#: includes/class-reslvd-easy-backup.php:273
-msgid "Please use a dedicated backup subfolder."
+#: includes/class-reslvd-easy-backup.php:350
+msgid "Use a dedicated subfolder for backups."
 msgstr "Vui lòng sử dụng một thư mục con riêng biệt để sao lưu."
 
-#: includes/class-reslvd-easy-backup.php:278
-msgid "Backups must not be stored inside a public WordPress or web directory. Please choose a folder outside the web root."
-msgstr "Không được lưu bản sao lưu trong thư mục công khai của WordPress hoặc của máy chủ web. Hãy chọn một thư mục nằm ngoài thư mục gốc công khai của trang web."
+#: includes/class-reslvd-easy-backup.php:358
+msgid "Choose a folder outside WordPress and the public web root."
+msgstr "Chọn thư mục nằm ngoài WordPress và thư mục gốc công khai của máy chủ web."
 
-#: includes/class-reslvd-easy-backup.php:282
-msgid "The backup folder could not be created. Please choose a writable path."
-msgstr "Không thể tạo thư mục sao lưu. Vui lòng chọn một đường dẫn có thể ghi."
+#: includes/class-reslvd-easy-backup.php:362
+msgid "Couldn’t create the folder. Check write permissions on the parent folder."
+msgstr "Không thể tạo thư mục. Hãy kiểm tra quyền ghi vào thư mục cha."
 
-#: includes/class-reslvd-easy-backup.php:289
-msgid "The backup folder is not writable."
-msgstr "Không thể ghi vào thư mục sao lưu."
+#: includes/class-reslvd-easy-backup.php:369
+msgid "PHP can’t write here. Check the folder permissions."
+msgstr "PHP không thể ghi vào đây. Hãy kiểm tra quyền truy cập thư mục."
 
-#: includes/class-reslvd-easy-backup.php:297
-msgid "The backup folder must allow private permissions (0700) on this server. Please choose a dedicated writable folder."
-msgstr "Thư mục sao lưu phải có quyền truy cập riêng (0700) trên máy chủ này. Vui lòng chọn một thư mục riêng biệt có thể ghi."
+#: includes/class-reslvd-easy-backup.php:384
+msgid "This folder doesn’t support private permissions (0700). Choose another folder."
+msgstr "Thư mục này không hỗ trợ quyền truy cập riêng tư (0700). Hãy chọn thư mục khác."
 
-#: includes/class-reslvd-easy-backup.php:303
-msgid "This folder belongs to a different installation or contains an invalid ownership marker. Please choose a different folder."
+#: includes/class-reslvd-easy-backup.php:390
+msgid "This folder belongs to another installation or has an invalid owner marker. Choose another folder."
 msgstr "Thư mục này thuộc về một bản cài đặt khác hoặc chứa một dấu hiệu sở hữu không hợp lệ. Vui lòng chọn một thư mục khác."
 
-#: includes/class-reslvd-easy-backup.php:308
-msgid "The selected folder is not empty and is not yet managed by this plugin. Please choose a new subfolder."
-msgstr "Thư mục đã chọn không rỗng và chưa được quản lý bởi plugin này. Vui lòng chọn một thư mục con mới."
+#: includes/class-reslvd-easy-backup.php:376 includes/class-reslvd-easy-backup.php:395
+msgid "This folder is already in use. Choose an empty subfolder."
+msgstr "Thư mục đang được dùng. Hãy chọn thư mục con trống."
 
-#: includes/class-reslvd-easy-backup.php:311
-msgid "The backup folder could not be initialized."
-msgstr "Không thể khởi tạo thư mục sao lưu."
+#: includes/class-reslvd-easy-backup.php:398
+msgid "Couldn’t set up the backup folder. Check its permissions."
+msgstr "Không thể khởi tạo thư mục sao lưu. Kiểm tra quyền truy cập."
 
-#: includes/class-reslvd-easy-backup.php:330
+#: includes/class-reslvd-easy-backup.php:425
 msgid "Invalid backup ID."
-msgstr "ID sao lưu không hợp lệ."
+msgstr "ID sao lưu không hợp lệ. Hãy tải lại trang."
 
-#: includes/class-reslvd-easy-backup.php:334
+#: includes/class-reslvd-easy-backup.php:429
 msgid "Invalid file type."
 msgstr "Loại file không hợp lệ."
 
-#: includes/class-reslvd-easy-backup.php:370
-msgid "The backup state could not be encoded."
+#: includes/class-reslvd-easy-backup.php:465
+msgid "Couldn’t encode the backup progress."
 msgstr "Không thể mã hóa trạng thái sao lưu."
 
-#: includes/class-reslvd-easy-backup.php:374
-msgid "The backup state could not be saved."
-msgstr "Không thể lưu trạng thái sao lưu."
+#: includes/class-reslvd-easy-backup.php:469
+msgid "Couldn’t save progress. Check free space and write permissions."
+msgstr "Không lưu được tiến trình. Kiểm tra dung lượng trống và quyền ghi."
 
-#: includes/class-reslvd-easy-backup.php:380
-msgid "The backup state could not be updated."
-msgstr "Không thể cập nhật trạng thái sao lưu."
+#: includes/class-reslvd-easy-backup.php:475
+msgid "Couldn’t update progress. Check write permissions."
+msgstr "Không cập nhật được tiến trình. Kiểm tra quyền ghi."
 
-#: includes/class-reslvd-easy-backup.php:386
-msgid "The backup state is missing verification data. Please start a new backup."
-msgstr "Thiếu dữ liệu xác minh trạng thái sao lưu. Vui lòng khởi tạo bản sao lưu mới."
+#: includes/class-reslvd-easy-backup.php:481
+msgid "Verification data is missing. Start a new backup."
+msgstr "Thiếu dữ liệu xác minh. Hãy bắt đầu sao lưu lại."
 
 #. translators: %s: Type of backup file.
-#: includes/class-reslvd-easy-backup.php:394
+#: includes/class-reslvd-easy-backup.php:489
 #, php-format
-msgid "An interrupted write operation was detected (%s). To avoid a corrupted backup, please start again."
-msgstr "Thao tác ghi đã bị gián đoạn (%s). Để tránh làm hỏng bản sao lưu, hãy bắt đầu sao lưu lại từ đầu."
+msgid "Write interrupted (%s). Start a new backup."
+msgstr "Quá trình ghi bị gián đoạn (%s). Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:403
-msgid "The backup state is missing or corrupted."
-msgstr "Dữ liệu về trạng thái sao lưu bị thiếu hoặc bị hỏng."
+#: includes/class-reslvd-easy-backup.php:498
+msgid "Saved progress is missing or damaged. Start a new backup."
+msgstr "Dữ liệu tiến trình bị thiếu hoặc hỏng. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:416
-msgid "Another backup request is still being processed. Please try again."
-msgstr "Đang xử lý yêu cầu sao lưu khác. Vui lòng thử lại."
+#: includes/class-reslvd-easy-backup.php:511
+msgid "The server is still processing a backup request. Try again shortly."
+msgstr "Máy chủ vẫn đang xử lý. Hãy thử lại sau giây lát."
 
-#: includes/class-reslvd-easy-backup.php:432
-msgid "The backup entry list could not be saved."
-msgstr "Không thể lưu danh sách các mục trong bản sao lưu."
+#: includes/class-reslvd-easy-backup.php:527
+msgid "Couldn’t save the file list. Check free space."
+msgstr "Không lưu được danh sách tệp. Kiểm tra dung lượng trống."
 
-#: includes/class-reslvd-easy-backup.php:447
-msgid "The ZIP entry list could not be read."
+#: includes/class-reslvd-easy-backup.php:542
+msgid "Can’t read the list of ZIP entries."
 msgstr "Không thể đọc danh sách các mục trong tệp ZIP."
 
-#: includes/class-reslvd-easy-backup.php:453
-msgid "The ZIP entry list is corrupted."
-msgstr "Danh sách các mục trong tệp ZIP bị hỏng."
+#: includes/class-reslvd-easy-backup.php:548
+msgid "The ZIP entry list is damaged. Start a new backup."
+msgstr "Danh sách các mục trong tệp ZIP bị hỏng. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:458
-msgid "The ZIP entry list could not be read completely."
-msgstr "Không thể đọc toàn bộ danh sách các mục trong tệp ZIP."
+#: includes/class-reslvd-easy-backup.php:553
+msgid "Couldn’t read the entire ZIP entry list. Start a new backup."
+msgstr "Không thể đọc toàn bộ danh sách các mục trong tệp ZIP. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:469
-msgid "There is not enough free disk space for the backup."
-msgstr "Không đủ không gian trống trên ổ đĩa để thực hiện sao lưu."
+#: includes/class-reslvd-easy-backup.php:564
+msgid "Not enough space. Free up space or choose another backup folder."
+msgstr "Giải phóng dung lượng hoặc chọn thư mục sao lưu khác."
 
 #. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:484
+#: includes/class-reslvd-easy-backup.php:579
 #, php-format
-msgid "Directory is not readable: %s"
+msgid "Can’t read folder: %s"
 msgstr "Thư mục không thể đọc được: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:494
-#, php-format
-msgid "A symbolic link was found, so a complete backup cannot be guaranteed: %s"
-msgstr "Đã phát hiện liên kết tượng trưng nên không thể đảm bảo bản sao lưu đầy đủ: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:498
-#, php-format
-msgid "Filename is not UTF-8 compatible: %s"
-msgstr "Tên tệp không tương thích với UTF-8: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:506
-#, php-format
-msgid "File is not readable: %s"
-msgstr "Tệp không thể đọc được: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:511
-#, php-format
-msgid "File size could not be read: %s"
-msgstr "Kích thước tệp không thể được đọc: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:518
-#, php-format
-msgid "Unsupported file type: %s"
-msgstr "Loại tệp không được hỗ trợ: %s"
-
-#: includes/class-reslvd-easy-backup.php:529
-msgid "The external wp-config.php is not readable or is a symbolic link."
-msgstr "Tệp wp-config.php bên ngoài không đọc được hoặc là liên kết tượng trưng."
-
-#: includes/class-reslvd-easy-backup.php:545
-msgid "The entry list could not be opened."
-msgstr "Danh sách nội dung không thể được mở."
-
-#: includes/class-reslvd-easy-backup.php:549
-msgid "The entry list could not be positioned."
-msgstr "Không thể đặt vị trí đọc trong danh sách các mục."
-
-#: includes/class-reslvd-easy-backup.php:554
-msgid "The entry list could not be read."
-msgstr "Không thể đọc danh sách mục."
-
-#: includes/class-reslvd-easy-backup.php:561
-msgid "The entry list is corrupted."
-msgstr "Danh sách mục bị lỗi."
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:578
-#, php-format
-msgid "The source file was removed or is no longer readable: %s"
-msgstr "Tệp nguồn đã bị xóa hoặc không còn khả năng đọc: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:583
-#, php-format
-msgid "The file size changed during the backup: %s. Please start the backup again."
-msgstr "Kích thước tệp đã thay đổi trong quá trình sao lưu: %s. Vui lòng thực hiện lại quá trình sao lưu."
 
 #. translators: %s: File or directory name.
 #: includes/class-reslvd-easy-backup.php:589
 #, php-format
-msgid "The file could not be opened: %s"
+msgid "Backup stopped. Symbolic link found: %s"
+msgstr "Đã dừng sao lưu do có liên kết tượng trưng: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:593
+#, php-format
+msgid "Invalid UTF-8 filename: %s"
+msgstr "Tên tệp không tương thích với UTF-8: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:601
+#, php-format
+msgid "Can’t read file: %s"
+msgstr "Tệp không thể đọc được: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:606
+#, php-format
+msgid "Unknown file size: %s"
+msgstr "Kích thước tệp không thể được đọc: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:613
+#, php-format
+msgid "Unsupported file type: %s"
+msgstr "Loại tệp không được hỗ trợ: %s"
+
+#: includes/class-reslvd-easy-backup.php:624
+msgid "The external wp-config.php is unreadable or is a symbolic link."
+msgstr "Tệp wp-config.php bên ngoài không đọc được hoặc là liên kết tượng trưng."
+
+#: includes/class-reslvd-easy-backup.php:640
+msgid "Can’t open the file list."
+msgstr "Danh sách nội dung không thể được mở."
+
+#: includes/class-reslvd-easy-backup.php:644
+msgid "Can’t seek to the saved position in the file list."
+msgstr "Không thể đặt vị trí đọc trong danh sách các mục."
+
+#: includes/class-reslvd-easy-backup.php:649
+msgid "Can’t read the file list."
+msgstr "Không thể đọc danh sách mục."
+
+#: includes/class-reslvd-easy-backup.php:656
+msgid "The file list is damaged. Start a new backup."
+msgstr "Danh sách mục bị lỗi. Hãy bắt đầu sao lưu lại."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:673
+#, php-format
+msgid "File missing or unreadable: %s"
+msgstr "Tệp nguồn đã bị xóa hoặc không còn khả năng đọc: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:678
+#, php-format
+msgid "The size of “%s” changed. Restart the backup when the file stops changing."
+msgstr "Kích thước “%s” đã thay đổi. Hãy sao lưu lại sau khi ghi tệp xong."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:684
+#, php-format
+msgid "Can’t open file: %s"
 msgstr "Không thể mở tệp: %s"
 
-#: includes/class-reslvd-easy-backup.php:593
-msgid "The source file could not be positioned."
+#: includes/class-reslvd-easy-backup.php:688
+msgid "Can’t seek to the saved position in the source file."
 msgstr "Không thể đặt vị trí đọc trong tệp nguồn."
 
 #. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:600
+#: includes/class-reslvd-easy-backup.php:695
 #, php-format
-msgid "The source file could not be read completely: %s"
+msgid "Couldn’t read the entire file: %s"
 msgstr "Không thể đọc hoàn toàn tệp nguồn: %s"
 
-#: includes/class-reslvd-easy-backup.php:645
-msgid "Unknown entry in the file list."
-msgstr "Tìm thấy mục không xác định trong danh sách tệp."
+#: includes/class-reslvd-easy-backup.php:740
+msgid "Unknown file list entry. Start a new backup."
+msgstr "Tìm thấy mục không xác định trong danh sách tệp. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:667
-msgid "The SQL data could not be compressed."
-msgstr "Không thể nén dữ liệu SQL."
+#: includes/class-reslvd-easy-backup.php:762
+msgid "Couldn’t compress the SQL export with gzip."
+msgstr "Không nén được bản xuất SQL bằng gzip."
 
-#: includes/class-reslvd-easy-backup.php:671
-msgid "The database backup could not be written."
-msgstr "Không thể ghi tệp sao lưu cơ sở dữ liệu."
+#: includes/class-reslvd-easy-backup.php:770
+msgid "Couldn’t save the SQL export. Check free space and write permissions."
+msgstr "Không lưu được bản xuất SQL. Kiểm tra dung lượng trống và quyền ghi."
 
 #. translators: %s: Database error.
-#: includes/class-reslvd-easy-backup.php:683
+#: includes/class-reslvd-easy-backup.php:782
 #, php-format
-msgid "The database tables could not be read: %s"
+msgid "Can’t list database tables: %s"
 msgstr "Không thể đọc các bảng cơ sở dữ liệu: %s"
 
 #. translators: %s: Database view names.
-#: includes/class-reslvd-easy-backup.php:701
+#: includes/class-reslvd-easy-backup.php:800
 #, php-format
-msgid "The database contains views that this version cannot export yet: %s"
+msgid "These database views can’t be exported: %s"
 msgstr "Phiên bản này chưa hỗ trợ xuất các khung nhìn (view) sau trong cơ sở dữ liệu: %s"
 
-#: includes/class-reslvd-easy-backup.php:704
-msgid "No database tables were found for the selected table prefix."
-msgstr "Không tìm thấy các bảng cơ sở dữ liệu với tiền tố bảng đã chọn."
+#: includes/class-reslvd-easy-backup.php:803
+msgid "No tables match this prefix. Check your table selection."
+msgstr "Không có bảng nào mang tiền tố này. Kiểm tra các bảng đã chọn."
 
 #. translators: 1: Table name, 2: Database error.
-#: includes/class-reslvd-easy-backup.php:729
+#: includes/class-reslvd-easy-backup.php:828
 #, php-format
-msgid "The CREATE TABLE statement for %1$s could not be read: %2$s"
+msgid "Can’t read CREATE TABLE for “%1$s”: %2$s"
 msgstr "Không thể đọc câu lệnh CREATE TABLE cho %1$s: %2$s"
 
 #. translators: 1: Table name, 2: Database error.
-#: includes/class-reslvd-easy-backup.php:735
+#: includes/class-reslvd-easy-backup.php:834
 #, php-format
-msgid "Column types for %1$s could not be read: %2$s"
+msgid "Can’t read column types for “%1$s”: %2$s"
 msgstr "Không thể đọc kiểu cột cho %1$s: %2$s"
 
 #. translators: %s: Table name.
-#: includes/class-reslvd-easy-backup.php:741
+#: includes/class-reslvd-easy-backup.php:840
 #, php-format
-msgid "Invalid column metadata in table %s"
+msgid "Invalid column details in table “%s”."
 msgstr "Dữ liệu định nghĩa cột không hợp lệ trong bảng %s"
 
 #. translators: %s: Table name.
-#: includes/class-reslvd-easy-backup.php:752
+#: includes/class-reslvd-easy-backup.php:851
 #, php-format
-msgid "No regular columns were found in table %s"
+msgid "No exportable columns in table “%s”."
 msgstr "Không tìm thấy các cột thông thường trong bảng %s"
 
 #. translators: 1: Table name, 2: Database error.
-#: includes/class-reslvd-easy-backup.php:770
+#: includes/class-reslvd-easy-backup.php:869
 #, php-format
-msgid "Table rows from %1$s could not be read: %2$s"
+msgid "Can’t read rows from table “%1$s”: %2$s"
 msgstr "Không thể đọc các hàng trong bảng %1$s: %2$s"
 
-#: includes/class-reslvd-easy-backup.php:814
-msgid "The compressed database export is missing or empty."
-msgstr "Tệp xuất cơ sở dữ liệu nén đang thiếu hoặc rỗng."
+#: includes/class-reslvd-easy-backup.php:913
+msgid "The compressed SQL export is missing or empty. Start a new backup."
+msgstr "Bản xuất SQL đã nén bị thiếu hoặc trống. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:827
-msgid "The database export could not be read for the ZIP archive."
+#: includes/class-reslvd-easy-backup.php:926
+msgid "Can’t read the SQL export for the ZIP archive."
 msgstr "Không thể đọc tệp xuất cơ sở dữ liệu để thêm vào tệp ZIP."
 
-#: includes/class-reslvd-easy-backup.php:831
-msgid "The database export could not be positioned."
+#: includes/class-reslvd-easy-backup.php:930
+msgid "Can’t seek to the saved position in the SQL export."
 msgstr "Không thể đặt vị trí đọc trong tệp xuất cơ sở dữ liệu."
 
-#: includes/class-reslvd-easy-backup.php:836
-msgid "The database export could not be read completely."
-msgstr "Không thể đọc hết tệp xuất cơ sở dữ liệu."
+#: includes/class-reslvd-easy-backup.php:935
+msgid "Couldn’t read the entire SQL export. Start a new backup."
+msgstr "Chỉ đọc được một phần bản xuất SQL. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:861
-msgid "No valid email recipient is configured. Open Settings to add an address."
+#: includes/class-reslvd-easy-backup.php:960
+msgid "Enter a valid email address in Settings."
 msgstr "Chưa cấu hình người nhận email hợp lệ. Mở Cài đặt để thêm địa chỉ."
 
 #. translators: 1: Recipient email address, 2: Optional mail server error.
-#: includes/class-reslvd-easy-backup.php:885
+#: includes/class-reslvd-easy-backup.php:984
 #, php-format
-msgid "WordPress could not send the email to %1$s.%2$s Check your WordPress mail or SMTP configuration."
-msgstr "WordPress không thể gửi email đến %1$s.%2$s Hãy kiểm tra cấu hình thư hoặc SMTP của WordPress."
+msgid "Couldn’t send email to %1$s.%2$s Check your email or SMTP settings."
+msgstr "Không gửi được email đến %1$s.%2$s Hãy kiểm tra cài đặt email hoặc SMTP."
 
 #. translators: %s: Recipient email address.
-#: includes/class-reslvd-easy-backup.php:891
+#: includes/class-reslvd-easy-backup.php:990
 #, php-format
-msgid "WordPress accepted the email for sending to %s. Inbox delivery is not guaranteed; check your spam folder if needed."
-msgstr "WordPress đã nhận yêu cầu gửi email đến %s. Điều này không đảm bảo thư đến hộp thư đến. Hãy kiểm tra thư rác nếu cần."
+msgid "WordPress accepted the email for delivery to %s. Check your inbox and spam folder."
+msgstr "WordPress đã nhận yêu cầu gửi email đến %s. Hãy kiểm tra hộp thư đến và thư rác."
 
-#: includes/class-reslvd-easy-backup.php:898
-msgid "Email notifications are turned off in Settings."
+#: includes/class-reslvd-easy-backup.php:997
+msgid "Email notifications are off."
 msgstr "Thông báo email đã bị tắt trong Cài đặt."
 
 #. translators: %s: Website host.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:904
+#: includes/class-reslvd-easy-backup.php:1003
 #, php-format
-msgid "[RESLVD Easy Backup] Backup completed - %s"
+msgid "[RESLVD Easy Backup] Backup ready for %s"
 msgstr "[RESLVD Easy Backup] Sao lưu hoàn tất - %s"
 
 #. translators: %s: Website host.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:906
+#: includes/class-reslvd-easy-backup.php:1005
 #, php-format
-msgid "[RESLVD Easy Backup] Backup failed - %s"
+msgid "[RESLVD Easy Backup] Backup failed for %s"
 msgstr "[RESLVD Easy Backup] Sao lưu thất bại - %s"
 
 #. translators: %s: Site URL.
@@ -443,78 +439,63 @@ msgstr "[RESLVD Easy Backup] Sao lưu thất bại - %s"
 #: includes/class-reslvd-easy-backup.php:909
 #, php-format
 msgid ""
-"Your manual backup has completed successfully.\n"
+"Your backup for %s is ready.\n"
 "\n"
-"Site: %s\n"
+"Open Easy Backup in WordPress. Under “Latest backup”, click “Download ZIP”.\n"
 "\n"
-"Open Easy Backup in the WordPress admin sidebar to download the ZIP.\n"
-"\n"
-"Only one completed backup is kept on the server. Download and store a copy elsewhere."
+"Your next completed backup will replace this file. Keep a copy off the server."
 msgstr ""
-"Bạn đã sao lưu thủ công thành công.\n"
+"Đã sao lưu xong %s.\n"
 "\n"
-"Trang web: %s\n"
+"Mở Easy Backup trong WordPress. Trong mục “Bản sao lưu gần nhất”, nhấp vào “Tải ZIP”.\n"
 "\n"
-"Mở Easy Backup trên thanh bên của trang quản trị WordPress để tải tệp ZIP.\n"
-"\n"
-"Máy chủ chỉ giữ một bản sao lưu hoàn tất. Hãy tải xuống và lưu một bản ở nơi khác."
+"Khi hoàn tất, bản sao lưu tiếp theo sẽ thay thế tệp này. Hãy giữ một bản ngoài máy chủ."
 
 #. translators: 1: Site URL, 2: Error details.
 #. Translators: Leave the product name unchanged: Easy Backup.
 #: includes/class-reslvd-easy-backup.php:911
 #, php-format
 msgid ""
-"Your manual backup could not be completed.\n"
+"The backup for %1$s failed.\n"
 "\n"
-"Site: %1$s\n"
+"%2$s\n"
 "\n"
-"Details: %2$s\n"
-"\n"
-"Open Easy Backup in the WordPress admin sidebar for more information."
+"Fix the issue, then try again in Easy Backup."
 msgstr ""
-"Không thể hoàn tất quá trình sao lưu thủ công.\n"
+"Không thể sao lưu %1$s.\n"
 "\n"
-"Trang web: %1$s\n"
+"%2$s\n"
 "\n"
-"Chi tiết: %2$s\n"
-"\n"
-"Mở Easy Backup trên thanh bên của trang quản trị WordPress để biết thêm thông tin."
+"Hãy khắc phục lỗi rồi thử lại trong Easy Backup."
 
 #. translators: %s: Website host.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:928
+#: includes/class-reslvd-easy-backup.php:1027
 #, php-format
-msgid "[RESLVD Easy Backup] Test email - %s"
+msgid "[RESLVD Easy Backup] Test email from %s"
 msgstr "[RESLVD Easy Backup] Email thử nghiệm - %s"
 
 #. translators: %s: Site URL.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:930
+#: includes/class-reslvd-easy-backup.php:1029
 #, php-format
-msgid ""
-"This is a test message from RESLVD Easy Backup.\n"
-"\n"
-"Site: %s\n"
-"\n"
-"If you received this email, your WordPress mail configuration can deliver mail to this address."
+msgid "This test email from RESLVD Easy Backup confirms that %s can send email to this address."
 msgstr ""
-"Đây là thư thử nghiệm từ RESLVD Easy Backup.\n"
+"Bạn đã nhận được email thử từ RESLVD Easy Backup.\n"
 "\n"
-"Trang web: %s\n"
-"\n"
-"Nếu bạn nhận được thư này, cấu hình gửi thư của WordPress có thể chuyển email tới địa chỉ này."
+"%s có thể gửi thư đến địa chỉ này."
 
-#: includes/class-reslvd-easy-backup.php:969
-msgid "The completed ZIP archive is empty."
-msgstr "Tệp ZIP hoàn thành là rỗng."
+#: includes/class-reslvd-easy-backup.php:1068
+msgid "The ZIP is empty. Start a new backup."
+msgstr "Tệp ZIP trống. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:978
-msgid "The backup metadata could not be saved."
-msgstr "Không thể lưu thông tin bản sao lưu."
+#: includes/class-reslvd-easy-backup.php:1077
+msgid "Couldn’t save backup details. Check write permissions."
+msgstr "Không lưu được chi tiết bản sao lưu. Kiểm tra quyền ghi."
 
-#: includes/class-reslvd-easy-backup.php:986
-msgid "The completed backup could not be published."
-msgstr "Không thể đưa bản sao lưu đã hoàn tất vào danh sách tải xuống."
+#: includes/class-reslvd-easy-backup.php:1085
+msgid "Can’t make the backup available for download. Check write permissions."
+msgstr "Không thể tải bản sao lưu xuống. Kiểm tra quyền ghi."
 
 #. translators: %d: Number of files.
 #: includes/class-reslvd-easy-backup.php:1043
@@ -531,301 +512,293 @@ msgid_plural "%d tables"
 msgstr[0] "%d bảng"
 
 #. translators: Date and time format for wp_date().
-#: includes/class-reslvd-easy-backup.php:1064
+#: includes/class-reslvd-easy-backup.php:1179
 msgid "M j, Y \\a\\t H:i"
 msgstr "d/m/Y H:i"
 
 #. translators: %d: Number of files found.
-#: includes/class-reslvd-easy-backup.php:1079
+#: includes/class-reslvd-easy-backup.php:1194
 #, php-format
-msgid "Scanning files (%d found)."
-msgstr "Đang quét tệp (đã tìm thấy %d tệp)."
+msgid "Scanning files. Found %d."
+msgstr "Đang tìm tệp. Đã tìm thấy: %d"
 
 #. translators: 1: Files backed up, 2: Total number of files.
-#: includes/class-reslvd-easy-backup.php:1083
+#: includes/class-reslvd-easy-backup.php:1198
 #, php-format
-msgid "files: %1$d / %2$d"
-msgstr "Tệp: %1$d / %2$d"
+msgid "Files backed up: %1$d of %2$d"
+msgstr "Số tệp đã sao lưu: %1$d / %2$d"
 
-#: includes/class-reslvd-easy-backup.php:1086
+#: includes/class-reslvd-easy-backup.php:1201
 msgid "Preparing the database export."
 msgstr "Đang chuẩn bị xuất cơ sở dữ liệu."
 
 #. translators: 1: Completed tables, 2: Total number of tables.
-#: includes/class-reslvd-easy-backup.php:1090
+#: includes/class-reslvd-easy-backup.php:1205
 #, php-format
-msgid "Database: %1$d / %2$d tables"
-msgstr "Cơ sở dữ liệu: %1$d / %2$d bảng"
+msgid "Tables exported: %1$d of %2$d"
+msgstr "Số bảng đã xuất: %1$d / %2$d"
 
-#: includes/class-reslvd-easy-backup.php:1094
-msgid "Finalizing the archive."
-msgstr "Đang hoàn tất tệp lưu trữ."
+#: includes/class-reslvd-easy-backup.php:1209
+msgid "Finishing the ZIP archive."
+msgstr "Đang hoàn tất tệp ZIP."
 
-#: includes/class-reslvd-easy-backup.php:1095
-msgid "Adding the database export to the ZIP archive."
-msgstr "Đang thêm tệp xuất cơ sở dữ liệu vào tệp ZIP."
+#: includes/class-reslvd-easy-backup.php:1210
+msgid "Adding the SQL export to the ZIP."
+msgstr "Đang thêm bản xuất SQL vào ZIP."
 
-#: includes/class-reslvd-easy-backup.php:1098
-msgid "Backup completed successfully."
-msgstr "Sao lưu thành công."
+#: includes/class-reslvd-easy-backup.php:1213
+msgid "Backup complete."
+msgstr "Đã sao lưu xong."
 
-#: includes/class-reslvd-easy-backup.php:1101
-msgid "Unknown status."
+#: includes/class-reslvd-easy-backup.php:1216
+msgid "Backup status unknown."
 msgstr "Không rõ trạng thái."
 
-#: includes/class-reslvd-easy-backup.php:1116
-msgid "Settings cannot be changed while a backup is running."
-msgstr "Không thể thay đổi cài đặt khi đang thực hiện bản sao lưu."
+#: includes/class-reslvd-easy-backup.php:1231
+msgid "You can change settings once the backup ends."
+msgstr "Hãy đợi sao lưu xong rồi mới thay đổi cài đặt."
 
-#: includes/class-reslvd-easy-backup.php:1124
-msgid "Only one backup is kept in this version."
+#: includes/class-reslvd-easy-backup.php:1239
+msgid "This version keeps one completed backup."
 msgstr "Chỉ được lưu một bản sao lưu trong phiên bản này."
 
-#: includes/class-reslvd-easy-backup.php:1127
-msgid "Invalid table selection."
-msgstr "Lựa chọn bảng không hợp lệ."
+#: includes/class-reslvd-easy-backup.php:1242
+msgid "Invalid selection. Check Database tables in Settings."
+msgstr "Lựa chọn không hợp lệ. Kiểm tra các bảng đã chọn."
 
-#: includes/class-reslvd-easy-backup.php:1130
-msgid "Please enter a valid email address."
+#: includes/class-reslvd-easy-backup.php:1245
+msgid "Enter a valid email address."
 msgstr "Vui lòng nhập một địa chỉ email hợp lệ."
 
-#: includes/class-reslvd-easy-backup.php:1134
+#: includes/class-reslvd-easy-backup.php:1263
 msgid "Settings saved."
 msgstr "Đã lưu cài đặt."
 
-#: includes/class-reslvd-easy-backup.php:1148
-msgid "A backup is already running. Please resume or cancel it first."
+#: includes/class-reslvd-easy-backup.php:1277
+msgid "A backup is in progress. Resume or cancel it first."
 msgstr "Quá trình sao lưu đang diễn ra. Hãy tiếp tục hoặc hủy quá trình này trước."
 
-#: includes/class-reslvd-easy-backup.php:1161
-msgid "Temporary backup files could not be created."
-msgstr "Không thể tạo các tệp bản sao lưu tạm."
+#: includes/class-reslvd-easy-backup.php:1290
+msgid "Couldn’t create temporary files. Check free space and write permissions."
+msgstr "Không tạo được tệp tạm. Kiểm tra dung lượng trống và quyền ghi."
 
-#: includes/class-reslvd-easy-backup.php:1186
-msgid "There is no active backup."
+#: includes/class-reslvd-easy-backup.php:1315
+msgid "No backup in progress."
 msgstr "Không có tác vụ sao lưu nào đang chạy."
 
-#: includes/class-reslvd-easy-backup.php:1208
-msgid "The backup is in an invalid state."
-msgstr "Bản sao lưu đang ở trạng thái không hợp lệ."
+#: includes/class-reslvd-easy-backup.php:1337
+msgid "Can’t resume. Start a new backup."
+msgstr "Không thể tiếp tục. Hãy bắt đầu sao lưu lại."
 
-#: includes/class-reslvd-easy-backup.php:1213
-msgid "Email status could not be confirmed."
-msgstr "Không thể xác nhận trạng thái email."
+#: includes/class-reslvd-easy-backup.php:1342
+msgid "Email status unknown. Check your inbox."
+msgstr "Chưa xác nhận được việc gửi thư. Hãy kiểm tra hộp thư đến."
 
-#: includes/class-reslvd-easy-backup.php:1247
-msgid "The unfinished backup was removed."
-msgstr "Bản sao lưu chưa hoàn thành đã bị xóa."
+#: includes/class-reslvd-easy-backup.php:1376
+msgid "Backup canceled. Temporary files removed."
+msgstr "Đã hủy sao lưu và xóa các tệp tạm."
 
-#: includes/class-reslvd-easy-backup.php:1267
-msgid "The backup could not be deleted."
-msgstr "Không thể xóa bản sao lưu."
+#: includes/class-reslvd-easy-backup.php:1396
+msgid "Couldn’t delete the backup. Check write permissions on the backup folder."
+msgstr "Không xóa được bản sao lưu. Kiểm tra quyền ghi vào thư mục sao lưu."
 
-#: includes/class-reslvd-easy-backup.php:1271
-msgid "The backup was deleted."
-msgstr "Bản sao lưu đã được xóa."
+#: includes/class-reslvd-easy-backup.php:1400
+msgid "Backup deleted from the server."
+msgstr "Đã xóa bản sao lưu khỏi máy chủ."
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1298
-msgid "Please use the Download ZIP button in RESLVD Easy Backup."
+#: includes/class-reslvd-easy-backup.php:1427
+msgid "Click “Download ZIP” in RESLVD Easy Backup."
 msgstr "Hãy dùng nút “Tải ZIP” trong RESLVD Easy Backup."
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1302
-msgid "Your session has expired. Reload RESLVD Easy Backup and try downloading again."
+#: includes/class-reslvd-easy-backup.php:1431
+msgid "Session expired. Reopen RESLVD Easy Backup and try downloading again."
 msgstr "Phiên đã hết hạn. Hãy tải lại RESLVD Easy Backup và thử tải tệp lần nữa."
 
-#: includes/class-reslvd-easy-backup.php:1309
-msgid "The backup file could not be found."
-msgstr "Không tìm thấy tệp bản sao lưu."
+#: includes/class-reslvd-easy-backup.php:1438
+msgid "ZIP missing or unreadable. Reload the page."
+msgstr "Không tìm thấy hoặc không đọc được tệp ZIP. Hãy tải lại trang."
 
 #. Translators: Leave the product name unchanged: Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1395
+#: includes/class-reslvd-easy-backup.php:1524
 msgid "How’s Easy Backup working for you?"
 msgstr "Bạn thấy Easy Backup thế nào?"
 
-#: includes/class-reslvd-easy-backup.php:1396
-msgid "We’d love to hear from you on WordPress.org. Even a few words help us improve. Thank you!"
-msgstr "Hãy chia sẻ cảm nhận trên WordPress.org. Chỉ vài lời cũng giúp chúng tôi cải thiện plugin. Cảm ơn bạn!"
+#: includes/class-reslvd-easy-backup.php:1525
+msgid "What works well? Let me know on WordPress.org."
+msgstr "Bạn thích điều gì? Hãy chia sẻ trên WordPress.org nhé."
 
-#: includes/class-reslvd-easy-backup.php:1399
-msgid "Write a review"
+#: includes/class-reslvd-easy-backup.php:1528
+msgid "Leave a review"
 msgstr "Viết đánh giá"
 
-#: includes/class-reslvd-easy-backup.php:1400
+#: includes/class-reslvd-easy-backup.php:1529
 msgid "on WordPress.org (opens in a new tab)"
 msgstr "trên WordPress.org (mở trong thẻ mới)"
 
 #. Translators: Leave the product name unchanged: Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1420
-msgid "Your support helps me improve Easy Backup."
+#: includes/class-reslvd-easy-backup.php:1549
+msgid "Your donation helps me improve Easy Backup."
 msgstr "Sự ủng hộ của bạn giúp tôi cải thiện Easy Backup."
 
-#: includes/class-reslvd-easy-backup.php:1425 includes/class-reslvd-easy-backup.php:1486
+#: includes/class-reslvd-easy-backup.php:1554 includes/class-reslvd-easy-backup.php:1616
 msgid "(opens in a new tab)"
 msgstr "(mở trong thẻ mới)"
 
-#: includes/class-reslvd-easy-backup.php:1430 includes/pro-comparison.php:59
+#: includes/class-reslvd-easy-backup.php:1559 includes/pro-comparison.php:59
 msgid "Compare Free & Pro"
 msgstr "So sánh Free và Pro"
 
 #. Translators: Leave the product name unchanged: Easy Backup Free.
-#: includes/class-reslvd-easy-backup.php:1471
+#: includes/class-reslvd-easy-backup.php:1601
 msgid "Easy Backup Free on RESLVD.com (opens in a new tab)"
 msgstr "Easy Backup Free trên RESLVD.com (mở trong thẻ mới)"
 
-#: includes/class-reslvd-easy-backup.php:1478
+#: includes/class-reslvd-easy-backup.php:1608
 msgid "FREE VERSION"
 msgstr "BẢN MIỄN PHÍ"
 
-#: includes/class-reslvd-easy-backup.php:1481
+#: includes/class-reslvd-easy-backup.php:1611
 msgid "Manual backup"
 msgstr "Sao lưu thủ công"
 
-#: includes/class-reslvd-easy-backup.php:1488
+#: includes/class-reslvd-easy-backup.php:1618
 msgid "Link copied"
 msgstr "Đã sao chép liên kết"
 
-#: includes/class-reslvd-easy-backup.php:1488
-msgid "Copy plugin link"
-msgstr "Sao chép liên kết plugin"
+#: includes/class-reslvd-easy-backup.php:1618
+msgid "Copy the link to the product page"
+msgstr "Sao chép liên kết đến trang sản phẩm"
 
-#: includes/class-reslvd-easy-backup.php:1492
-msgid "Copy link"
-msgstr "Chép liên kết"
+#: includes/class-reslvd-easy-backup.php:1622
+msgid "Copy product link"
+msgstr "Sao chép liên kết sản phẩm"
 
-#: includes/class-reslvd-easy-backup.php:1513
-msgid "Create a new backup"
-msgstr "Tạo bản sao lưu mới"
+#: includes/class-reslvd-easy-backup.php:1643
+msgid "Back up your site"
+msgstr "Sao lưu trang web của bạn"
 
 #. translators: %s: Database table prefix.
-#: includes/class-reslvd-easy-backup.php:1518
+#: includes/class-reslvd-easy-backup.php:1648
 #, php-format
-msgid "Complete WordPress files and database tables with prefix %s."
-msgstr "Toàn bộ tệp WordPress và các bảng dữ liệu có tiền tố %s."
+msgid "WordPress files and tables with the prefix “%s”."
+msgstr "Các tệp WordPress và các bảng có tiền tố “%s”."
 
-#: includes/class-reslvd-easy-backup.php:1520
-msgid "Complete WordPress files and all database tables."
-msgstr "Toàn bộ tệp WordPress và tất cả bảng trong cơ sở dữ liệu."
+#: includes/class-reslvd-easy-backup.php:1649
+msgid "WordPress files and all tables in this database, including those used by other apps."
+msgstr "Các tệp WordPress và mọi bảng trong cơ sở dữ liệu này, kể cả bảng của ứng dụng khác."
 
-#: includes/class-reslvd-easy-backup.php:1532
-msgid "An existing backup can be resumed."
-msgstr "Bạn có thể tiếp tục bản sao lưu đang làm dở."
+#: includes/class-reslvd-easy-backup.php:1662
+msgid "You can resume your backup."
+msgstr "Bạn có thể tiếp tục sao lưu."
 
-#: includes/class-reslvd-easy-backup.php:1536
+#: includes/class-reslvd-easy-backup.php:1667
 msgid "Create backup"
 msgstr "Tạo bản sao lưu"
 
-#: includes/class-reslvd-easy-backup.php:1537
+#: includes/class-reslvd-easy-backup.php:1668
 msgid "Resume"
 msgstr "Tiếp tục"
 
-#: includes/class-reslvd-easy-backup.php:1538
+#: includes/class-reslvd-easy-backup.php:1669 includes/class-reslvd-easy-backup.php:1678
 msgid "Cancel"
 msgstr "Hủy"
 
-#: includes/class-reslvd-easy-backup.php:1541
-msgid "Only one completed backup is kept in this version."
-msgstr "Chỉ giữ lại bản sao lưu thành công gần nhất."
+#: includes/class-reslvd-easy-backup.php:1672
+msgid "Your last backup stays available until the new one is ready."
+msgstr "Bản sao lưu trước vẫn có sẵn cho đến khi tạo xong bản mới."
 
-#: includes/class-reslvd-easy-backup.php:1544
-msgid "Please keep this page open while the backup is running. If the connection is interrupted, you can return and continue later. To keep the backup consistent, avoid updating the website while a backup is in progress."
-msgstr "Hãy giữ trang này mở trong khi sao lưu. Nếu mất kết nối, bạn có thể quay lại và tiếp tục sau. Để đảm bảo dữ liệu nhất quán, tránh cập nhật trang web trong lúc sao lưu."
-
-#: includes/class-reslvd-easy-backup.php:1550
-msgid "Stored backup"
+#: includes/class-reslvd-easy-backup.php:1689
+msgid "Latest backup"
 msgstr "Bản sao lưu gần nhất"
 
-#: includes/class-reslvd-easy-backup.php:1551
-msgid "Free keeps your latest completed backup on this server."
-msgstr "Bản miễn phí giữ bản sao lưu hoàn tất gần nhất trên máy chủ này."
+#: includes/class-reslvd-easy-backup.php:1690
+msgid "Download your latest server backup again whenever you like."
+msgstr "Bạn có thể tải lại bản sao lưu mới nhất trên máy chủ bất cứ lúc nào."
 
-#: includes/class-reslvd-easy-backup.php:1591
-msgid "Most technical values are detected automatically. You can adjust only what needs manual control."
-msgstr "Hầu hết thông số kỹ thuật được phát hiện tự động. Bạn chỉ cần chỉnh các mục yêu cầu thiết lập thủ công."
+#: includes/class-reslvd-easy-backup.php:1729
+msgid "Choose a folder, database tables and an email address."
+msgstr "Chọn thư mục, các bảng cơ sở dữ liệu và địa chỉ email."
 
-#: includes/class-reslvd-easy-backup.php:1599
-msgid "Backup storage path"
-msgstr "Đường dẫn lưu bản sao"
+#: includes/class-reslvd-easy-backup.php:1739
+msgid "Backup folder"
+msgstr "Thư mục sao lưu"
 
-#: includes/class-reslvd-easy-backup.php:1599
-msgid "absolute server path, outside the web root"
-msgstr "đường dẫn tuyệt đối trên máy chủ, ngoài thư mục gốc công khai của trang web"
+#: includes/class-reslvd-easy-backup.php:1739
+msgid "absolute path outside the web root"
+msgstr "đường dẫn tuyệt đối ngoài thư mục web công khai"
 
-#: includes/class-reslvd-easy-backup.php:1601
-msgid "The folder will be created if needed. Example: /home/account/easybackup-backups-my-site. Do not place it inside public_html, www or wp-content."
-msgstr "Thư mục sẽ được tạo nếu cần. Ví dụ: /home/account/easybackup-backups-my-site. Không đặt trong public_html, www hoặc wp-content."
+#: includes/class-reslvd-easy-backup.php:1741
+msgid "Use a path like /home/account/backups, outside public_html, www and wp-content. The plugin creates the folder if needed."
+msgstr "Dùng đường dẫn như /home/account/backups, nằm ngoài public_html, www và wp-content. Plugin sẽ tạo thư mục nếu cần."
 
-#: includes/class-reslvd-easy-backup.php:1606
+#: includes/class-reslvd-easy-backup.php:1747
 msgid "Database tables"
 msgstr "Bảng cơ sở dữ liệu"
 
-#: includes/class-reslvd-easy-backup.php:1608
-msgid "WordPress prefix only"
+#: includes/class-reslvd-easy-backup.php:1749
+msgid "With WordPress prefix"
 msgstr "Có tiền tố WordPress"
 
-#: includes/class-reslvd-easy-backup.php:1609
-msgid "All tables in this database"
+#: includes/class-reslvd-easy-backup.php:1750
+msgid "All tables"
 msgstr "Tất cả các bảng"
 
 #. translators: %s: Database table prefix, wrapped in code tags.
-#: includes/class-reslvd-easy-backup.php:1613
+#: includes/class-reslvd-easy-backup.php:1754
 #, php-format
-msgid "We recommend backing up tables with the detected prefix %s."
-msgstr "Bạn nên sao lưu các bảng có tiền tố %s đã phát hiện."
+msgid "Your site’s prefix is “%s”. “All tables” includes tables used by other apps."
+msgstr "Tiền tố bảng của trang web là “%s”. Nếu chọn “Tất cả các bảng”, bạn sẽ sao lưu cả bảng của ứng dụng khác."
 
-#: includes/class-reslvd-easy-backup.php:1617
-msgid "Notification email"
-msgstr "Email nhận thông báo"
+#: includes/class-reslvd-easy-backup.php:1758
+msgid "Email address"
+msgstr "Địa chỉ email"
 
-#: includes/class-reslvd-easy-backup.php:1619
-msgid "Your WordPress administrator email is used automatically unless you enter another address. Email delivery depends on your server's mail configuration."
-msgstr "Nếu bạn không nhập địa chỉ khác, hệ thống sẽ dùng email của quản trị viên WordPress. Việc nhận thư tùy thuộc vào cấu hình email trên máy chủ."
+#: includes/class-reslvd-easy-backup.php:1760
+msgid "Defaults to your WordPress admin email. Send a test email to check delivery."
+msgstr "Mặc định là email quản trị WordPress. Hãy gửi email thử để kiểm tra xem bạn có nhận được thư không."
 
-#: includes/class-reslvd-easy-backup.php:1620
-msgid "Send notifications after backup completion or failure"
-msgstr "Gửi thông báo khi sao lưu hoàn tất hoặc thất bại"
+#: includes/class-reslvd-easy-backup.php:1761
+msgid "Email me when a backup succeeds or fails"
+msgstr "Báo qua email khi sao lưu thành công hoặc thất bại"
 
-#: includes/class-reslvd-easy-backup.php:1625
-msgid "WordPress path"
-msgstr "Đường dẫn WordPress"
+#: includes/class-reslvd-easy-backup.php:1766
+msgid "WordPress folder"
+msgstr "Thư mục WordPress"
 
-#: includes/class-reslvd-easy-backup.php:1626
-msgid "Database"
-msgstr "Cơ sở dữ liệu"
+#: includes/class-reslvd-easy-backup.php:1767
+msgid "Database and prefix"
+msgstr "Cơ sở dữ liệu và tiền tố"
 
-#: includes/class-reslvd-easy-backup.php:1627
+#: includes/class-reslvd-easy-backup.php:1768
 msgid "64-bit"
 msgstr "64 bit"
 
-#: includes/class-reslvd-easy-backup.php:1627
+#: includes/class-reslvd-easy-backup.php:1768
 msgid "32-bit"
 msgstr "32 bit"
 
-#: includes/class-reslvd-easy-backup.php:1629
-msgid "Storage policy"
+#: includes/class-reslvd-easy-backup.php:1770
+msgid "Retention"
 msgstr "Chính sách lưu trữ"
 
-#: includes/class-reslvd-easy-backup.php:1631
-msgid "One completed backup maximum"
-msgstr "Tối đa một bản sao lưu hoàn tất"
-
-#: includes/class-reslvd-easy-backup.php:1633
+#: includes/class-reslvd-easy-backup.php:1774
 msgid "Explore Pro for up to 90 restore points"
-msgstr "Khám phá bản Pro với tối đa 90 điểm khôi phục"
+msgstr "Khám phá Pro với tối đa 90 điểm khôi phục"
 
-#: includes/class-reslvd-easy-backup.php:1639
+#: includes/class-reslvd-easy-backup.php:1780
 msgid "Save settings"
 msgstr "Lưu cài đặt"
 
-#: includes/class-reslvd-easy-backup.php:1640
+#: includes/class-reslvd-easy-backup.php:1781
 msgid "Send test email"
 msgstr "Gửi email thử"
 
-#: includes/class-reslvd-easy-backup.php:1648
+#: includes/class-reslvd-easy-backup.php:1793
 #, php-format
-msgid "Backups contain sensitive data. Store ZIP files securely. A backup stored on the same server is not a substitute for an off-site backup. Each archive contains %1$s, %2$s and %3$s. Restore is manual in this version."
-msgstr "Bản sao lưu chứa dữ liệu nhạy cảm. Hãy lưu tệp ZIP ở nơi an toàn. Bản sao trên cùng máy chủ không thay thế được bản sao ở nơi khác. Mỗi tệp nén chứa %1$s, %2$s và %3$s. Phiên bản này yêu cầu khôi phục thủ công."
+msgid "The ZIP contains %1$s, %2$s and %3$s. It may include credentials. Keep a copy somewhere safe off the server."
+msgstr "Tệp ZIP chứa %1$s, %2$s và %3$s. Tệp có thể chứa thông tin đăng nhập. Giữ một bản ở nơi an toàn ngoài máy chủ."
 
 #. Translators: Leave the product name unchanged: Easy Backup Pro.
 #: includes/pro-comparison.php:24
@@ -837,32 +810,32 @@ msgid "Back up automatically."
 msgstr "Sao lưu tự động."
 
 #: includes/pro-comparison.php:25
-msgid "Restore with confidence."
-msgstr "An tâm khôi phục."
+msgid "Restore an earlier version."
+msgstr "Khôi phục phiên bản bạn chọn."
 
 #: includes/pro-comparison.php:34
-msgid "On your schedule"
+msgid "Your schedule"
 msgstr "Theo lịch của bạn"
 
 #: includes/pro-comparison.php:35
-msgid "Run backups hourly, every 12 hours, daily or weekly."
-msgstr "Sao lưu mỗi giờ, mỗi 12 giờ, hằng ngày hoặc hằng tuần."
+msgid "Hourly, every 12 hours, daily or weekly."
+msgstr "Mỗi giờ, mỗi 12 giờ, hằng ngày hoặc hằng tuần."
 
 #: includes/pro-comparison.php:43 includes/pro-comparison.php:85
 msgid "Up to 90 restore points"
 msgstr "Tối đa 90 điểm khôi phục"
 
 #: includes/pro-comparison.php:44
-msgid "Choose an earlier version and test it before you restore."
-msgstr "Chọn phiên bản trước và kiểm tra trước khi khôi phục."
+msgid "Test an earlier version of your site before restoring it."
+msgstr "Dùng thử phiên bản cũ trước khi khôi phục."
 
 #: includes/pro-comparison.php:53
-msgid "Encrypted off-site copies"
-msgstr "Bản sao mã hóa lưu bên ngoài"
+msgid "Encrypted copies"
+msgstr "Bản sao được mã hóa"
 
 #: includes/pro-comparison.php:54
-msgid "Use your own NAS, SFTP, WebDAV or S3-compatible storage."
-msgstr "Dùng NAS, SFTP, WebDAV hoặc bộ lưu trữ tương thích S3 của bạn."
+msgid "Use your NAS, SFTP, WebDAV or S3-compatible storage."
+msgstr "Dùng NAS, SFTP, WebDAV hoặc bộ nhớ tương thích với S3."
 
 #: includes/pro-comparison.php:60
 msgid "Hide comparison"
@@ -897,35 +870,35 @@ msgid "Manual, hourly, every 12 hours, daily or weekly"
 msgstr "Thủ công, mỗi giờ, mỗi 12 giờ, hằng ngày hoặc hằng tuần"
 
 #: includes/pro-comparison.php:83
-msgid "Local history"
+msgid "Backup history"
 msgstr "Lịch sử cục bộ"
 
-#: includes/pro-comparison.php:84
-msgid "Latest backup only"
-msgstr "Chỉ bản sao lưu mới nhất"
+#: includes/class-reslvd-easy-backup.php:1772 includes/pro-comparison.php:84
+msgid "Latest completed backup"
+msgstr "Bản sao lưu hoàn tất gần nhất"
 
 #: includes/pro-comparison.php:88
 msgid "Files"
 msgstr "Tệp"
 
 #: includes/pro-comparison.php:89
-msgid "Full ZIP each time"
+msgid "A full ZIP every time"
 msgstr "Tạo ZIP đầy đủ mỗi lần"
 
 #: includes/pro-comparison.php:90
-msgid "Incremental backups of changed files"
-msgstr "Sao lưu tăng dần các tệp đã thay đổi"
+msgid "Only new and changed files after the first backup"
+msgstr "Từ lần thứ hai, chỉ sao lưu tệp mới hoặc đã thay đổi"
 
 #: includes/pro-comparison.php:93
-msgid "Storage"
+msgid "Storage location"
 msgstr "Lưu trữ"
 
 #: includes/pro-comparison.php:94
-msgid "Local ZIP"
+msgid "ZIP on your server"
 msgstr "ZIP cục bộ"
 
 #: includes/pro-comparison.php:95
-msgid "Local backups and encrypted copies on your own NAS, SFTP, WebDAV or S3-compatible storage"
+msgid "Local backups plus encrypted copies on a NAS or S3-compatible storage, or via SFTP or WebDAV"
 msgstr "Sao lưu cục bộ và lưu bản sao đã mã hóa trên NAS, SFTP, WebDAV hoặc kho lưu trữ tương thích S3 của bạn"
 
 #: includes/pro-comparison.php:98
@@ -933,11 +906,11 @@ msgid "Recovery"
 msgstr "Khôi phục"
 
 #: includes/pro-comparison.php:99
-msgid "Manual restore guide"
+msgid "Manual restore with a guide"
 msgstr "Hướng dẫn khôi phục thủ công"
 
 #: includes/pro-comparison.php:100
-msgid "Test restores and offline recovery tools"
+msgid "Test restores and offline recovery"
 msgstr "Khôi phục thử và công cụ khôi phục ngoại tuyến"
 
 #: includes/pro-comparison.php:103
@@ -945,7 +918,7 @@ msgid "Price"
 msgstr "Giá"
 
 #: includes/pro-comparison.php:104
-msgid "CHF 0"
+msgid "Free of charge"
 msgstr "CHF 0"
 
 #: includes/pro-comparison.php:105
@@ -953,20 +926,16 @@ msgid "CHF 49 once (planned)"
 msgstr "Trả một lần 49 CHF (dự kiến)"
 
 #: includes/pro-comparison.php:111
-msgid "One-time purchase, no subscription"
+msgid "Pay once, no subscription"
 msgstr "Mua một lần, không cần đăng ký định kỳ"
 
 #: includes/pro-comparison.php:112
-msgid "Includes the purchased Pro release and support for one site. Future feature releases are sold separately."
-msgstr "Bao gồm phiên bản Pro đã mua và hỗ trợ cho một trang web. Các bản phát hành mới có thêm tính năng sẽ được bán riêng."
+msgid "Includes the purchased Pro version and support for one site. Future feature releases cost extra."
+msgstr "Bao gồm phiên bản Pro đã mua và hỗ trợ cho một trang web. Các phiên bản sau có thêm tính năng mới sẽ tính phí riêng."
 
 #: includes/pro-comparison.php:114
-msgid "Separate plugin for a single WordPress site. Requires 64-bit PHP 8.2 or later."
-msgstr "Plugin riêng dành cho một trang WordPress. Cần PHP 64 bit phiên bản 8.2 trở lên."
-
-#: includes/pro-comparison.php:117
-msgid "Ask about Pro"
-msgstr "Hỏi về Pro"
+msgid "Separate plugin for one WordPress site. Requires 64-bit PHP 8.2 or later."
+msgstr "Plugin riêng cho một trang WordPress. Yêu cầu PHP 64 bit từ phiên bản 8.2 trở lên."
 
 #. Translators: Leave the product name unchanged: Easy Backup.
 #: includes/class-reslvd-easy-backup-support.php:16
@@ -990,7 +959,7 @@ msgid "Restore or data loss"
 msgstr "Khôi phục hoặc mất dữ liệu"
 
 #: includes/class-reslvd-easy-backup-support.php:42
-msgid "Security concern"
+msgid "Security question"
 msgstr "Vấn đề bảo mật"
 
 #: includes/class-reslvd-easy-backup-support.php:43
@@ -998,11 +967,11 @@ msgid "How do I download my backup?"
 msgstr "Tôi nên làm thế nào để tải bản sao lưu của mình?"
 
 #: includes/class-reslvd-easy-backup-support.php:44
-msgid "Does the free version schedule backups?"
+msgid "Can I schedule backups in the free version?"
 msgstr "Phiên bản miễn phí có lập lịch sao lưu không?"
 
 #: includes/class-reslvd-easy-backup-support.php:45
-msgid "What is included in the ZIP?"
+msgid "What’s in the ZIP?"
 msgstr "Nội dung trong tệp ZIP bao gồm gì?"
 
 #. translators: 1: Plugin version, 2: WordPress version, 3: PHP version, 4: zlib availability.
@@ -1012,64 +981,64 @@ msgid "Plugin %1$s · WordPress %2$s · PHP %3$s · zlib %4$s"
 msgstr "Plugin %1$s · WordPress %2$s · PHP %3$s · zlib %4$s"
 
 #: includes/class-reslvd-easy-backup-support.php:53
-msgid "yes"
-msgstr "có"
+msgid "available"
+msgstr "có sẵn"
 
 #: includes/class-reslvd-easy-backup-support.php:53
-msgid "no"
-msgstr "không"
+msgid "unavailable"
+msgstr "không có"
 
 #: includes/class-reslvd-easy-backup-support.php:94 includes/class-reslvd-easy-backup-support.php:236
-msgid "Administrator access required."
+msgid "You need administrator access."
 msgstr "Cần quyền truy cập của quản trị viên."
 
 #: includes/class-reslvd-easy-backup-support.php:99
-msgid "Please confirm the support connection."
-msgstr "Xác nhận kết nối với bộ phận hỗ trợ."
+msgid "Allow this request to connect to reslvd.com."
+msgstr "Cho phép kết nối với reslvd.com cho yêu cầu này."
 
 #: includes/class-reslvd-easy-backup-support.php:103
-msgid "Private support requires HTTPS on this WordPress installation."
-msgstr "Hỗ trợ riêng cần HTTPS trên bản cài đặt WordPress này."
+msgid "Private tickets require HTTPS. You can also email hello@reslvd.com."
+msgstr "Yêu cầu riêng tư cần HTTPS. Bạn cũng có thể gửi email đến hello@reslvd.com."
 
 #: includes/class-reslvd-easy-backup-support.php:111
-msgid "Unable to verify this administrator."
-msgstr "Không thể xác minh quản trị viên này."
+msgid "Couldn’t verify your account. Email hello@reslvd.com."
+msgstr "Không thể xác minh tài khoản. Gửi email đến hello@reslvd.com."
 
 #: includes/class-reslvd-easy-backup-support.php:160
-msgid "Could not reach private support. Check My tickets before resending or contact hello@reslvd.com."
-msgstr "Không thể kết nối với bộ phận hỗ trợ riêng. Kiểm tra “Yêu cầu của tôi” trước khi gửi lại hoặc gửi email đến hello@reslvd.com."
+msgid "Support is unavailable. Check “My tickets” before sending again or email hello@reslvd.com."
+msgstr "Không kết nối được với bộ phận hỗ trợ. Trước khi gửi lại, hãy kiểm tra “Yêu cầu của tôi” hoặc gửi email đến hello@reslvd.com."
 
 #: includes/class-reslvd-easy-backup-support.php:167
-msgid "Connect to reslvd.com for this request"
-msgstr "Kết nối với reslvd.com cho yêu cầu này"
+msgid "Connect to reslvd.com to view my tickets"
+msgstr "Kết nối với reslvd.com để xem yêu cầu của tôi"
 
 #: includes/class-reslvd-easy-backup-support.php:184 includes/class-reslvd-easy-backup-support.php:250
 msgid "New ticket"
 msgstr "Yêu cầu mới"
 
 #: includes/class-reslvd-easy-backup-support.php:185
-msgid "Topic"
-msgstr "Chủ đề"
+msgid "What do you need help with?"
+msgstr "Bạn cần hỗ trợ gì?"
 
 #: includes/class-reslvd-easy-backup-support.php:191
 msgid "Subject (optional)"
 msgstr "Tiêu đề (không bắt buộc)"
 
 #: includes/class-reslvd-easy-backup-support.php:193
-msgid "Message"
-msgstr "Tin nhắn"
+msgid "Your message"
+msgstr "Nội dung của bạn"
 
 #: includes/class-reslvd-easy-backup-support.php:195
-msgid "For a preset question, leave the subject and message blank. Otherwise describe what happened. Never include passwords, logs or private files."
-msgstr "Với câu hỏi có sẵn, hãy để trống tiêu đề và tin nhắn. Nếu không, hãy mô tả sự việc. Không bao giờ gửi mật khẩu, nhật ký hay tệp riêng tư."
+msgid "Selected a preset question? Leave the subject and message blank. Otherwise, briefly describe the issue. Don’t send passwords, logs or private files."
+msgstr "Nếu chọn câu hỏi có sẵn, hãy để trống tiêu đề và nội dung. Nếu không, hãy mô tả ngắn gọn vấn đề. Đừng gửi mật khẩu, nhật ký hay tệp riêng tư."
 
 #: includes/class-reslvd-easy-backup-support.php:196
-msgid "Include these system details"
+msgid "Include system details"
 msgstr "Gửi kèm thông tin hệ thống này"
 
 #: includes/class-reslvd-easy-backup-support.php:197
-msgid "Send this ticket to RESLVD support."
-msgstr "Gửi yêu cầu này đến bộ phận hỗ trợ RESLVD."
+msgid "Send this ticket to RESLVD."
+msgstr "Gửi yêu cầu này đến RESLVD."
 
 #: includes/class-reslvd-easy-backup-support.php:199
 msgid "Send private ticket"
@@ -1104,15 +1073,15 @@ msgid "Reopen ticket"
 msgstr "Mở lại yêu cầu"
 
 #: includes/class-reslvd-easy-backup-support.php:225
-msgid "Reply"
-msgstr "Phản hồi"
+msgid "Your reply"
+msgstr "Phản hồi của bạn"
 
 #: includes/class-reslvd-easy-backup-support.php:226
 msgid "Send reply"
 msgstr "Gửi phản hồi"
 
 #: includes/class-reslvd-easy-backup-support.php:227
-msgid "Contact the support team"
+msgid "Ask the support team for help"
 msgstr "Liên hệ nhóm hỗ trợ"
 
 #: includes/class-reslvd-easy-backup-support.php:228
@@ -1129,15 +1098,15 @@ msgid "Easy Backup · Support"
 msgstr "Easy Backup · Hỗ trợ"
 
 #: includes/class-reslvd-easy-backup-support.php:243
-msgid "Private tickets are linked to this site and your WordPress account. Check My tickets here for replies."
-msgstr "Yêu cầu riêng tư được liên kết với trang web này và tài khoản WordPress của bạn. Xem phản hồi tại “Yêu cầu của tôi”."
+msgid "Find replies for this site and your WordPress account under “My tickets”."
+msgstr "Xem phản hồi cho trang web này và tài khoản WordPress của bạn trong mục “Yêu cầu của tôi”."
 
 #: includes/class-reslvd-easy-backup-support.php:244
-msgid "By submitting a form below you connect to reslvd.com and share the site URL, a pseudonymous account identifier and the submitted ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may receive a standard FAQ answer."
-msgstr "Khi gửi biểu mẫu bên dưới, bạn kết nối với reslvd.com và chia sẻ URL trang web, mã định danh tài khoản đã được thay bằng bí danh và thông tin yêu cầu. RESLVD xác minh yêu cầu qua trang web của bạn. Không có bản sao lưu hay nhật ký nào được đính kèm. Câu hỏi có sẵn có thể nhận câu trả lời mẫu từ mục câu hỏi thường gặp."
+msgid "When you submit a form, reslvd.com receives your site URL, a pseudonymous account ID and the ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may get an FAQ answer."
+msgstr "Khi bạn gửi biểu mẫu, reslvd.com nhận URL trang web, mã tài khoản đã được thay bằng mã giả và chi tiết yêu cầu. RESLVD xác minh yêu cầu qua trang web của bạn. Bản sao lưu và nhật ký không được đính kèm. Câu hỏi có sẵn có thể được trả lời bằng nội dung từ phần câu hỏi thường gặp."
 
 #: includes/class-reslvd-easy-backup-support.php:245
-msgid "Support & privacy"
+msgid "Support and privacy"
 msgstr "Hỗ trợ và quyền riêng tư"
 
 #: includes/class-reslvd-easy-backup-support.php:249
@@ -1145,62 +1114,62 @@ msgid "My tickets"
 msgstr "Yêu cầu của tôi"
 
 #: includes/class-reslvd-easy-backup-support.php:256
-msgid "Your unsent text. Copy it before reopening My tickets."
-msgstr "Văn bản chưa được gửi. Hãy sao chép trước khi mở lại “Yêu cầu của tôi”."
+msgid "Sending wasn’t confirmed. Copy your text before opening “My tickets”."
+msgstr "Chưa xác nhận được việc gửi yêu cầu. Hãy sao chép nội dung trước khi mở “Yêu cầu của tôi”."
 
 #: includes/class-reslvd-easy-backup-support.php:262
-msgid "No tickets yet."
-msgstr "Chưa có yêu cầu nào."
+msgid "No tickets for this site and account yet."
+msgstr "Chưa có yêu cầu nào cho trang web và tài khoản này."
 
 #: includes/class-reslvd-easy-backup-zip.php:19
-msgid "The ZIP archive could not be written. Please check disk space and file permissions."
+msgid "Couldn’t write the ZIP. Check free space and write permissions."
 msgstr "Không thể tạo tệp ZIP. Vui lòng kiểm tra dung lượng đĩa và quyền truy cập tệp."
 
 #: includes/class-reslvd-easy-backup-zip.php:27
-msgid "ZIP64 requires a 64-bit PHP environment."
+msgid "ZIP64 requires 64-bit PHP."
 msgstr "ZIP64 yêu cầu môi trường PHP 64-bit."
 
 #: includes/class-reslvd-easy-backup-zip.php:36
-msgid "The ZIP archive could not be opened."
-msgstr "Không thể mở tệp ZIP."
+msgid "Can’t open the ZIP. Check file permissions."
+msgstr "Không thể mở tệp ZIP. Kiểm tra quyền truy cập."
 
 #: includes/class-reslvd-easy-backup-zip.php:41
-msgid "The ZIP archive could not be positioned."
-msgstr "Không thể đặt vị trí ghi trong tệp ZIP."
+msgid "Can’t set the write position in the ZIP."
+msgstr "Không đặt được vị trí ghi trong ZIP."
 
 #. translators: %s: File or directory name.
 #: includes/class-reslvd-easy-backup-zip.php:49
 #, php-format
-msgid "Invalid or excessively long filename for ZIP: %s"
+msgid "Invalid or overly long ZIP filename: %s"
 msgstr "Tên tệp không hợp lệ hoặc quá dài cho ZIP: %s"
 
 #: includes/class-reslvd-easy-backup-zip.php:55
-msgid "The ZIP position could not be determined."
+msgid "Can’t determine the current ZIP position."
 msgstr "Không thể xác định vị trí ZIP."
 
 #: includes/class-reslvd-easy-backup-zip.php:142
-msgid "The ZIP header could not be updated."
+msgid "Couldn’t update the ZIP header."
 msgstr "Không thể cập nhật tiêu đề ZIP."
 
 #: includes/class-reslvd-easy-backup-zip.php:146
-msgid "The ZIP64 header could not be updated."
+msgid "Couldn’t update the ZIP64 header."
 msgstr "Không thể cập nhật tiêu đề ZIP64."
 
 #: includes/class-reslvd-easy-backup-zip.php:150
-msgid "The ZIP data could not be written to disk."
-msgstr "Không thể ghi dữ liệu ZIP vào ổ đĩa."
+msgid "Couldn’t save ZIP data. Check free space."
+msgstr "Không lưu được dữ liệu ZIP. Kiểm tra dung lượng trống."
 
 #: includes/class-reslvd-easy-backup-zip.php:185
-msgid "The ZIP archive could not be finalized."
-msgstr "Không thể hoàn thành bản sao lưu ZIP."
+msgid "Couldn’t finish the ZIP. Start a new backup."
+msgstr "Không thể hoàn tất tệp ZIP. Hãy bắt đầu sao lưu lại."
 
 #: reslvd-easy-backup.php
 msgid "https://reslvd.com/reslvd-easy-backup/"
 msgstr "https://reslvd.com/reslvd-easy-backup/"
 
 #: reslvd-easy-backup.php
-msgid "FREE VERSION — Now in 13 languages. Back up your WordPress files and database to one downloadable ZIP on your server. No cloud account needed."
-msgstr "BẢN MIỄN PHÍ — Nay hỗ trợ 13 ngôn ngữ. Sao lưu tệp và cơ sở dữ liệu WordPress trên máy chủ rồi tải về một tệp ZIP. Không cần tài khoản đám mây."
+msgid "FREE VERSION — Now in 13 languages. Back up WordPress files and your database to a ZIP on your computer or server."
+msgstr "BẢN MIỄN PHÍ — Có 13 ngôn ngữ. Lưu các tệp và cơ sở dữ liệu WordPress vào một tệp ZIP trên máy tính hoặc máy chủ."
 
 #: reslvd-easy-backup.php
 msgid "https://reslvd.com"
@@ -1215,22 +1184,78 @@ msgstr "RESLVD.com"
 msgid "RESLVD Easy Backup"
 msgstr "RESLVD Easy Backup"
 
-#: includes/class-reslvd-easy-backup.php:956
+#: includes/class-reslvd-easy-backup.php:1055
 msgid "WordPress files"
 msgstr "Các tệp WordPress"
 
-#: includes/class-reslvd-easy-backup.php:957
-msgid "SQL dump in gzip format (possibly multiple gzip members)"
+#: includes/class-reslvd-easy-backup.php:1056
+msgid "Gzip-compressed SQL export, possibly in multiple streams"
 msgstr "Bản xuất SQL ở định dạng gzip (có thể gồm nhiều luồng gzip)"
 
-#: includes/class-reslvd-easy-backup.php:958
+#: includes/class-reslvd-easy-backup.php:1057
 msgid "External wp-config.php, if present"
 msgstr "Tệp wp-config.php bên ngoài, nếu có"
 
-#: includes/class-reslvd-easy-backup.php:960
-msgid "This backup is not a verified restore test. Data may change while the backup is running."
-msgstr "Chưa kiểm chứng khả năng khôi phục từ bản sao lưu này. Dữ liệu có thể thay đổi trong quá trình sao lưu."
+#: includes/class-reslvd-easy-backup-support.php:242 includes/pro-comparison.php:113
+msgid "Support is available in English and German only."
+msgstr "Chỉ hỗ trợ bằng tiếng Anh và tiếng Đức."
 
-#: includes/pro-comparison.php:113 includes/class-reslvd-easy-backup-support.php:242
-msgid "RESLVD provides support in English and German only."
-msgstr "RESLVD chỉ hỗ trợ bằng tiếng Anh và tiếng Đức."
+#: includes/class-reslvd-easy-backup.php:158
+msgid "Use HTTPS and a current browser for direct downloads."
+msgstr "Dùng HTTPS và trình duyệt mới để tải trực tiếp."
+
+#: includes/class-reslvd-easy-backup.php:159
+msgid "This browser can buffer up to 256 MiB. Use a browser with direct file access for larger backups."
+msgstr "Trình duyệt này có thể lưu tạm tối đa 256 MiB. Với bản sao lưu lớn hơn, hãy dùng trình duyệt có quyền truy cập trực tiếp vào tệp."
+
+#: includes/class-reslvd-easy-backup.php:160 includes/trait-reslvd-easy-backup-portable.php:24
+msgid "Export stopped. Check access, available space and the selected files."
+msgstr "Đã dừng xuất. Hãy kiểm tra quyền truy cập, dung lượng trống và các tệp đã chọn."
+
+#: includes/class-reslvd-easy-backup.php:161
+msgid "ZIP ready. Check the saved file on your computer."
+msgstr "Tệp ZIP đã sẵn sàng. Hãy kiểm tra tệp đã lưu trên máy tính."
+
+#: includes/class-reslvd-easy-backup.php:188
+msgid "Use Easy Backup on a single WordPress site."
+msgstr "Dùng Easy Backup trên một trang WordPress riêng lẻ."
+
+#: includes/class-reslvd-easy-backup.php:296 includes/class-reslvd-easy-backup.php:355 includes/class-reslvd-easy-backup.php:416
+msgid "Save a ZIP to your computer or choose a server folder in settings."
+msgstr "Lưu ZIP vào máy tính hoặc chọn thư mục trên máy chủ trong phần cài đặt."
+
+#: includes/class-reslvd-easy-backup.php:1059
+msgid "Test on a separate installation first."
+msgstr "Hãy thử khôi phục trên một bản cài đặt riêng trước."
+
+#: includes/class-reslvd-easy-backup.php:1665
+msgid "Server folder ready"
+msgstr "Thư mục trên máy chủ đã sẵn sàng"
+
+#: includes/class-reslvd-easy-backup.php:1677 includes/pro-comparison.php:94
+msgid "Save ZIP to computer"
+msgstr "Lưu ZIP vào máy tính"
+
+#: includes/class-reslvd-easy-backup.php:1682
+msgid "Keep this tab open during export. Store the unencrypted ZIP securely."
+msgstr "Giữ thẻ này mở trong khi xuất. Hãy bảo quản tệp ZIP chưa mã hóa ở nơi an toàn."
+
+#: includes/class-reslvd-easy-backup.php:1736
+msgid "Choose the backup folder automatically"
+msgstr "Tự động chọn thư mục sao lưu"
+
+#: includes/pro-comparison.php:100
+msgid "Import from Free"
+msgstr "Nhập từ Free"
+
+#: includes/pro-comparison.php:100
+msgid "Selective restore and migration"
+msgstr "Khôi phục có chọn lọc và di chuyển"
+
+#: includes/pro-comparison.php:127
+msgid "Pro hosting check"
+msgstr "Kiểm tra dịch vụ lưu trữ cho Pro"
+
+#: includes/class-reslvd-easy-backup.php:1681
+msgid "The browser encrypts temporary data with AES-GCM."
+msgstr "Trình duyệt mã hóa dữ liệu tạm thời bằng AES-GCM."

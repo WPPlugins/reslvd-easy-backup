@@ -2,8 +2,8 @@
 /**
  * Plugin Name: RESLVD Easy Backup
  * Plugin URI: https://reslvd.com/reslvd-easy-backup/
- * Description: FREE VERSION — Now in 13 languages. Back up your WordPress files and database to one downloadable ZIP on your server. No cloud account needed.
- * Version: 2.0.1
+ * Description: FREE VERSION — Now in 13 languages. Back up WordPress files and your database to a ZIP on your computer or server.
+ * Version: 2.1.0
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: RESLVD.com
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'RESLVD_EASY_BACKUP_VERSION', '2.0.1' );
+define( 'RESLVD_EASY_BACKUP_VERSION', '2.1.0' );
 define( 'RESLVD_EASY_BACKUP_DIR', plugin_dir_path( __FILE__ ) );
 
 // WordPress 6.7+ registers the bundled path from the plugin header.

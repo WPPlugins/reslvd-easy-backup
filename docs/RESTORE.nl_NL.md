@@ -1,77 +1,93 @@
-# RESLVD Easy Backup: Handleiding back-up en herstel
+# RESLVD Easy Backup – Back-up maken en terugzetten
 
-Handmatige back-ups voor **één WordPress-installatie**. Geen Bash, geen `mysqldump`, geen server cron job, geen externe inschrijving en geen cloudafhankelijkheid.
+Sla vóór een update je WordPress-bestanden en database op in één ZIP-bestand. Sla een ZIP op je computer op of kies een servermap in de instellingen.
 
-## Installatie
+[Bekijk de rondleiding van 20 seconden](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
-[Zie de back-up workflow en schermen](https://reslvd.com/reslvd-easy-backup/#tour-title)
+## Eenmalig instellen
 
-1. Ga in WordPress naar **Plugins → Nieuwe plugin toevoegen → Plugin uploaden** en kies `reslvd-easy-backup.2.0.1.zip`.
-2. Activeer de plugin en kies **Easy Backup** in de bovenste regel van de WordPress beheer sidebar.
-3. Controleer de aangerdeerde backup map. Deze moet **buiten de openbare webroot** liggen en schrijfbaar zijn voor PHP. Als WordPress de map niet automatisch kan aanmaken, voer dan een juiste absolute serverpad in en klik op **Instellingen opslaan**.
-4. Kies of je alleen de tabellen met het WordPress-voorvoegsel of alle tabellen in de database wilt exporteren. Je kunt ook het e-mailadres voor meldingen wijzigen. Standaard gebruikt RESLVD Easy Backup het adres van de WordPress-beheerder. Je kunt meldingen uitschakelen bij Instellingen.
-5. Klik op **Back-up maken** en laat het browsertabblad open. Download het ZIP-bestand zodra de back-up klaar is. Als de verbinding wegvalt, open je de pagina opnieuw en klik je op **Hervatten**. Als de server merkt dat het schrijven is onderbroken, wordt de gedeeltelijke back-up verwijderd en moet je opnieuw beginnen.
+1. Installeer **RESLVD Easy Backup** vanuit de WordPress-pluginbibliotheek of upload `reslvd-easy-backup.2.1.0.zip` via **Plugins → Nieuwe plugin toevoegen → Plugin uploaden**. Activeer de plugin.
+2. **Easy Backup → Instellingen** · **Back-upmap automatisch kiezen**.
+3. Bij **Databasetabellen** volstaat meestal **Met WordPress-voorvoegsel**. Met **Alle tabellen** neem je ook tabellen van andere toepassingen in dezelfde database mee. Bij het terugzetten worden die ook vervangen.
+4. Wil je e-mail ontvangen? Controleer het adres en schakel meldingen in. Met **Testmail verzenden** test je de verzending zonder wijzigingen op te slaan.
+5. Klik op **Instellingen opslaan**.
 
-## Wat is opgenomen in de back-up?
+## ZIP op computer opslaan
 
-- `site/`: Alle reguliere bestanden en lege mappen **binnen `ABSPATH`** (de WordPress-installatie map).
-- `database.sql.gz` bevat een SQL-export van de tabellen met het WordPress-voorvoegsel of, als je dat kiest, van alle basistabellen in dezelfde database.
-- `external-config/wp-config.php`: Inclusie extra wanneer de WordPress configuratiebestand een map boven `ABSPATH` ligt.
-- `manifest.json`: Basis metadata over de back-up, zoals site-URL, creatietijd, WordPress-versie, tabelschaal en bestandsaantal.
+**Easy Backup → Back-ups → ZIP op computer opslaan**. Houd dit tabblad open tijdens het exporteren. Bewaar het onversleutelde ZIP-bestand op een veilige plek.
 
-**Belangrijk:** Reguliere websitebestanden worden opgeslagen zonder extra compressie, zodat de archiefbestanden in korte, herstelbare stappen kunnen worden geschreven. De SQL-uitvoering is gzip-compressed en bestaat technisch gezien uit meerdere standaard gzip-fragmenten. Om de database-export te ontkompen kunt u een opdracht zoals `gzip -dc database.sql.gz > database.sql` gebruiken op een systeem met gzip. Bestanden van externe websites buiten `ABSPATH` (met uitzondering van een gedetecteerd externe `wp-config.php`) worden niet opgenomen.
+Gebruik HTTPS en een actuele browser voor directe downloads. Deze browser kan tot 256 MiB tijdelijk opslaan. Gebruik voor grotere back-ups een browser met directe bestandstoegang.
 
-## Handmatig herstellen
+## Een back-up maken
 
-**Test het herstel eerst in een staging- of ontwikkelomgeving.** Versie 2.0.1 heeft **geen** herstelknop en is nog niet getest op productiesystemen.
+1. Open **Easy Backup → Back-ups** en controleer de selectie onder **Maak een back-up van je site**.
+2. Klik op **Back-up maken**. Laat het tabblad open en wacht met wijzigingen tot de back-up klaar is.
+3. Klik op **Back-up downloaden**. Later kun je ook **Laatste back-up → ZIP downloaden** gebruiken.
+4. Bewaar een kopie op een veilige plek buiten de server. Het ZIP-bestand kan inloggegevens en persoonsgegevens bevatten.
 
-1. Pak het ZIP-bestand lokaal uit en lees `manifest.json`. Controleer of het archief bij de juiste site hoort en de gewenste tabellen bevat.
-2. Maak vóór elke wijziging een extra back-up van de doelsite en de bijbehorende database.
-3. Kopieer de inhoud van `site/` terug naar de juiste WordPress-installatiemap. Stond `wp-config.php` oorspronkelijk één niveau hoger, zet `external-config/wp-config.php` dan terug op de oorspronkelijke locatie. **Verplaats het bestand niet automatisch naar de publieke webroot.**
-4. Pak `database.sql.gz` volledig uit met een programma dat gzip ondersteunt. Importeer de SQL-dump met een geschikte client in de juiste MySQL- of MariaDB-database. De dump bevat `DROP TABLE IF EXISTS`-instructies en **vervangt de opgenomen tabellen**. Bij import op een live site kunnen gegevens onherroepelijk worden overschreven.
-5. Controleer de inloggegevens van de database, het tabelvoorvoegsel en de URL’s. Gebruik bij herstel op een ander domein een zoek-en-vervangfunctie die geserialiseerde gegevens ondersteunt.
+**Verbinding verbroken?** Open Easy Backup opnieuw en kies **Hervatten**. Als het schrijven is onderbroken, moet je soms opnieuw beginnen.
 
-De WordPress-database kan tijdens de verschillende stappen van de back-up veranderen. De export is **geen transactionele momentopname van de database**. Is de consistentie van transacties cruciaal voor je site, gebruik dan de onderhoudsmodus of onderbreek schrijfbewerkingen en maak ook een consistente externe back-up van de server.
+Met **Annuleren** stop je de lopende back-up. Met **Verwijderen** verwijder je de voltooide back-up van de server. Gedownloade kopieën blijven bewaard.
 
-## Voorwaarden en beperkingen
+## Inhoud van het ZIP-bestand
 
-- WordPress 6.4+ en PHP 7.4+.
-- **64-bit PHP** is vereist omdat ZIP64-ondersteuning nodig is voor grotere back-ups.
-- De PHP-uitbreiding **zlib** moet beschikbaar zijn voor gzip-database-exports.
-- Een schrijfbare lokale map **buiten de openbare webroot** met voldoende vrije opslagruimte is vereist. De werkelijke bestandsrechten en mogelijke toegang via extra webserver-alias hangen af van de hostingomgeving.
-- **Geen symbolische links** – Bij een symbolische link in de installatiemap stopt het proces. Zo wordt een onvolledige back-up niet ten onrechte als geslaagd gemeld.
-- Databaseviews worden nog niet geëxporteerd. Als je selectie een view bevat, krijg je een foutmelding.
-- Zeer grote databasevelden, enorme tabellen, proxybeperkingen, laag PHP-geheugen of zeer grote directorylijsten kunnen de back-up nog steeds belemmeren, ondanks het gedeelde ontwerp.
-- Tijdens het schrijven van het ZIP-bestand worden CRC-controlesommen berekend. De plugin controleert **niet** automatisch of de back-up kan worden teruggezet.
-- Geen automatische back-ups, cloudopslag, incrementele back-ups, multisite-back-ups of één-klik herstel in versie 2.0.1.
-- Administratieve rechten (`manage_options`) zijn nodig om back-ups te starten, te downloaden en te verwijderen. WordPress-nonces worden gebruikt.
-- De back-upmap blijft na deactivering of verwijdering van de plugin op de server staan. **Verwijder back-ups alleen als je zelf een externe kopie hebt.**
+- `site/` bevat alle gewone bestanden en mappen onder `ABSPATH`, ook lege mappen.
+- `database.sql.gz` bevat de gecomprimeerde SQL-export van de gekozen tabellen.
+- `manifest.json` vermeldt de site, datum, WordPress-versie, tabelkeuze en het aantal bestanden.
+- `external-config/wp-config.php` wordt opgenomen als het configuratiebestand één niveau boven `ABSPATH` staat.
 
-## Technische opmerkingen
+## Je site handmatig terugzetten
 
-- De plugin bewaart tijdelijke bestanden en de voortgang alleen in de privémap voor back-ups. De nieuwe back-up wordt pas beschikbaar als het hele archief is geschreven. Daarna wordt de vorige back-up verwijderd.
-- Archiefgegevens worden in stukken geschreven. Als de netwerkverbinding verbroken is, kunnen herstelbare taken worden voortgezet. Als de plugin een onvolledige schrijfoperatie detecteert, wordt de onvolledige back-up verwijderd.
-- De schijfgebruik is ongeveer gelijk aan de grootte van de ongecomprimeerde WordPress-bestanden **plus** de SQL-back-up en tijdelijke archiefgegevens. Omdat bestandsinhoud niet wordt gecomprimeerd binnen de ZIP-archief, moet voldoende vrije ruimte beschikbaar zijn.
-- Succes- en foutmeldingen gebruiken `wp_mail()`. Gebruik de knop **Testmail verzenden** om te controleren of WordPress een bericht accepteert. Een succesvolle resultaat garandeert niet dat het bericht in de inbox terecht komt; stel een betrouwbare SMTP-transport in en controleer de spamfiltering als het bericht ontbreekt.
+**Test dit eerst op een aparte installatie.**
 
-## Privé ondersteuning
+**Maak eerst een back-up van de bestanden en database op de bestemming.** Bij de import vervangt `DROP TABLE IF EXISTS` tabellen met dezelfde naam. Nieuwere gegevens kunnen definitief verloren gaan.
 
-RESLVD biedt alleen ondersteuning in het Engels en Duits.
+1. Pak het ZIP-bestand uit. Controleer site, datum en selectie in `manifest.json`.
+2. Kopieer de inhoud van `site/` naar de WordPress-map. Stond `wp-config.php` één niveau hoger? Plaats `external-config/wp-config.php` daar terug.
+3. Pak **alle** gzip-gegevensstromen in `database.sql.gz` uit. Gebruik in een lege werkmap `gzip -dc database.sql.gz > database.sql`.
+4. Controleer de **doeldatabase**. Importeer het SQL-bestand met een MySQL- of MariaDB-client.
+5. Controleer de databasegegevens en het tabelvoorvoegsel in `wp-config.php` en de URL’s van de site. Gebruik bij een domeinwissel een zoek-en-vervangtool die geserialiseerde gegevens ondersteunt.
+6. Log in en controleer pagina’s, berichten, afbeeldingen en belangrijke functies.
 
-Back-ups worden lokaal uitgevoerd zonder verbinding met ondersteuning. Om contact op te nemen met RESLVD via HTTPS, open **Easy Backup → Ondersteuning**. Het indienen van een ondersteuningsvorm stuurt de site-URL, een pseudonome beheerder-ID en de aanvraagdetails naar RESLVD. De plugin verwerkt geen back-ups of logbestanden. Pas nooit wachtwoorden of andere geheime informatie in een ticket.
+## Vereisten
 
-Systeemgegevens kunnen worden opgenomen of niet. Open **Mijn tickets** om antwoorden te lezen en te volgen, of stuur een e-mail naar [hello@reslvd.com](mailto:hello@reslvd.com). Zie [Ondersteuning en privacy](https://reslvd.com/support/).
+- Eén WordPress-site vanaf 6.4, 64-bits PHP vanaf 7.4 en zlib met `gzencode()`. Grote archieven gebruiken ZIP64.
+- **Lokaal ZIP-bestand** — Een beschrijfbare privémap. Op Unix moet `0700` mogelijk zijn. Controleer of aliassen van de webserver de map openbaar maken.
+- Beheerdersrechten (`manage_options`). WordPress-nonces beveiligen de aanvragen ook. **ZIP op computer opslaan** (`install_plugins`).
+- Na de-installatie blijft de map bestaan. Bewaar een externe kopie voordat je de map verwijdert.
+
+## Technische informatie
+
+**Lokaal ZIP-bestand** · **Ruimte.** Reken op de ongecomprimeerde bestanden, de SQL-export in gzip, tijdelijke bestanden en de vorige back-up.
+
+**Lokaal ZIP-bestand** · **Voortgang.** De back-up verloopt in korte stappen zonder Bash, `mysqldump` of cron. Werkbestanden blijven in de privémap. De ID van de lopende taak wordt niet geëxporteerd.
+
+**Consistentie.** Tabellen worden na elkaar gelezen. Nieuwe bestellingen kunnen de gegevens wijzigen. Pauzeer zo nodig schrijfacties en maak ook een consistente serverback-up. CRC-controles in het ZIP-bestand vervangen geen hersteltest.
+
+**E-mail.** Acceptatie door `wp_mail()` garandeert geen bezorging. Controleer het adres, de spammap en de SMTP-instellingen.
+
+## Ondersteuning
+
+Ondersteuning alleen in het Engels en Duits.
+
+Open **Easy Backup → Ondersteuning** of mail naar [hello@reslvd.com](mailto:hello@reslvd.com). Antwoorden vind je onder **Mijn tickets**.
+
+Via HTTPS ontvangt RESLVD de site-URL, een pseudonieme account-ID en de ticketgegevens. RESLVD verifieert de aanvraag via je site. Versies van de plugin, WordPress en PHP en de zlib-status zijn optioneel. Voor back-ups is geen verbinding met de supportdienst nodig.
+
+Er worden geen back-ups of logbestanden bijgevoegd. Stuur geen wachtwoorden, logbestanden of privébestanden. [Ondersteuning en privacy](https://reslvd.com/support/)
 
 ## Steun Easy Backup
 
-**[Trakteer me op een kop koffie. Of twee!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Hartelijk dank ♥
+**[Trakteer me op een kop koffie. Of twee!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Dank je wel! ♥
 
 ## Licentie
 
-GPL-2.0-or-later · [LICENSE.txt](../LICENSE.txt)
+GPL-2.0-or-later · [Licentietekst](../LICENSE.txt)
 
-## Plugin Check en de naam van de pluginmap
+## Plugin Check meldt de oude mapnaam
 
-Verwacht Plugin Check `reslvd-manual-backup` terwijl het tekstdomein `reslvd-easy-backup` is? Controleer dan onder **Gereedschap → Plugin Check** of je de nieuwe plugin hebt gekozen. Het bestand moet in `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php` staan. Deactiveer de oude plugin en installeer het nieuwe ZIP-bestand via **Plugins → Nieuwe plugin toevoegen → Plugin uploaden**. Als de nieuwe installatie werkt, verwijder je de map van de oude, inactieve plugin. Verwijder nooit de privémap met je back-ups.
+Verwacht Plugin Check `reslvd-manual-backup`? Selecteer de huidige installatie onder **Gereedschap → Plugin Check**. Het juiste pad is `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php`.
 
-Bij het indienen op WordPress.org moet het beoordelingsteam de aangevraagde permalink `reslvd-easy-backup` toewijzen. Een ZIP-bestand kan de gereserveerde permalink op WordPress.org niet wijzigen. De plugin blijft **RESLVD Easy Backup** heten en het tekstdomein blijft `reslvd-easy-backup`.
+Deactiveer de oude versie en installeer het actuele ZIP-bestand. Controleer de installatie voordat je de oude pluginmap verwijdert. **Bewaar de privémap met back-ups.**
+
+De naam blijft **RESLVD Easy Backup** en het tekstdomein `reslvd-easy-backup`. Het WordPress.org-team wijst de mapnaam toe. Een andere ZIP-bestandsnaam verandert die niet.

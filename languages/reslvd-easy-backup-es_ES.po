@@ -2,8 +2,8 @@
 # Distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: RESLVD Easy Backup 2.0.1\n"
-"PO-Revision-Date: 2026-12-15 10:01+0100\n"
+"Project-Id-Version: RESLVD Easy Backup 2.1.0\n"
+"PO-Revision-Date: 2026-12-17 09:27+0100\n"
 "Last-Translator: RESLVD Easy Backup\n"
 "Language-Team: es_ES\n"
 "Language: es_ES\n"
@@ -13,429 +13,425 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: reslvd-easy-backup\n"
 
-#: includes/class-reslvd-easy-backup.php:56 includes/pro-comparison.php:78
+#: includes/class-reslvd-easy-backup.php:61 includes/pro-comparison.php:78
 msgid "Backups"
 msgstr "Copias de seguridad"
 
-#: includes/class-reslvd-easy-backup.php:57 includes/class-reslvd-easy-backup.php:1590
+#: includes/class-reslvd-easy-backup.php:62 includes/class-reslvd-easy-backup.php:1728
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/class-reslvd-easy-backup.php:59
+#: includes/class-reslvd-easy-backup.php:64 includes/pro-comparison.php:132
 msgid "Explore Pro"
 msgstr "Ver Pro"
 
-#: includes/class-reslvd-easy-backup.php:61
+#: includes/class-reslvd-easy-backup.php:66
 msgid "Buy me a coffee"
 msgstr "Invítame a un café"
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:102
-msgid "RESLVD Easy Backup is installed in a folder with an outdated name. The plugin directory must be named"
+#: includes/class-reslvd-easy-backup.php:107
+msgid "RESLVD Easy Backup is in an outdated folder. The folder name must be"
 msgstr "RESLVD Easy Backup está instalado en una carpeta con un nombre antiguo. La carpeta del plugin debe llamarse"
 
-#: includes/class-reslvd-easy-backup.php:104
-msgid "Deactivate this copy, install the current plugin ZIP, and run Plugin Check against the new installation. Do not delete your separate private backup folder."
+#: includes/class-reslvd-easy-backup.php:109
+msgid "Deactivate the old version, install the latest plugin ZIP and run Plugin Check. Keep your private backup folder."
 msgstr "Desactiva esta copia, instala la versión actual del plugin desde el ZIP y ejecuta Plugin Check en la nueva instalación. No borres la carpeta privada donde guardas las copias de seguridad."
 
-#: includes/class-reslvd-easy-backup.php:114
-msgid "Upgrade to Pro"
-msgstr "Mejorar a Pro"
+#: includes/class-reslvd-easy-backup.php:119
+msgid "Compare with Pro"
+msgstr "Comparar con Pro"
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:116
+#: includes/class-reslvd-easy-backup.php:121
 msgid "Open RESLVD Easy Backup"
 msgstr "Abrir RESLVD Easy Backup"
 
 #. Translators: Leave the product name unchanged: Easy Backup.
-#: includes/class-reslvd-easy-backup.php:127
-msgid "Easy Backup 20-second tour (opens in a new tab)"
+#: includes/class-reslvd-easy-backup.php:132
+msgid "Easy Backup in 20 seconds (opens in a new tab)"
 msgstr "Tour de Easy Backup de 20 segundos (se abre en una pestaña nueva)"
 
-#: includes/class-reslvd-easy-backup.php:129 includes/class-reslvd-easy-backup.php:1485
+#: includes/class-reslvd-easy-backup.php:134 includes/class-reslvd-easy-backup.php:1615
 msgid "20-second tour"
 msgstr "Recorrido de 20 s"
 
-#: includes/class-reslvd-easy-backup.php:131 includes/class-reslvd-easy-backup.php:1424
+#: includes/class-reslvd-easy-backup.php:136 includes/class-reslvd-easy-backup.php:1553
 msgid "Donate via PayPal"
 msgstr "Donar con PayPal"
 
-#: includes/class-reslvd-easy-backup.php:134 includes/class-reslvd-easy-backup.php:1419
+#: includes/class-reslvd-easy-backup.php:139 includes/class-reslvd-easy-backup.php:1548
 msgid "Buy me a coffee, or two!"
 msgstr "¡Invítame a un café o dos!"
 
-#: includes/class-reslvd-easy-backup.php:135 includes/class-reslvd-easy-backup.php:1421
+#: includes/class-reslvd-easy-backup.php:140 includes/class-reslvd-easy-backup.php:1550
 msgid "Thank you very much"
-msgstr "Muchas gracias"
+msgstr "¡Muchas gracias!"
 
-#: includes/class-reslvd-easy-backup.php:136
+#: includes/class-reslvd-easy-backup.php:141
 msgid "Donate via PayPal (opens in a new tab)"
 msgstr "Donar con PayPal (se abre en una pestaña nueva)"
 
-#: includes/class-reslvd-easy-backup.php:153
-msgid "Download backup ZIP"
-msgstr "Descargar copia en ZIP"
+#: includes/class-reslvd-easy-backup.php:162
+msgid "Download backup"
+msgstr "Descargar copia"
 
-#: includes/class-reslvd-easy-backup.php:154 includes/class-reslvd-easy-backup.php:1286
+#: includes/class-reslvd-easy-backup.php:163 includes/class-reslvd-easy-backup.php:1415
 msgid "Download ZIP"
 msgstr "Descargar ZIP"
 
-#: includes/class-reslvd-easy-backup.php:155
-msgid "Your backup is ready. Use Download in the Stored backup section below."
-msgstr "Tu copia de seguridad está lista. Puedes descargarla en la sección «Copia de seguridad guardada» que encontrarás más abajo."
+#: includes/class-reslvd-easy-backup.php:164
+msgid "Your backup is ready. Find the download under “Latest backup”."
+msgstr "Tu copia está lista. Descárgala en «Última copia»."
 
-#: includes/class-reslvd-easy-backup.php:156
-msgid "Your backup is ready."
-msgstr "Tu copia de seguridad está lista."
+#: includes/class-reslvd-easy-backup.php:165
+msgid "Your backup is ready"
+msgstr "Tu copia está lista"
 
-#: includes/class-reslvd-easy-backup.php:157
-msgid "Download your backup ZIP and keep a copy in a safe location."
-msgstr "Descarga el ZIP y guarda una copia en un lugar seguro."
+#: includes/class-reslvd-easy-backup.php:166
+msgid "Keep the ZIP somewhere safe off this server."
+msgstr "Guarda el ZIP en un lugar seguro fuera de este servidor."
 
-#: includes/class-reslvd-easy-backup.php:158
-msgid "The request could not be completed."
-msgstr "La solicitud no se pudo completar."
+#: includes/class-reslvd-easy-backup.php:167
+msgid "Request failed. Reload the page and try again."
+msgstr "La solicitud falló. Recarga la página y vuelve a intentarlo."
 
-#: includes/class-reslvd-easy-backup.php:159 includes/class-reslvd-easy-backup.php:1562
-msgid "No backup is available yet."
-msgstr "Todavía no hay copias de seguridad."
+#: includes/class-reslvd-easy-backup.php:168 includes/class-reslvd-easy-backup.php:1701
+msgid "Your first backup will appear here when it’s ready."
+msgstr "Aquí verás tu primera copia cuando esté lista."
 
-#: includes/class-reslvd-easy-backup.php:160 includes/class-reslvd-easy-backup.php:1572
+#: includes/class-reslvd-easy-backup.php:169 includes/class-reslvd-easy-backup.php:1711
 msgid "Delete"
 msgstr "Borrar"
 
-#: includes/class-reslvd-easy-backup.php:161
-msgid "The connection was interrupted. You can continue the backup with “Resume”."
-msgstr "Se ha interrumpido la conexión. Pulsa «Reanudar» para continuar la copia."
+#: includes/class-reslvd-easy-backup.php:170
+msgid "Couldn’t read the server’s response. Reload the page and select “Resume” if a backup is in progress."
+msgstr "No se pudo leer la respuesta. Recarga la página y, si hay una copia en curso, pulsa «Reanudar»."
 
-#: includes/class-reslvd-easy-backup.php:162
-msgid "Do you really want to cancel this unfinished backup?"
-msgstr "¿Seguro que quieres cancelar esta copia sin terminar?"
+#: includes/class-reslvd-easy-backup.php:171
+msgid "Cancel this backup? You’ll lose your progress. Your last completed backup will stay on the server."
+msgstr "¿Cancelar la copia? Perderás el progreso. La última copia completa se conservará."
 
-#: includes/class-reslvd-easy-backup.php:163
-msgid "Do you really want to delete this backup?"
-msgstr "¿Seguro que quieres borrar esta copia de seguridad?"
+#: includes/class-reslvd-easy-backup.php:172
+msgid "Permanently delete this backup from the server? Downloaded copies won’t be affected."
+msgstr "¿Eliminar la copia del servidor de forma permanente? Las copias descargadas se conservarán."
 
-#: includes/class-reslvd-easy-backup.php:170 includes/class-reslvd-easy-backup.php:1293
-msgid "You do not have permission to do this."
+#: includes/class-reslvd-easy-backup.php:179 includes/class-reslvd-easy-backup.php:1422
+msgid "You don’t have permission to do that."
 msgstr "No tienes permiso para hacer esto."
 
-#: includes/class-reslvd-easy-backup.php:173
-msgid "Your security token is no longer valid. Please reload the page."
-msgstr "Tu token de seguridad ha caducado. Vuelve a cargar la página."
-
-#: includes/class-reslvd-easy-backup.php:179
-msgid "This version does not support WordPress multisite yet."
-msgstr "Esta versión aún no soporta WordPress multisite."
-
 #: includes/class-reslvd-easy-backup.php:182
-msgid "A 64-bit PHP environment is required for larger backup files."
-msgstr "Se requiere un entorno de PHP de 64 bits para archivos de copia de seguridad más grandes."
+msgid "Security check failed. Reload the page."
+msgstr "La comprobación de seguridad falló. Recarga la página."
 
-#: includes/class-reslvd-easy-backup.php:185
-msgid "The PHP extension zlib (gzencode) is required for database backups."
+#: includes/class-reslvd-easy-backup.php:191
+msgid "Backups require 64-bit PHP."
+msgstr "Para crear copias necesitas PHP de 64 bits."
+
+#: includes/class-reslvd-easy-backup.php:194
+msgid "Database exports require the PHP zlib extension with gzencode()."
 msgstr "Se requiere la extensión PHP zlib (gzencode) para copias de seguridad de bases de datos."
 
-#: includes/class-reslvd-easy-backup.php:192
-msgid "The WordPress installation path could not be detected."
+#: includes/class-reslvd-easy-backup.php:201
+msgid "WordPress folder not found."
 msgstr "No se pudo detectar la ruta de instalación de WordPress."
 
-#: includes/class-reslvd-easy-backup.php:258
-msgid "Please enter an absolute local server path."
-msgstr "Introduce una ruta local absoluta del servidor."
+#: includes/class-reslvd-easy-backup.php:332 includes/class-reslvd-easy-backup.php:335
+msgid "Enter the full server path to your backup folder."
+msgstr "Introduce la ruta completa de la carpeta de copias en el servidor."
 
-#: includes/class-reslvd-easy-backup.php:261
-msgid "The backup folder must not be a symbolic link."
+#: includes/class-reslvd-easy-backup.php:338
+msgid "Choose a backup folder that isn’t a symbolic link."
 msgstr "La carpeta de copia de seguridad no puede ser un enlace simbólico."
 
-#: includes/class-reslvd-easy-backup.php:265
-msgid "The backup path points to a file, not a folder."
+#: includes/class-reslvd-easy-backup.php:342
+msgid "This path points to a file. Enter a folder path."
 msgstr "La ruta de copia de seguridad apunta a un archivo, no a una carpeta."
 
-#: includes/class-reslvd-easy-backup.php:269
-msgid "The backup folder or its parent folder does not exist."
-msgstr "No existe la carpeta de copias de seguridad o la carpeta que la contiene."
+#: includes/class-reslvd-easy-backup.php:346
+msgid "Parent folder not found. Check the path."
+msgstr "No se encuentra la carpeta superior. Revisa la ruta."
 
-#: includes/class-reslvd-easy-backup.php:273
-msgid "Please use a dedicated backup subfolder."
+#: includes/class-reslvd-easy-backup.php:350
+msgid "Use a dedicated subfolder for backups."
 msgstr "Usa una subcarpeta exclusiva para las copias de seguridad."
 
-#: includes/class-reslvd-easy-backup.php:278
-msgid "Backups must not be stored inside a public WordPress or web directory. Please choose a folder outside the web root."
-msgstr "Las copias no se pueden guardar en directorios públicos de WordPress o del sitio. Elige una carpeta fuera del directorio raíz público."
+#: includes/class-reslvd-easy-backup.php:358
+msgid "Choose a folder outside WordPress and the public web root."
+msgstr "Elige una carpeta fuera de WordPress y de la raíz web pública."
 
-#: includes/class-reslvd-easy-backup.php:282
-msgid "The backup folder could not be created. Please choose a writable path."
-msgstr "No se ha podido crear la carpeta de copias. Elige una ruta con permisos de escritura."
+#: includes/class-reslvd-easy-backup.php:362
+msgid "Couldn’t create the folder. Check write permissions on the parent folder."
+msgstr "No se pudo crear la carpeta. Revisa los permisos de escritura de la carpeta superior."
 
-#: includes/class-reslvd-easy-backup.php:289
-msgid "The backup folder is not writable."
-msgstr "La carpeta de copia de seguridad no es escribible."
+#: includes/class-reslvd-easy-backup.php:369
+msgid "PHP can’t write here. Check the folder permissions."
+msgstr "PHP no puede escribir aquí. Revisa los permisos de la carpeta."
 
-#: includes/class-reslvd-easy-backup.php:297
-msgid "The backup folder must allow private permissions (0700) on this server. Please choose a dedicated writable folder."
-msgstr "El servidor debe admitir permisos privados (0700) para la carpeta de copias. Elige una carpeta exclusiva con permisos de escritura."
+#: includes/class-reslvd-easy-backup.php:384
+msgid "This folder doesn’t support private permissions (0700). Choose another folder."
+msgstr "La carpeta no admite permisos privados (0700). Elige otra."
 
-#: includes/class-reslvd-easy-backup.php:303
-msgid "This folder belongs to a different installation or contains an invalid ownership marker. Please choose a different folder."
+#: includes/class-reslvd-easy-backup.php:390
+msgid "This folder belongs to another installation or has an invalid owner marker. Choose another folder."
 msgstr "La carpeta pertenece a otra instalación o su marcador de propiedad no es válido. Elige otra carpeta."
 
-#: includes/class-reslvd-easy-backup.php:308
-msgid "The selected folder is not empty and is not yet managed by this plugin. Please choose a new subfolder."
-msgstr "La carpeta no está vacía y el plugin aún no la gestiona. Elige una subcarpeta nueva."
+#: includes/class-reslvd-easy-backup.php:376 includes/class-reslvd-easy-backup.php:395
+msgid "This folder is already in use. Choose an empty subfolder."
+msgstr "Carpeta en uso. Elige una subcarpeta vacía."
 
-#: includes/class-reslvd-easy-backup.php:311
-msgid "The backup folder could not be initialized."
-msgstr "No se ha podido inicializar la carpeta de copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:398
+msgid "Couldn’t set up the backup folder. Check its permissions."
+msgstr "No se ha podido inicializar la carpeta de copia de seguridad. Revisa los permisos."
 
-#: includes/class-reslvd-easy-backup.php:330
+#: includes/class-reslvd-easy-backup.php:425
 msgid "Invalid backup ID."
-msgstr "El identificador de la copia de seguridad no es válido."
+msgstr "El identificador de la copia de seguridad no es válido. Recarga la página."
 
-#: includes/class-reslvd-easy-backup.php:334
+#: includes/class-reslvd-easy-backup.php:429
 msgid "Invalid file type."
 msgstr "Tipo de archivo inválido."
 
-#: includes/class-reslvd-easy-backup.php:370
-msgid "The backup state could not be encoded."
+#: includes/class-reslvd-easy-backup.php:465
+msgid "Couldn’t encode the backup progress."
 msgstr "No se ha podido codificar el estado de la copia de seguridad."
 
-#: includes/class-reslvd-easy-backup.php:374
-msgid "The backup state could not be saved."
-msgstr "No se ha podido guardar el estado de la copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:469
+msgid "Couldn’t save progress. Check free space and write permissions."
+msgstr "No se guardó el progreso. Revisa el espacio y los permisos de escritura."
 
-#: includes/class-reslvd-easy-backup.php:380
-msgid "The backup state could not be updated."
-msgstr "No se ha podido actualizar el estado de la copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:475
+msgid "Couldn’t update progress. Check write permissions."
+msgstr "No se actualizó el progreso. Revisa los permisos de escritura."
 
-#: includes/class-reslvd-easy-backup.php:386
-msgid "The backup state is missing verification data. Please start a new backup."
-msgstr "Faltan datos de verificación del estado de la copia. Inicia otra copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:481
+msgid "Verification data is missing. Start a new backup."
+msgstr "Faltan datos de verificación. Inicia otra copia."
 
 #. translators: %s: Type of backup file.
-#: includes/class-reslvd-easy-backup.php:394
+#: includes/class-reslvd-easy-backup.php:489
 #, php-format
-msgid "An interrupted write operation was detected (%s). To avoid a corrupted backup, please start again."
-msgstr "Se ha detectado una escritura interrumpida (%s). Vuelve a empezar para evitar una copia dañada."
+msgid "Write interrupted (%s). Start a new backup."
+msgstr "Escritura interrumpida (%s). Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:403
-msgid "The backup state is missing or corrupted."
-msgstr "Faltan los datos de estado de la copia de seguridad o están dañados."
+#: includes/class-reslvd-easy-backup.php:498
+msgid "Saved progress is missing or damaged. Start a new backup."
+msgstr "Progreso ausente o dañado. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:416
-msgid "Another backup request is still being processed. Please try again."
-msgstr "Aún se está procesando otra solicitud de copia de seguridad. Inténtalo de nuevo."
+#: includes/class-reslvd-easy-backup.php:511
+msgid "The server is still processing a backup request. Try again shortly."
+msgstr "El servidor sigue ocupado. Vuelve a intentarlo."
 
-#: includes/class-reslvd-easy-backup.php:432
-msgid "The backup entry list could not be saved."
-msgstr "No se pudo guardar la lista de elementos de la copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:527
+msgid "Couldn’t save the file list. Check free space."
+msgstr "Lista de archivos sin guardar. Revisa el espacio libre."
 
-#: includes/class-reslvd-easy-backup.php:447
-msgid "The ZIP entry list could not be read."
+#: includes/class-reslvd-easy-backup.php:542
+msgid "Can’t read the list of ZIP entries."
 msgstr "No se pudo leer la lista de entradas del archivo ZIP."
 
-#: includes/class-reslvd-easy-backup.php:453
-msgid "The ZIP entry list is corrupted."
-msgstr "La lista de entradas del archivo ZIP está dañada."
+#: includes/class-reslvd-easy-backup.php:548
+msgid "The ZIP entry list is damaged. Start a new backup."
+msgstr "La lista de entradas del archivo ZIP está dañada. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:458
-msgid "The ZIP entry list could not be read completely."
-msgstr "No se pudo leer por completo la lista de entradas del archivo ZIP."
+#: includes/class-reslvd-easy-backup.php:553
+msgid "Couldn’t read the entire ZIP entry list. Start a new backup."
+msgstr "No se pudo leer por completo la lista de entradas del archivo ZIP. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:469
-msgid "There is not enough free disk space for the backup."
-msgstr "No hay suficiente espacio libre en el disco para la copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:564
+msgid "Not enough space. Free up space or choose another backup folder."
+msgstr "Libera espacio o elige otra carpeta de copias."
 
 #. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:484
+#: includes/class-reslvd-easy-backup.php:579
 #, php-format
-msgid "Directory is not readable: %s"
+msgid "Can’t read folder: %s"
 msgstr "No se puede leer el directorio: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:494
-#, php-format
-msgid "A symbolic link was found, so a complete backup cannot be guaranteed: %s"
-msgstr "Se ha encontrado un enlace simbólico, por lo que no se puede garantizar una copia de seguridad completa: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:498
-#, php-format
-msgid "Filename is not UTF-8 compatible: %s"
-msgstr "El nombre de archivo no es compatible con UTF-8: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:506
-#, php-format
-msgid "File is not readable: %s"
-msgstr "No se puede leer el archivo: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:511
-#, php-format
-msgid "File size could not be read: %s"
-msgstr "No se ha podido leer el tamaño del archivo: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:518
-#, php-format
-msgid "Unsupported file type: %s"
-msgstr "Tipo de archivo no compatible: %s"
-
-#: includes/class-reslvd-easy-backup.php:529
-msgid "The external wp-config.php is not readable or is a symbolic link."
-msgstr "El archivo wp-config.php externo no se puede leer o es un enlace simbólico."
-
-#: includes/class-reslvd-easy-backup.php:545
-msgid "The entry list could not be opened."
-msgstr "No se ha podido abrir la lista de entradas."
-
-#: includes/class-reslvd-easy-backup.php:549
-msgid "The entry list could not be positioned."
-msgstr "No se pudo establecer la posición de lectura en la lista de entradas."
-
-#: includes/class-reslvd-easy-backup.php:554
-msgid "The entry list could not be read."
-msgstr "No se pudo leer la lista de entradas."
-
-#: includes/class-reslvd-easy-backup.php:561
-msgid "The entry list is corrupted."
-msgstr "La lista de entradas está dañada."
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:578
-#, php-format
-msgid "The source file was removed or is no longer readable: %s"
-msgstr "El archivo de origen fue eliminado o ya no es legible: %s"
-
-#. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:583
-#, php-format
-msgid "The file size changed during the backup: %s. Please start the backup again."
-msgstr "El tamaño del archivo cambió durante la copia de seguridad: %s. Vuelve a iniciar la copia."
 
 #. translators: %s: File or directory name.
 #: includes/class-reslvd-easy-backup.php:589
 #, php-format
-msgid "The file could not be opened: %s"
+msgid "Backup stopped. Symbolic link found: %s"
+msgstr "Copia detenida por un enlace simbólico: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:593
+#, php-format
+msgid "Invalid UTF-8 filename: %s"
+msgstr "El nombre de archivo no es compatible con UTF-8: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:601
+#, php-format
+msgid "Can’t read file: %s"
+msgstr "No se puede leer el archivo: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:606
+#, php-format
+msgid "Unknown file size: %s"
+msgstr "No se ha podido leer el tamaño del archivo: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:613
+#, php-format
+msgid "Unsupported file type: %s"
+msgstr "Tipo de archivo no compatible: %s"
+
+#: includes/class-reslvd-easy-backup.php:624
+msgid "The external wp-config.php is unreadable or is a symbolic link."
+msgstr "El archivo wp-config.php externo no se puede leer o es un enlace simbólico."
+
+#: includes/class-reslvd-easy-backup.php:640
+msgid "Can’t open the file list."
+msgstr "No se ha podido abrir la lista de entradas."
+
+#: includes/class-reslvd-easy-backup.php:644
+msgid "Can’t seek to the saved position in the file list."
+msgstr "No se pudo establecer la posición de lectura en la lista de entradas."
+
+#: includes/class-reslvd-easy-backup.php:649
+msgid "Can’t read the file list."
+msgstr "No se pudo leer la lista de entradas."
+
+#: includes/class-reslvd-easy-backup.php:656
+msgid "The file list is damaged. Start a new backup."
+msgstr "La lista de entradas está dañada. Inicia otra copia."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:673
+#, php-format
+msgid "File missing or unreadable: %s"
+msgstr "El archivo de origen fue eliminado o ya no es legible: %s"
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:678
+#, php-format
+msgid "The size of “%s” changed. Restart the backup when the file stops changing."
+msgstr "El tamaño de «%s» cambió. Reinicia la copia cuando termine de escribirse el archivo."
+
+#. translators: %s: File or directory name.
+#: includes/class-reslvd-easy-backup.php:684
+#, php-format
+msgid "Can’t open file: %s"
 msgstr "No se pudo abrir el archivo: %s"
 
-#: includes/class-reslvd-easy-backup.php:593
-msgid "The source file could not be positioned."
+#: includes/class-reslvd-easy-backup.php:688
+msgid "Can’t seek to the saved position in the source file."
 msgstr "No se pudo establecer la posición de lectura en el archivo de origen."
 
 #. translators: %s: File or directory name.
-#: includes/class-reslvd-easy-backup.php:600
+#: includes/class-reslvd-easy-backup.php:695
 #, php-format
-msgid "The source file could not be read completely: %s"
+msgid "Couldn’t read the entire file: %s"
 msgstr "No se pudieron leer completamente los datos del archivo de origen: %s"
 
-#: includes/class-reslvd-easy-backup.php:645
-msgid "Unknown entry in the file list."
-msgstr "Entrada desconocida en la lista de archivos."
+#: includes/class-reslvd-easy-backup.php:740
+msgid "Unknown file list entry. Start a new backup."
+msgstr "Entrada desconocida en la lista de archivos. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:667
-msgid "The SQL data could not be compressed."
-msgstr "No se pudieron comprimir los datos SQL."
+#: includes/class-reslvd-easy-backup.php:762
+msgid "Couldn’t compress the SQL export with gzip."
+msgstr "Falló la compresión del SQL con gzip."
 
-#: includes/class-reslvd-easy-backup.php:671
-msgid "The database backup could not be written."
-msgstr "No se pudo escribir la copia de seguridad de la base de datos."
+#: includes/class-reslvd-easy-backup.php:770
+msgid "Couldn’t save the SQL export. Check free space and write permissions."
+msgstr "No se guardó el SQL. Revisa el espacio y los permisos de escritura."
 
 #. translators: %s: Database error.
-#: includes/class-reslvd-easy-backup.php:683
+#: includes/class-reslvd-easy-backup.php:782
 #, php-format
-msgid "The database tables could not be read: %s"
+msgid "Can’t list database tables: %s"
 msgstr "No se pudieron leer las tablas de la base de datos: %s"
 
 #. translators: %s: Database view names.
-#: includes/class-reslvd-easy-backup.php:701
+#: includes/class-reslvd-easy-backup.php:800
 #, php-format
-msgid "The database contains views that this version cannot export yet: %s"
+msgid "These database views can’t be exported: %s"
 msgstr "La base de datos contiene vistas que esta versión aún no puede exportar: %s"
 
-#: includes/class-reslvd-easy-backup.php:704
-msgid "No database tables were found for the selected table prefix."
-msgstr "No se encontraron tablas con el prefijo seleccionado."
+#: includes/class-reslvd-easy-backup.php:803
+msgid "No tables match this prefix. Check your table selection."
+msgstr "No hay tablas con este prefijo. Revisa las tablas seleccionadas."
 
 #. translators: 1: Table name, 2: Database error.
-#: includes/class-reslvd-easy-backup.php:729
+#: includes/class-reslvd-easy-backup.php:828
 #, php-format
-msgid "The CREATE TABLE statement for %1$s could not be read: %2$s"
+msgid "Can’t read CREATE TABLE for “%1$s”: %2$s"
 msgstr "No se pudo leer la instrucción CREATE TABLE para %1$s: %2$s"
 
 #. translators: 1: Table name, 2: Database error.
-#: includes/class-reslvd-easy-backup.php:735
+#: includes/class-reslvd-easy-backup.php:834
 #, php-format
-msgid "Column types for %1$s could not be read: %2$s"
+msgid "Can’t read column types for “%1$s”: %2$s"
 msgstr "No se pudieron leer los tipos de columna para %1$s: %2$s"
 
 #. translators: %s: Table name.
-#: includes/class-reslvd-easy-backup.php:741
+#: includes/class-reslvd-easy-backup.php:840
 #, php-format
-msgid "Invalid column metadata in table %s"
+msgid "Invalid column details in table “%s”."
 msgstr "Metadatos de columna inválidos en la tabla %s"
 
 #. translators: %s: Table name.
-#: includes/class-reslvd-easy-backup.php:752
+#: includes/class-reslvd-easy-backup.php:851
 #, php-format
-msgid "No regular columns were found in table %s"
+msgid "No exportable columns in table “%s”."
 msgstr "No se encontraron columnas regulares en la tabla %s"
 
 #. translators: 1: Table name, 2: Database error.
-#: includes/class-reslvd-easy-backup.php:770
+#: includes/class-reslvd-easy-backup.php:869
 #, php-format
-msgid "Table rows from %1$s could not be read: %2$s"
+msgid "Can’t read rows from table “%1$s”: %2$s"
 msgstr "Las filas de la tabla de %1$s no se pudieron leer: %2$s"
 
-#: includes/class-reslvd-easy-backup.php:814
-msgid "The compressed database export is missing or empty."
-msgstr "El archivo comprimido de exportación de la base de datos no existe o está vacío."
+#: includes/class-reslvd-easy-backup.php:913
+msgid "The compressed SQL export is missing or empty. Start a new backup."
+msgstr "Falta el SQL comprimido o está vacío. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:827
-msgid "The database export could not be read for the ZIP archive."
+#: includes/class-reslvd-easy-backup.php:926
+msgid "Can’t read the SQL export for the ZIP archive."
 msgstr "No se pudo leer la exportación de la base de datos para añadirla al ZIP."
 
-#: includes/class-reslvd-easy-backup.php:831
-msgid "The database export could not be positioned."
+#: includes/class-reslvd-easy-backup.php:930
+msgid "Can’t seek to the saved position in the SQL export."
 msgstr "No se pudo establecer la posición de lectura en la exportación de la base de datos."
 
-#: includes/class-reslvd-easy-backup.php:836
-msgid "The database export could not be read completely."
-msgstr "No se pudo leer por completo la exportación de la base de datos."
+#: includes/class-reslvd-easy-backup.php:935
+msgid "Couldn’t read the entire SQL export. Start a new backup."
+msgstr "Lectura incompleta del SQL. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:861
-msgid "No valid email recipient is configured. Open Settings to add an address."
+#: includes/class-reslvd-easy-backup.php:960
+msgid "Enter a valid email address in Settings."
 msgstr "No hay un destinatario válido. Añade una dirección en «Ajustes»."
 
 #. translators: 1: Recipient email address, 2: Optional mail server error.
-#: includes/class-reslvd-easy-backup.php:885
+#: includes/class-reslvd-easy-backup.php:984
 #, php-format
-msgid "WordPress could not send the email to %1$s.%2$s Check your WordPress mail or SMTP configuration."
-msgstr "WordPress no ha podido enviar el correo a %1$s.%2$s Comprueba la configuración de correo o SMTP de WordPress."
+msgid "Couldn’t send email to %1$s.%2$s Check your email or SMTP settings."
+msgstr "No se pudo enviar el correo a %1$s.%2$s Revisa la configuración del correo o de SMTP."
 
 #. translators: %s: Recipient email address.
-#: includes/class-reslvd-easy-backup.php:891
+#: includes/class-reslvd-easy-backup.php:990
 #, php-format
-msgid "WordPress accepted the email for sending to %s. Inbox delivery is not guaranteed; check your spam folder if needed."
-msgstr "WordPress ha aceptado el envío del correo a %s. La entrega no está garantizada. Revisa la carpeta de correo no deseado si es necesario."
+msgid "WordPress accepted the email for delivery to %s. Check your inbox and spam folder."
+msgstr "WordPress aceptó el envío a %s. Revisa la bandeja de entrada y el correo no deseado."
 
-#: includes/class-reslvd-easy-backup.php:898
-msgid "Email notifications are turned off in Settings."
+#: includes/class-reslvd-easy-backup.php:997
+msgid "Email notifications are off."
 msgstr "Las notificaciones por correo están desactivadas en «Ajustes»."
 
 #. translators: %s: Website host.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:904
+#: includes/class-reslvd-easy-backup.php:1003
 #, php-format
-msgid "[RESLVD Easy Backup] Backup completed - %s"
+msgid "[RESLVD Easy Backup] Backup ready for %s"
 msgstr "[RESLVD Easy Backup] Copia de seguridad completada - %s"
 
 #. translators: %s: Website host.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:906
+#: includes/class-reslvd-easy-backup.php:1005
 #, php-format
-msgid "[RESLVD Easy Backup] Backup failed - %s"
+msgid "[RESLVD Easy Backup] Backup failed for %s"
 msgstr "[RESLVD Easy Backup] Error en la copia de seguridad - %s"
 
 #. translators: %s: Site URL.
@@ -443,78 +439,63 @@ msgstr "[RESLVD Easy Backup] Error en la copia de seguridad - %s"
 #: includes/class-reslvd-easy-backup.php:909
 #, php-format
 msgid ""
-"Your manual backup has completed successfully.\n"
+"Your backup for %s is ready.\n"
 "\n"
-"Site: %s\n"
+"Open Easy Backup in WordPress. Under “Latest backup”, click “Download ZIP”.\n"
 "\n"
-"Open Easy Backup in the WordPress admin sidebar to download the ZIP.\n"
-"\n"
-"Only one completed backup is kept on the server. Download and store a copy elsewhere."
+"Your next completed backup will replace this file. Keep a copy off the server."
 msgstr ""
-"Tu copia de seguridad manual se ha completado correctamente.\n"
+"La copia de %s está lista.\n"
 "\n"
-"Sitio: %s\n"
+"Abre Easy Backup en WordPress. En «Última copia», pulsa «Descargar ZIP».\n"
 "\n"
-"Abre Easy Backup en la barra lateral de administración de WordPress para descargar el ZIP.\n"
-"\n"
-"Solo se conserva una copia completa en el servidor. Descárgala y guárdala en otro lugar."
+"La próxima copia que se complete sustituirá este archivo. Guarda una copia fuera del servidor."
 
 #. translators: 1: Site URL, 2: Error details.
 #. Translators: Leave the product name unchanged: Easy Backup.
 #: includes/class-reslvd-easy-backup.php:911
 #, php-format
 msgid ""
-"Your manual backup could not be completed.\n"
+"The backup for %1$s failed.\n"
 "\n"
-"Site: %1$s\n"
+"%2$s\n"
 "\n"
-"Details: %2$s\n"
-"\n"
-"Open Easy Backup in the WordPress admin sidebar for more information."
+"Fix the issue, then try again in Easy Backup."
 msgstr ""
-"No se ha podido completar tu copia de seguridad manual.\n"
+"No se pudo completar la copia de %1$s.\n"
 "\n"
-"Sitio: %1$s\n"
+"%2$s\n"
 "\n"
-"Detalles: %2$s\n"
-"\n"
-"Abre Easy Backup en la barra lateral de administración de WordPress para obtener más información."
+"Corrige el problema y vuelve a intentarlo en Easy Backup."
 
 #. translators: %s: Website host.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:928
+#: includes/class-reslvd-easy-backup.php:1027
 #, php-format
-msgid "[RESLVD Easy Backup] Test email - %s"
+msgid "[RESLVD Easy Backup] Test email from %s"
 msgstr "[RESLVD Easy Backup] Correo de prueba - %s"
 
 #. translators: %s: Site URL.
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:930
+#: includes/class-reslvd-easy-backup.php:1029
 #, php-format
-msgid ""
-"This is a test message from RESLVD Easy Backup.\n"
-"\n"
-"Site: %s\n"
-"\n"
-"If you received this email, your WordPress mail configuration can deliver mail to this address."
+msgid "This test email from RESLVD Easy Backup confirms that %s can send email to this address."
 msgstr ""
-"Este es un mensaje de prueba de RESLVD Easy Backup.\n"
+"Has recibido el correo de prueba de RESLVD Easy Backup.\n"
 "\n"
-"Sitio: %s\n"
-"\n"
-"Si has recibido este correo, la configuración de correo de WordPress permite enviar mensajes a esta dirección."
+"%s puede enviar correos a esta dirección."
 
-#: includes/class-reslvd-easy-backup.php:969
-msgid "The completed ZIP archive is empty."
-msgstr "El archivo ZIP final está vacío."
+#: includes/class-reslvd-easy-backup.php:1068
+msgid "The ZIP is empty. Start a new backup."
+msgstr "El ZIP está vacío. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:978
-msgid "The backup metadata could not be saved."
-msgstr "No se pudieron guardar los metadatos del respaldo."
+#: includes/class-reslvd-easy-backup.php:1077
+msgid "Couldn’t save backup details. Check write permissions."
+msgstr "No se guardaron los detalles. Revisa los permisos de escritura."
 
-#: includes/class-reslvd-easy-backup.php:986
-msgid "The completed backup could not be published."
-msgstr "No se pudo poner a tu disposición la copia de seguridad terminada."
+#: includes/class-reslvd-easy-backup.php:1085
+msgid "Can’t make the backup available for download. Check write permissions."
+msgstr "Copia no disponible para descargar. Revisa los permisos de escritura."
 
 #. translators: %d: Number of files.
 #: includes/class-reslvd-easy-backup.php:1043
@@ -533,301 +514,293 @@ msgstr[0] "%d tabla"
 msgstr[1] "%d tablas"
 
 #. translators: Date and time format for wp_date().
-#: includes/class-reslvd-easy-backup.php:1064
+#: includes/class-reslvd-easy-backup.php:1179
 msgid "M j, Y \\a\\t H:i"
 msgstr "d/m/Y, H:i"
 
 #. translators: %d: Number of files found.
-#: includes/class-reslvd-easy-backup.php:1079
+#: includes/class-reslvd-easy-backup.php:1194
 #, php-format
-msgid "Scanning files (%d found)."
-msgstr "Buscando archivos (%d encontrados)."
+msgid "Scanning files. Found %d."
+msgstr "Buscando archivos. Encontrados: %d"
 
 #. translators: 1: Files backed up, 2: Total number of files.
-#: includes/class-reslvd-easy-backup.php:1083
+#: includes/class-reslvd-easy-backup.php:1198
 #, php-format
-msgid "files: %1$d / %2$d"
-msgstr "Archivos: %1$d / %2$d"
+msgid "Files backed up: %1$d of %2$d"
+msgstr "Archivos copiados: %1$d de %2$d"
 
-#: includes/class-reslvd-easy-backup.php:1086
+#: includes/class-reslvd-easy-backup.php:1201
 msgid "Preparing the database export."
 msgstr "Preparando la exportación de la base de datos."
 
 #. translators: 1: Completed tables, 2: Total number of tables.
-#: includes/class-reslvd-easy-backup.php:1090
+#: includes/class-reslvd-easy-backup.php:1205
 #, php-format
-msgid "Database: %1$d / %2$d tables"
-msgstr "Base de datos: %1$d / %2$d tablas"
+msgid "Tables exported: %1$d of %2$d"
+msgstr "Tablas exportadas: %1$d de %2$d"
 
-#: includes/class-reslvd-easy-backup.php:1094
-msgid "Finalizing the archive."
-msgstr "Finalizando el archivo."
+#: includes/class-reslvd-easy-backup.php:1209
+msgid "Finishing the ZIP archive."
+msgstr "Finalizando el ZIP."
 
-#: includes/class-reslvd-easy-backup.php:1095
-msgid "Adding the database export to the ZIP archive."
-msgstr "Añadiendo la exportación de la base de datos al archivo ZIP."
+#: includes/class-reslvd-easy-backup.php:1210
+msgid "Adding the SQL export to the ZIP."
+msgstr "Añadiendo el SQL al ZIP."
 
-#: includes/class-reslvd-easy-backup.php:1098
-msgid "Backup completed successfully."
-msgstr "Copia de seguridad completada correctamente."
+#: includes/class-reslvd-easy-backup.php:1213
+msgid "Backup complete."
+msgstr "Copia completada."
 
-#: includes/class-reslvd-easy-backup.php:1101
-msgid "Unknown status."
+#: includes/class-reslvd-easy-backup.php:1216
+msgid "Backup status unknown."
 msgstr "Estado desconocido."
 
-#: includes/class-reslvd-easy-backup.php:1116
-msgid "Settings cannot be changed while a backup is running."
-msgstr "No se pueden cambiar los ajustes mientras se crea una copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:1231
+msgid "You can change settings once the backup ends."
+msgstr "Espera a que termine la copia para cambiar los ajustes."
 
-#: includes/class-reslvd-easy-backup.php:1124
-msgid "Only one backup is kept in this version."
+#: includes/class-reslvd-easy-backup.php:1239
+msgid "This version keeps one completed backup."
 msgstr "Esta versión solo conserva una copia de seguridad."
 
-#: includes/class-reslvd-easy-backup.php:1127
-msgid "Invalid table selection."
-msgstr "Selección de tablas no válida."
+#: includes/class-reslvd-easy-backup.php:1242
+msgid "Invalid selection. Check Database tables in Settings."
+msgstr "Selección no válida. Revisa las tablas seleccionadas."
 
-#: includes/class-reslvd-easy-backup.php:1130
-msgid "Please enter a valid email address."
+#: includes/class-reslvd-easy-backup.php:1245
+msgid "Enter a valid email address."
 msgstr "Introduce una dirección de correo válida."
 
-#: includes/class-reslvd-easy-backup.php:1134
+#: includes/class-reslvd-easy-backup.php:1263
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: includes/class-reslvd-easy-backup.php:1148
-msgid "A backup is already running. Please resume or cancel it first."
+#: includes/class-reslvd-easy-backup.php:1277
+msgid "A backup is in progress. Resume or cancel it first."
 msgstr "Ya hay una copia en curso. Reanúdala o cancélala primero."
 
-#: includes/class-reslvd-easy-backup.php:1161
-msgid "Temporary backup files could not be created."
-msgstr "No se pudieron crear los archivos temporales de la copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:1290
+msgid "Couldn’t create temporary files. Check free space and write permissions."
+msgstr "No se crearon los archivos temporales. Revisa el espacio y los permisos de escritura."
 
-#: includes/class-reslvd-easy-backup.php:1186
-msgid "There is no active backup."
+#: includes/class-reslvd-easy-backup.php:1315
+msgid "No backup in progress."
 msgstr "No hay ninguna copia de seguridad en curso."
 
-#: includes/class-reslvd-easy-backup.php:1208
-msgid "The backup is in an invalid state."
-msgstr "La copia de seguridad se encuentra en un estado inválido."
+#: includes/class-reslvd-easy-backup.php:1337
+msgid "Can’t resume. Start a new backup."
+msgstr "No se puede reanudar. Inicia otra copia."
 
-#: includes/class-reslvd-easy-backup.php:1213
-msgid "Email status could not be confirmed."
-msgstr "No se pudo confirmar el estado del envío del correo."
+#: includes/class-reslvd-easy-backup.php:1342
+msgid "Email status unknown. Check your inbox."
+msgstr "Envío sin confirmar. Revisa tu bandeja de entrada."
 
-#: includes/class-reslvd-easy-backup.php:1247
-msgid "The unfinished backup was removed."
-msgstr "La copia de seguridad no finalizada fue eliminada."
+#: includes/class-reslvd-easy-backup.php:1376
+msgid "Backup canceled. Temporary files removed."
+msgstr "Copia cancelada. Se eliminaron los archivos temporales."
 
-#: includes/class-reslvd-easy-backup.php:1267
-msgid "The backup could not be deleted."
-msgstr "No se pudo eliminar la copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:1396
+msgid "Couldn’t delete the backup. Check write permissions on the backup folder."
+msgstr "No se pudo eliminar la copia. Revisa los permisos de escritura de la carpeta."
 
-#: includes/class-reslvd-easy-backup.php:1271
-msgid "The backup was deleted."
-msgstr "La copia de seguridad fue eliminada."
+#: includes/class-reslvd-easy-backup.php:1400
+msgid "Backup deleted from the server."
+msgstr "Copia eliminada del servidor."
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1298
-msgid "Please use the Download ZIP button in RESLVD Easy Backup."
+#: includes/class-reslvd-easy-backup.php:1427
+msgid "Click “Download ZIP” in RESLVD Easy Backup."
 msgstr "Usa el botón «Descargar ZIP» de RESLVD Easy Backup."
 
 #. Translators: Leave the product name unchanged: RESLVD Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1302
-msgid "Your session has expired. Reload RESLVD Easy Backup and try downloading again."
+#: includes/class-reslvd-easy-backup.php:1431
+msgid "Session expired. Reopen RESLVD Easy Backup and try downloading again."
 msgstr "Tu sesión ha caducado. Vuelve a cargar RESLVD Easy Backup e intenta descargarlo otra vez."
 
-#: includes/class-reslvd-easy-backup.php:1309
-msgid "The backup file could not be found."
-msgstr "No se ha encontrado el archivo de copia de seguridad."
+#: includes/class-reslvd-easy-backup.php:1438
+msgid "ZIP missing or unreadable. Reload the page."
+msgstr "No se encuentra el ZIP o no se puede leer. Recarga la página."
 
 #. Translators: Leave the product name unchanged: Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1395
+#: includes/class-reslvd-easy-backup.php:1524
 msgid "How’s Easy Backup working for you?"
 msgstr "¿Qué tal te va con Easy Backup?"
 
-#: includes/class-reslvd-easy-backup.php:1396
-msgid "We’d love to hear from you on WordPress.org. Even a few words help us improve. Thank you!"
-msgstr "Cuéntanos tu experiencia en WordPress.org. Con unas pocas palabras nos ayudas a mejorar. ¡Gracias!"
+#: includes/class-reslvd-easy-backup.php:1525
+msgid "What works well? Let me know on WordPress.org."
+msgstr "¿Qué te gusta? Cuéntamelo en WordPress.org."
 
-#: includes/class-reslvd-easy-backup.php:1399
-msgid "Write a review"
+#: includes/class-reslvd-easy-backup.php:1528
+msgid "Leave a review"
 msgstr "Escribir una reseña"
 
-#: includes/class-reslvd-easy-backup.php:1400
+#: includes/class-reslvd-easy-backup.php:1529
 msgid "on WordPress.org (opens in a new tab)"
 msgstr "en WordPress.org (se abre en una pestaña nueva)"
 
 #. Translators: Leave the product name unchanged: Easy Backup.
-#: includes/class-reslvd-easy-backup.php:1420
-msgid "Your support helps me improve Easy Backup."
-msgstr "Tu apoyo me ayuda a mejorar Easy Backup."
+#: includes/class-reslvd-easy-backup.php:1549
+msgid "Your donation helps me improve Easy Backup."
+msgstr "Tu donación me ayuda a mejorar Easy Backup."
 
-#: includes/class-reslvd-easy-backup.php:1425 includes/class-reslvd-easy-backup.php:1486
+#: includes/class-reslvd-easy-backup.php:1554 includes/class-reslvd-easy-backup.php:1616
 msgid "(opens in a new tab)"
 msgstr "(se abre en una pestaña nueva)"
 
-#: includes/class-reslvd-easy-backup.php:1430 includes/pro-comparison.php:59
+#: includes/class-reslvd-easy-backup.php:1559 includes/pro-comparison.php:59
 msgid "Compare Free & Pro"
 msgstr "Comparar Free y Pro"
 
 #. Translators: Leave the product name unchanged: Easy Backup Free.
-#: includes/class-reslvd-easy-backup.php:1471
+#: includes/class-reslvd-easy-backup.php:1601
 msgid "Easy Backup Free on RESLVD.com (opens in a new tab)"
 msgstr "Easy Backup Free en RESLVD.com (se abre en una pestaña nueva)"
 
-#: includes/class-reslvd-easy-backup.php:1478
+#: includes/class-reslvd-easy-backup.php:1608
 msgid "FREE VERSION"
 msgstr "VERSIÓN GRATUITA"
 
-#: includes/class-reslvd-easy-backup.php:1481
+#: includes/class-reslvd-easy-backup.php:1611
 msgid "Manual backup"
 msgstr "Copia manual"
 
-#: includes/class-reslvd-easy-backup.php:1488
+#: includes/class-reslvd-easy-backup.php:1618
 msgid "Link copied"
 msgstr "Enlace copiado"
 
-#: includes/class-reslvd-easy-backup.php:1488
-msgid "Copy plugin link"
-msgstr "Copiar el enlace del plugin"
+#: includes/class-reslvd-easy-backup.php:1618
+msgid "Copy the link to the product page"
+msgstr "Copiar el enlace a la página del producto"
 
-#: includes/class-reslvd-easy-backup.php:1492
-msgid "Copy link"
-msgstr "Copiar enlace"
+#: includes/class-reslvd-easy-backup.php:1622
+msgid "Copy product link"
+msgstr "Copiar enlace del producto"
 
-#: includes/class-reslvd-easy-backup.php:1513
-msgid "Create a new backup"
-msgstr "Crear una nueva copia de seguridad"
+#: includes/class-reslvd-easy-backup.php:1643
+msgid "Back up your site"
+msgstr "Haz una copia de tu sitio"
 
 #. translators: %s: Database table prefix.
-#: includes/class-reslvd-easy-backup.php:1518
+#: includes/class-reslvd-easy-backup.php:1648
 #, php-format
-msgid "Complete WordPress files and database tables with prefix %s."
-msgstr "Todos los archivos de WordPress y las tablas con el prefijo %s."
+msgid "WordPress files and tables with the prefix “%s”."
+msgstr "Archivos de WordPress y tablas con el prefijo «%s»."
 
-#: includes/class-reslvd-easy-backup.php:1520
-msgid "Complete WordPress files and all database tables."
-msgstr "Todos los archivos de WordPress y todas las tablas de la base de datos."
+#: includes/class-reslvd-easy-backup.php:1649
+msgid "WordPress files and all tables in this database, including those used by other apps."
+msgstr "Archivos de WordPress y todas las tablas de esta base de datos, incluidas las de otras aplicaciones."
 
-#: includes/class-reslvd-easy-backup.php:1532
-msgid "An existing backup can be resumed."
-msgstr "Puedes reanudar una copia en curso."
+#: includes/class-reslvd-easy-backup.php:1662
+msgid "You can resume your backup."
+msgstr "Puedes reanudar la copia."
 
-#: includes/class-reslvd-easy-backup.php:1536
+#: includes/class-reslvd-easy-backup.php:1667
 msgid "Create backup"
 msgstr "Crear copia"
 
-#: includes/class-reslvd-easy-backup.php:1537
+#: includes/class-reslvd-easy-backup.php:1668
 msgid "Resume"
 msgstr "Reanudar"
 
-#: includes/class-reslvd-easy-backup.php:1538
+#: includes/class-reslvd-easy-backup.php:1669 includes/class-reslvd-easy-backup.php:1678
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: includes/class-reslvd-easy-backup.php:1541
-msgid "Only one completed backup is kept in this version."
-msgstr "Solo se conserva la última copia de seguridad completada correctamente."
+#: includes/class-reslvd-easy-backup.php:1672
+msgid "Your last backup stays available until the new one is ready."
+msgstr "La última copia estará disponible hasta que la nueva esté lista."
 
-#: includes/class-reslvd-easy-backup.php:1544
-msgid "Please keep this page open while the backup is running. If the connection is interrupted, you can return and continue later. To keep the backup consistent, avoid updating the website while a backup is in progress."
-msgstr "Mantén esta página abierta durante la copia. Si se interrumpe la conexión, puedes volver más tarde y reanudarla. Para mantener la coherencia de los datos, evita actualizar el sitio durante la copia."
+#: includes/class-reslvd-easy-backup.php:1689
+msgid "Latest backup"
+msgstr "Última copia"
 
-#: includes/class-reslvd-easy-backup.php:1550
-msgid "Stored backup"
-msgstr "Copia de seguridad guardada"
+#: includes/class-reslvd-easy-backup.php:1690
+msgid "Download your latest server backup again whenever you like."
+msgstr "Vuelve a descargar la última copia del servidor cuando quieras."
 
-#: includes/class-reslvd-easy-backup.php:1551
-msgid "Free keeps your latest completed backup on this server."
-msgstr "La versión gratuita conserva en este servidor tu última copia completada."
+#: includes/class-reslvd-easy-backup.php:1729
+msgid "Choose a folder, database tables and an email address."
+msgstr "Elige la carpeta, las tablas y la dirección de correo."
 
-#: includes/class-reslvd-easy-backup.php:1591
-msgid "Most technical values are detected automatically. You can adjust only what needs manual control."
-msgstr "La mayoría de los valores se detectan automáticamente. Aquí puedes ajustar los que requieren tu intervención."
+#: includes/class-reslvd-easy-backup.php:1739
+msgid "Backup folder"
+msgstr "Carpeta de copias"
 
-#: includes/class-reslvd-easy-backup.php:1599
-msgid "Backup storage path"
-msgstr "Ruta de las copias"
+#: includes/class-reslvd-easy-backup.php:1739
+msgid "absolute path outside the web root"
+msgstr "ruta absoluta fuera de la raíz web pública"
 
-#: includes/class-reslvd-easy-backup.php:1599
-msgid "absolute server path, outside the web root"
-msgstr "ruta absoluta del servidor, fuera del directorio raíz público"
+#: includes/class-reslvd-easy-backup.php:1741
+msgid "Use a path like /home/account/backups, outside public_html, www and wp-content. The plugin creates the folder if needed."
+msgstr "Usa una ruta como /home/account/backups, fuera de public_html, www y wp-content. El plugin creará la carpeta si hace falta."
 
-#: includes/class-reslvd-easy-backup.php:1601
-msgid "The folder will be created if needed. Example: /home/account/easybackup-backups-my-site. Do not place it inside public_html, www or wp-content."
-msgstr "La carpeta se creará si es necesario. Ejemplo: /home/account/easybackup-backups-my-site. No la coloques dentro de public_html, www ni wp-content."
-
-#: includes/class-reslvd-easy-backup.php:1606
+#: includes/class-reslvd-easy-backup.php:1747
 msgid "Database tables"
 msgstr "Tablas de la base de datos"
 
-#: includes/class-reslvd-easy-backup.php:1608
-msgid "WordPress prefix only"
+#: includes/class-reslvd-easy-backup.php:1749
+msgid "With WordPress prefix"
 msgstr "Con prefijo de WordPress"
 
-#: includes/class-reslvd-easy-backup.php:1609
-msgid "All tables in this database"
+#: includes/class-reslvd-easy-backup.php:1750
+msgid "All tables"
 msgstr "Todas las tablas"
 
 #. translators: %s: Database table prefix, wrapped in code tags.
-#: includes/class-reslvd-easy-backup.php:1613
+#: includes/class-reslvd-easy-backup.php:1754
 #, php-format
-msgid "We recommend backing up tables with the detected prefix %s."
-msgstr "Te recomendamos hacer una copia de las tablas con el prefijo detectado %s."
+msgid "Your site’s prefix is “%s”. “All tables” includes tables used by other apps."
+msgstr "El prefijo de tu sitio es «%s». «Todas las tablas» incluye las tablas de otras aplicaciones."
 
-#: includes/class-reslvd-easy-backup.php:1617
-msgid "Notification email"
-msgstr "Correo de notificaciones"
+#: includes/class-reslvd-easy-backup.php:1758
+msgid "Email address"
+msgstr "Correo electrónico"
 
-#: includes/class-reslvd-easy-backup.php:1619
-msgid "Your WordPress administrator email is used automatically unless you enter another address. Email delivery depends on your server's mail configuration."
-msgstr "Se utiliza el correo del administrador de WordPress salvo que indiques otra dirección. La entrega depende de la configuración de correo del servidor."
+#: includes/class-reslvd-easy-backup.php:1760
+msgid "Defaults to your WordPress admin email. Send a test email to check delivery."
+msgstr "Por defecto se usa el correo de administración de WordPress. Envía un correo de prueba para comprobar que lo recibes."
 
-#: includes/class-reslvd-easy-backup.php:1620
-msgid "Send notifications after backup completion or failure"
-msgstr "Avisarme cuando la copia finalice o falle"
+#: includes/class-reslvd-easy-backup.php:1761
+msgid "Email me when a backup succeeds or fails"
+msgstr "Avisarme por correo si la copia se completa o falla"
 
-#: includes/class-reslvd-easy-backup.php:1625
-msgid "WordPress path"
-msgstr "Ruta de WordPress"
+#: includes/class-reslvd-easy-backup.php:1766
+msgid "WordPress folder"
+msgstr "Carpeta de WordPress"
 
-#: includes/class-reslvd-easy-backup.php:1626
-msgid "Database"
-msgstr "Base de datos"
+#: includes/class-reslvd-easy-backup.php:1767
+msgid "Database and prefix"
+msgstr "Base de datos y prefijo"
 
-#: includes/class-reslvd-easy-backup.php:1627
+#: includes/class-reslvd-easy-backup.php:1768
 msgid "64-bit"
 msgstr "64 bits"
 
-#: includes/class-reslvd-easy-backup.php:1627
+#: includes/class-reslvd-easy-backup.php:1768
 msgid "32-bit"
 msgstr "32 bits"
 
-#: includes/class-reslvd-easy-backup.php:1629
-msgid "Storage policy"
+#: includes/class-reslvd-easy-backup.php:1770
+msgid "Retention"
 msgstr "Conservación"
 
-#: includes/class-reslvd-easy-backup.php:1631
-msgid "One completed backup maximum"
-msgstr "Una copia completada como máximo"
-
-#: includes/class-reslvd-easy-backup.php:1633
+#: includes/class-reslvd-easy-backup.php:1774
 msgid "Explore Pro for up to 90 restore points"
-msgstr "Descubre Pro y sus opciones para guardar hasta 90 puntos de restauración"
+msgstr "Ver Pro con hasta 90 puntos de restauración"
 
-#: includes/class-reslvd-easy-backup.php:1639
+#: includes/class-reslvd-easy-backup.php:1780
 msgid "Save settings"
 msgstr "Guardar ajustes"
 
-#: includes/class-reslvd-easy-backup.php:1640
+#: includes/class-reslvd-easy-backup.php:1781
 msgid "Send test email"
 msgstr "Enviar correo de prueba"
 
-#: includes/class-reslvd-easy-backup.php:1648
+#: includes/class-reslvd-easy-backup.php:1793
 #, php-format
-msgid "Backups contain sensitive data. Store ZIP files securely. A backup stored on the same server is not a substitute for an off-site backup. Each archive contains %1$s, %2$s and %3$s. Restore is manual in this version."
-msgstr "Las copias contienen datos sensibles. Guarda los ZIP en un lugar seguro. Una copia en el mismo servidor no sustituye a una copia externa. Cada archivo contiene %1$s, %2$s y %3$s. En esta versión la restauración es manual."
+msgid "The ZIP contains %1$s, %2$s and %3$s. It may include credentials. Keep a copy somewhere safe off the server."
+msgstr "El ZIP contiene %1$s, %2$s y %3$s. Puede incluir datos de acceso. Guarda una copia segura fuera del servidor."
 
 #. Translators: Leave the product name unchanged: Easy Backup Pro.
 #: includes/pro-comparison.php:24
@@ -839,32 +812,32 @@ msgid "Back up automatically."
 msgstr "Copias automáticas."
 
 #: includes/pro-comparison.php:25
-msgid "Restore with confidence."
-msgstr "Restaura con confianza."
+msgid "Restore an earlier version."
+msgstr "Restaura la versión que elijas."
 
 #: includes/pro-comparison.php:34
-msgid "On your schedule"
+msgid "Your schedule"
 msgstr "A tu ritmo"
 
 #: includes/pro-comparison.php:35
-msgid "Run backups hourly, every 12 hours, daily or weekly."
-msgstr "Programa copias cada hora, cada 12 horas, a diario o cada semana."
+msgid "Hourly, every 12 hours, daily or weekly."
+msgstr "Cada hora, cada 12 horas, a diario o cada semana."
 
 #: includes/pro-comparison.php:43 includes/pro-comparison.php:85
 msgid "Up to 90 restore points"
 msgstr "Hasta 90 puntos de restauración"
 
 #: includes/pro-comparison.php:44
-msgid "Choose an earlier version and test it before you restore."
-msgstr "Elige una versión anterior y pruébala antes de restaurarla."
+msgid "Test an earlier version of your site before restoring it."
+msgstr "Prueba una versión anterior antes de restaurarla."
 
 #: includes/pro-comparison.php:53
-msgid "Encrypted off-site copies"
+msgid "Encrypted copies"
 msgstr "Copias externas cifradas"
 
 #: includes/pro-comparison.php:54
-msgid "Use your own NAS, SFTP, WebDAV or S3-compatible storage."
-msgstr "Usa tu propio NAS, SFTP, WebDAV o almacenamiento compatible con S3."
+msgid "Use your NAS, SFTP, WebDAV or S3-compatible storage."
+msgstr "Usa tu NAS, SFTP, WebDAV o almacenamiento compatible con S3."
 
 #: includes/pro-comparison.php:60
 msgid "Hide comparison"
@@ -899,35 +872,35 @@ msgid "Manual, hourly, every 12 hours, daily or weekly"
 msgstr "Manual, cada hora, cada 12 horas, diaria o semanal"
 
 #: includes/pro-comparison.php:83
-msgid "Local history"
+msgid "Backup history"
 msgstr "Historial local"
 
-#: includes/pro-comparison.php:84
-msgid "Latest backup only"
-msgstr "Solo la última copia"
+#: includes/class-reslvd-easy-backup.php:1772 includes/pro-comparison.php:84
+msgid "Latest completed backup"
+msgstr "Última copia completa"
 
 #: includes/pro-comparison.php:88
 msgid "Files"
 msgstr "Archivos"
 
 #: includes/pro-comparison.php:89
-msgid "Full ZIP each time"
+msgid "A full ZIP every time"
 msgstr "ZIP completo cada vez"
 
 #: includes/pro-comparison.php:90
-msgid "Incremental backups of changed files"
-msgstr "Copias incrementales de archivos modificados"
+msgid "Only new and changed files after the first backup"
+msgstr "A partir de la segunda copia, solo archivos nuevos o modificados"
 
 #: includes/pro-comparison.php:93
-msgid "Storage"
+msgid "Storage location"
 msgstr "Almacenamiento"
 
 #: includes/pro-comparison.php:94
-msgid "Local ZIP"
+msgid "ZIP on your server"
 msgstr "ZIP local"
 
 #: includes/pro-comparison.php:95
-msgid "Local backups and encrypted copies on your own NAS, SFTP, WebDAV or S3-compatible storage"
+msgid "Local backups plus encrypted copies on a NAS or S3-compatible storage, or via SFTP or WebDAV"
 msgstr "Copias locales y copias cifradas en tu propio NAS, SFTP, WebDAV o almacenamiento compatible con S3"
 
 #: includes/pro-comparison.php:98
@@ -935,11 +908,11 @@ msgid "Recovery"
 msgstr "Recuperación"
 
 #: includes/pro-comparison.php:99
-msgid "Manual restore guide"
+msgid "Manual restore with a guide"
 msgstr "Guía de restauración manual"
 
 #: includes/pro-comparison.php:100
-msgid "Test restores and offline recovery tools"
+msgid "Test restores and offline recovery"
 msgstr "Restauraciones de prueba y herramientas de recuperación sin conexión"
 
 #: includes/pro-comparison.php:103
@@ -947,7 +920,7 @@ msgid "Price"
 msgstr "Precio"
 
 #: includes/pro-comparison.php:104
-msgid "CHF 0"
+msgid "Free of charge"
 msgstr "CHF 0"
 
 #: includes/pro-comparison.php:105
@@ -955,20 +928,16 @@ msgid "CHF 49 once (planned)"
 msgstr "Pago único de 49 CHF (previsto)"
 
 #: includes/pro-comparison.php:111
-msgid "One-time purchase, no subscription"
+msgid "Pay once, no subscription"
 msgstr "Un solo pago, sin suscripción"
 
 #: includes/pro-comparison.php:112
-msgid "Includes the purchased Pro release and support for one site. Future feature releases are sold separately."
-msgstr "Incluye la versión Pro adquirida y soporte para un sitio. Las futuras versiones con nuevas funciones se venden por separado."
+msgid "Includes the purchased Pro version and support for one site. Future feature releases cost extra."
+msgstr "Incluye la versión Pro adquirida y soporte para un sitio. Las futuras versiones con funciones nuevas se pagan aparte."
 
 #: includes/pro-comparison.php:114
-msgid "Separate plugin for a single WordPress site. Requires 64-bit PHP 8.2 or later."
-msgstr "Plugin independiente para un solo sitio de WordPress. Requiere PHP 8.2 o superior de 64 bits."
-
-#: includes/pro-comparison.php:117
-msgid "Ask about Pro"
-msgstr "Consultar sobre Pro"
+msgid "Separate plugin for one WordPress site. Requires 64-bit PHP 8.2 or later."
+msgstr "Plugin independiente para un sitio WordPress. Requiere PHP 8.2 o superior de 64 bits."
 
 #. Translators: Leave the product name unchanged: Easy Backup.
 #: includes/class-reslvd-easy-backup-support.php:16
@@ -992,7 +961,7 @@ msgid "Restore or data loss"
 msgstr "Restauración o pérdida de datos"
 
 #: includes/class-reslvd-easy-backup-support.php:42
-msgid "Security concern"
+msgid "Security question"
 msgstr "Problema de seguridad"
 
 #: includes/class-reslvd-easy-backup-support.php:43
@@ -1000,11 +969,11 @@ msgid "How do I download my backup?"
 msgstr "¿Cómo descargo mi copia de seguridad?"
 
 #: includes/class-reslvd-easy-backup-support.php:44
-msgid "Does the free version schedule backups?"
+msgid "Can I schedule backups in the free version?"
 msgstr "¿La versión gratuita permite programar copias?"
 
 #: includes/class-reslvd-easy-backup-support.php:45
-msgid "What is included in the ZIP?"
+msgid "What’s in the ZIP?"
 msgstr "¿Qué incluye el ZIP?"
 
 #. translators: 1: Plugin version, 2: WordPress version, 3: PHP version, 4: zlib availability.
@@ -1014,64 +983,64 @@ msgid "Plugin %1$s · WordPress %2$s · PHP %3$s · zlib %4$s"
 msgstr "Plugin %1$s · WordPress %2$s · PHP %3$s · zlib %4$s"
 
 #: includes/class-reslvd-easy-backup-support.php:53
-msgid "yes"
-msgstr "sí"
+msgid "available"
+msgstr "disponible"
 
 #: includes/class-reslvd-easy-backup-support.php:53
-msgid "no"
-msgstr "no"
+msgid "unavailable"
+msgstr "no disponible"
 
 #: includes/class-reslvd-easy-backup-support.php:94 includes/class-reslvd-easy-backup-support.php:236
-msgid "Administrator access required."
+msgid "You need administrator access."
 msgstr "Se requiere acceso de administrador."
 
 #: includes/class-reslvd-easy-backup-support.php:99
-msgid "Please confirm the support connection."
-msgstr "Confirma la conexión con el soporte."
+msgid "Allow this request to connect to reslvd.com."
+msgstr "Autoriza la conexión con reslvd.com para esta solicitud."
 
 #: includes/class-reslvd-easy-backup-support.php:103
-msgid "Private support requires HTTPS on this WordPress installation."
-msgstr "El soporte privado requiere HTTPS en esta instalación de WordPress."
+msgid "Private tickets require HTTPS. You can also email hello@reslvd.com."
+msgstr "Los tickets privados requieren HTTPS. También puedes escribir a hello@reslvd.com."
 
 #: includes/class-reslvd-easy-backup-support.php:111
-msgid "Unable to verify this administrator."
-msgstr "No se puede verificar a este administrador."
+msgid "Couldn’t verify your account. Email hello@reslvd.com."
+msgstr "No se pudo verificar tu cuenta. Escríbenos a hello@reslvd.com."
 
 #: includes/class-reslvd-easy-backup-support.php:160
-msgid "Could not reach private support. Check My tickets before resending or contact hello@reslvd.com."
-msgstr "No se pudo contactar con el soporte privado. Revisa «Mis tickets» antes de volver a enviar la solicitud o escribe a hello@reslvd.com."
+msgid "Support is unavailable. Check “My tickets” before sending again or email hello@reslvd.com."
+msgstr "Soporte no disponible. Antes de reenviar, revisa «Mis tickets» o escribe a hello@reslvd.com."
 
 #: includes/class-reslvd-easy-backup-support.php:167
-msgid "Connect to reslvd.com for this request"
-msgstr "Conectar con reslvd.com para esta solicitud"
+msgid "Connect to reslvd.com to view my tickets"
+msgstr "Conectar con reslvd.com para ver mis tickets"
 
 #: includes/class-reslvd-easy-backup-support.php:184 includes/class-reslvd-easy-backup-support.php:250
 msgid "New ticket"
 msgstr "Nuevo ticket"
 
 #: includes/class-reslvd-easy-backup-support.php:185
-msgid "Topic"
-msgstr "Tema"
+msgid "What do you need help with?"
+msgstr "¿En qué necesitas ayuda?"
 
 #: includes/class-reslvd-easy-backup-support.php:191
 msgid "Subject (optional)"
 msgstr "Asunto (opcional)"
 
 #: includes/class-reslvd-easy-backup-support.php:193
-msgid "Message"
-msgstr "Mensaje"
+msgid "Your message"
+msgstr "Tu mensaje"
 
 #: includes/class-reslvd-easy-backup-support.php:195
-msgid "For a preset question, leave the subject and message blank. Otherwise describe what happened. Never include passwords, logs or private files."
-msgstr "Para una pregunta predefinida, deja en blanco el asunto y el mensaje. En los demás casos, describe lo ocurrido. Nunca incluyas contraseñas, registros ni archivos privados."
+msgid "Selected a preset question? Leave the subject and message blank. Otherwise, briefly describe the issue. Don’t send passwords, logs or private files."
+msgstr "Para preguntas predefinidas, deja en blanco el asunto y el mensaje. En los demás casos, describe brevemente tu consulta. No envíes contraseñas, registros ni archivos privados."
 
 #: includes/class-reslvd-easy-backup-support.php:196
-msgid "Include these system details"
+msgid "Include system details"
 msgstr "Incluir estos datos del sistema"
 
 #: includes/class-reslvd-easy-backup-support.php:197
-msgid "Send this ticket to RESLVD support."
-msgstr "Enviar este ticket al soporte de RESLVD."
+msgid "Send this ticket to RESLVD."
+msgstr "Enviar este ticket a RESLVD."
 
 #: includes/class-reslvd-easy-backup-support.php:199
 msgid "Send private ticket"
@@ -1106,15 +1075,15 @@ msgid "Reopen ticket"
 msgstr "Reabrir ticket"
 
 #: includes/class-reslvd-easy-backup-support.php:225
-msgid "Reply"
-msgstr "Respuesta"
+msgid "Your reply"
+msgstr "Tu respuesta"
 
 #: includes/class-reslvd-easy-backup-support.php:226
 msgid "Send reply"
 msgstr "Enviar respuesta"
 
 #: includes/class-reslvd-easy-backup-support.php:227
-msgid "Contact the support team"
+msgid "Ask the support team for help"
 msgstr "Contactar con el equipo de soporte"
 
 #: includes/class-reslvd-easy-backup-support.php:228
@@ -1131,15 +1100,15 @@ msgid "Easy Backup · Support"
 msgstr "Easy Backup · Soporte"
 
 #: includes/class-reslvd-easy-backup-support.php:243
-msgid "Private tickets are linked to this site and your WordPress account. Check My tickets here for replies."
-msgstr "Los tickets privados están vinculados a este sitio y a tu cuenta de WordPress. Consulta las respuestas en «Mis tickets»."
+msgid "Find replies for this site and your WordPress account under “My tickets”."
+msgstr "En «Mis tickets» verás las respuestas para este sitio y tu cuenta de WordPress."
 
 #: includes/class-reslvd-easy-backup-support.php:244
-msgid "By submitting a form below you connect to reslvd.com and share the site URL, a pseudonymous account identifier and the submitted ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may receive a standard FAQ answer."
-msgstr "Al enviar un formulario te conectas a reslvd.com y compartes la URL del sitio, un identificador de cuenta seudónimo y los datos del ticket. RESLVD verifica la solicitud con tu sitio. No se adjuntan copias de seguridad ni registros. Las preguntas predefinidas pueden recibir una respuesta estándar de las preguntas frecuentes."
+msgid "When you submit a form, reslvd.com receives your site URL, a pseudonymous account ID and the ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may get an FAQ answer."
+msgstr "Al enviar el formulario, reslvd.com recibe la URL del sitio, un identificador seudónimo de tu cuenta y los datos del ticket. RESLVD verifica la solicitud con tu sitio. No se adjuntan copias ni registros. Las preguntas predefinidas pueden recibir una respuesta de las preguntas frecuentes."
 
 #: includes/class-reslvd-easy-backup-support.php:245
-msgid "Support & privacy"
+msgid "Support and privacy"
 msgstr "Soporte y privacidad"
 
 #: includes/class-reslvd-easy-backup-support.php:249
@@ -1147,62 +1116,62 @@ msgid "My tickets"
 msgstr "Mis tickets"
 
 #: includes/class-reslvd-easy-backup-support.php:256
-msgid "Your unsent text. Copy it before reopening My tickets."
-msgstr "El texto no se ha enviado. Cópialo antes de volver a abrir «Mis tickets»."
+msgid "Sending wasn’t confirmed. Copy your text before opening “My tickets”."
+msgstr "Envío sin confirmar. Copia tu texto antes de abrir «Mis tickets»."
 
 #: includes/class-reslvd-easy-backup-support.php:262
-msgid "No tickets yet."
-msgstr "Aún no hay tickets."
+msgid "No tickets for this site and account yet."
+msgstr "Aún no hay tickets para este sitio y esta cuenta."
 
 #: includes/class-reslvd-easy-backup-zip.php:19
-msgid "The ZIP archive could not be written. Please check disk space and file permissions."
+msgid "Couldn’t write the ZIP. Check free space and write permissions."
 msgstr "No se ha podido escribir el ZIP. Comprueba el espacio disponible y los permisos de los archivos."
 
 #: includes/class-reslvd-easy-backup-zip.php:27
-msgid "ZIP64 requires a 64-bit PHP environment."
+msgid "ZIP64 requires 64-bit PHP."
 msgstr "ZIP64 requiere un entorno PHP de 64 bits."
 
 #: includes/class-reslvd-easy-backup-zip.php:36
-msgid "The ZIP archive could not be opened."
-msgstr "No se ha podido abrir el archivo ZIP."
+msgid "Can’t open the ZIP. Check file permissions."
+msgstr "No se ha podido abrir el archivo ZIP. Revisa los permisos."
 
 #: includes/class-reslvd-easy-backup-zip.php:41
-msgid "The ZIP archive could not be positioned."
-msgstr "No se pudo establecer la posición de escritura en el archivo ZIP."
+msgid "Can’t set the write position in the ZIP."
+msgstr "No se pudo fijar la posición de escritura en el ZIP."
 
 #. translators: %s: File or directory name.
 #: includes/class-reslvd-easy-backup-zip.php:49
 #, php-format
-msgid "Invalid or excessively long filename for ZIP: %s"
+msgid "Invalid or overly long ZIP filename: %s"
 msgstr "Nombre de archivo inválido o demasiado largo para ZIP: %s"
 
 #: includes/class-reslvd-easy-backup-zip.php:55
-msgid "The ZIP position could not be determined."
+msgid "Can’t determine the current ZIP position."
 msgstr "No se pudo determinar la posición del ZIP."
 
 #: includes/class-reslvd-easy-backup-zip.php:142
-msgid "The ZIP header could not be updated."
+msgid "Couldn’t update the ZIP header."
 msgstr "No se pudo actualizar el encabezado del ZIP."
 
 #: includes/class-reslvd-easy-backup-zip.php:146
-msgid "The ZIP64 header could not be updated."
+msgid "Couldn’t update the ZIP64 header."
 msgstr "No se pudo actualizar el encabezado ZIP64."
 
 #: includes/class-reslvd-easy-backup-zip.php:150
-msgid "The ZIP data could not be written to disk."
-msgstr "No se pudieron escribir los datos del archivo ZIP en el disco."
+msgid "Couldn’t save ZIP data. Check free space."
+msgstr "No se guardaron los datos del ZIP. Revisa el espacio libre."
 
 #: includes/class-reslvd-easy-backup-zip.php:185
-msgid "The ZIP archive could not be finalized."
-msgstr "No se pudo finalizar el archivo ZIP."
+msgid "Couldn’t finish the ZIP. Start a new backup."
+msgstr "No se pudo finalizar el ZIP. Inicia otra copia."
 
 #: reslvd-easy-backup.php
 msgid "https://reslvd.com/reslvd-easy-backup/"
 msgstr "https://reslvd.com/reslvd-easy-backup/"
 
 #: reslvd-easy-backup.php
-msgid "FREE VERSION — Now in 13 languages. Back up your WordPress files and database to one downloadable ZIP on your server. No cloud account needed."
-msgstr "VERSIÓN GRATUITA — Ahora en 13 idiomas. Guarda los archivos y la base de datos de WordPress en tu servidor y descarga un ZIP. Sin cuenta en la nube."
+msgid "FREE VERSION — Now in 13 languages. Back up WordPress files and your database to a ZIP on your computer or server."
+msgstr "VERSIÓN GRATUITA — En 13 idiomas. Guarda los archivos y la base de datos de WordPress en un ZIP en tu ordenador o servidor."
 
 #: reslvd-easy-backup.php
 msgid "https://reslvd.com"
@@ -1217,22 +1186,78 @@ msgstr "RESLVD.com"
 msgid "RESLVD Easy Backup"
 msgstr "RESLVD Easy Backup"
 
-#: includes/class-reslvd-easy-backup.php:956
+#: includes/class-reslvd-easy-backup.php:1055
 msgid "WordPress files"
 msgstr "Archivos de WordPress"
 
-#: includes/class-reslvd-easy-backup.php:957
-msgid "SQL dump in gzip format (possibly multiple gzip members)"
+#: includes/class-reslvd-easy-backup.php:1056
+msgid "Gzip-compressed SQL export, possibly in multiple streams"
 msgstr "Volcado SQL en formato gzip (puede contener varios miembros gzip)"
 
-#: includes/class-reslvd-easy-backup.php:958
+#: includes/class-reslvd-easy-backup.php:1057
 msgid "External wp-config.php, if present"
 msgstr "Archivo wp-config.php externo, si existe"
 
-#: includes/class-reslvd-easy-backup.php:960
-msgid "This backup is not a verified restore test. Data may change while the backup is running."
-msgstr "No se ha verificado la restauración de esta copia de seguridad. Los datos pueden cambiar mientras se crea la copia."
+#: includes/class-reslvd-easy-backup-support.php:242 includes/pro-comparison.php:113
+msgid "Support is available in English and German only."
+msgstr "Soporte solo en inglés y alemán."
 
-#: includes/pro-comparison.php:113 includes/class-reslvd-easy-backup-support.php:242
-msgid "RESLVD provides support in English and German only."
-msgstr "RESLVD ofrece soporte solo en inglés y alemán."
+#: includes/class-reslvd-easy-backup.php:158
+msgid "Use HTTPS and a current browser for direct downloads."
+msgstr "Usa HTTPS y un navegador actualizado para la descarga directa."
+
+#: includes/class-reslvd-easy-backup.php:159
+msgid "This browser can buffer up to 256 MiB. Use a browser with direct file access for larger backups."
+msgstr "Este navegador puede almacenar hasta 256 MiB temporalmente. Para copias más grandes, usa un navegador con acceso directo a los archivos."
+
+#: includes/class-reslvd-easy-backup.php:160 includes/trait-reslvd-easy-backup-portable.php:24
+msgid "Export stopped. Check access, available space and the selected files."
+msgstr "Exportación detenida. Revisa los permisos, el espacio disponible y los archivos seleccionados."
+
+#: includes/class-reslvd-easy-backup.php:161
+msgid "ZIP ready. Check the saved file on your computer."
+msgstr "ZIP listo. Comprueba el archivo guardado en tu ordenador."
+
+#: includes/class-reslvd-easy-backup.php:188
+msgid "Use Easy Backup on a single WordPress site."
+msgstr "Utiliza Easy Backup en un sitio individual de WordPress."
+
+#: includes/class-reslvd-easy-backup.php:296 includes/class-reslvd-easy-backup.php:355 includes/class-reslvd-easy-backup.php:416
+msgid "Save a ZIP to your computer or choose a server folder in settings."
+msgstr "Guarda un ZIP en tu ordenador o elige una carpeta del servidor en los ajustes."
+
+#: includes/class-reslvd-easy-backup.php:1059
+msgid "Test on a separate installation first."
+msgstr "Haz primero una prueba en otra instalación."
+
+#: includes/class-reslvd-easy-backup.php:1665
+msgid "Server folder ready"
+msgstr "Carpeta del servidor lista"
+
+#: includes/class-reslvd-easy-backup.php:1677 includes/pro-comparison.php:94
+msgid "Save ZIP to computer"
+msgstr "Guardar ZIP en el ordenador"
+
+#: includes/class-reslvd-easy-backup.php:1682
+msgid "Keep this tab open during export. Store the unencrypted ZIP securely."
+msgstr "Mantén abierta esta pestaña durante la exportación. Guarda el ZIP sin cifrar en un lugar seguro."
+
+#: includes/class-reslvd-easy-backup.php:1736
+msgid "Choose the backup folder automatically"
+msgstr "Elegir automáticamente la carpeta de copias de seguridad"
+
+#: includes/pro-comparison.php:100
+msgid "Import from Free"
+msgstr "Importar desde Free"
+
+#: includes/pro-comparison.php:100
+msgid "Selective restore and migration"
+msgstr "Restauración selectiva y migración"
+
+#: includes/pro-comparison.php:127
+msgid "Pro hosting check"
+msgstr "Comprobar el alojamiento para Pro"
+
+#: includes/class-reslvd-easy-backup.php:1681
+msgid "The browser encrypts temporary data with AES-GCM."
+msgstr "El navegador cifra los datos temporales con AES-GCM."

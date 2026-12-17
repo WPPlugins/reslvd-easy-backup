@@ -1,77 +1,93 @@
-# RESLVD Easy Backup – Guía de copias de seguridad y restauración
+# RESLVD Easy Backup – Copia de seguridad y restauración
 
-Copia de seguridad manual para **instalaciones individuales de WordPress**. Sin Bash, sin `mysqldump`, sin tarea de cron del servidor, sin registro externo y sin dependencia de nube.
+Antes de actualizar, guarda los archivos de WordPress y la base de datos en un ZIP. Guarda un ZIP en tu computadora o elige una carpeta del servidor en la configuración.
 
-## Instalación
+[Ver el recorrido de 20 segundos](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
-[Ve el flujo de copia de seguridad y las capturas de pantalla](https://reslvd.com/reslvd-easy-backup/#tour-title)
+## Configuración inicial
 
-1. En WordPress, abre **Plugins → Añadir nuevo plugin → Subir plugin** y elige `reslvd-easy-backup.2.0.1.zip`.
-2. Activa el plugin y selecciona **Easy Backup** en la parte superior de la barra lateral de administración de WordPress.
-3. Revisa la carpeta de copia de seguridad sugerida. Debe estar **fuera del directorio raíz web público** y debe ser escribible por PHP. Si WordPress no puede crear la carpeta automáticamente, introduce una ruta absoluta del servidor adecuada y haz clic en **Guardar configuración**.
-4. Elige si quieres exportar solo las tablas con el prefijo de WordPress o todas las tablas de la base de datos. Puedes cambiar la dirección de correo para las notificaciones. De forma predeterminada, RESLVD Easy Backup utiliza la del administrador de WordPress. Puedes desactivar las notificaciones en Configuración.
-5. Haz clic en **Crear copia** y mantén abierta la pestaña del navegador. Cuando termine la copia de seguridad, descarga el ZIP. Si se interrumpe la conexión, vuelve a abrir la página y haz clic en **Reanudar**. Si el servidor detecta una escritura interrumpida, se descarta la copia parcial y tendrás que empezar de nuevo.
+1. Instala **RESLVD Easy Backup** desde el directorio de WordPress o sube `reslvd-easy-backup.2.1.0.zip` en **Plugins → Agregar nuevo plugin → Subir plugin**. Activa el plugin.
+2. **Easy Backup → Configuración** · **Elegir automáticamente la carpeta de copias de seguridad**.
+3. En **Tablas de la base de datos** suele bastar con **Con prefijo de WordPress**. La opción **Todas las tablas** incluye también tablas de otras aplicaciones. Al importar la copia, esas tablas también se reemplazan.
+4. ¿Quieres recibir avisos? Comprueba la dirección y activa las notificaciones. **Enviar correo de prueba** te permite comprobar el envío sin guardar cambios.
+5. Haz clic en **Guardar configuración**.
 
-## ¿Qué incluye la copia de seguridad?
+## Guardar ZIP en la computadora
 
-- `site/`: Todos los archivos regulares y carpetas vacías **dentro de `ABSPATH`** (el directorio de instalación de WordPress).
-- `database.sql.gz` contiene una exportación SQL de las tablas con el prefijo de WordPress o, si lo eliges, de todas las tablas base de la misma base de datos.
-- `external-config/wp-config.php`: Se incluye además cuando el archivo de configuración de WordPress se encuentra en un directorio superior a `ABSPATH`.
-- `manifest.json`: Datos básicos sobre la copia de seguridad, como la URL del sitio, la hora de creación, la versión de WordPress, el alcance de las tablas y el número de archivos.
+**Easy Backup → Copias de seguridad → Guardar ZIP en la computadora**. Mantén abierta esta pestaña durante la exportación. Guarda el ZIP sin cifrar en un lugar seguro.
 
-**Importante:** Los archivos del sitio web regulares se almacenan sin compresión adicional para que el archivo pueda escribirse en pasos cortos y reintentables. El dump de SQL está comprimido con gzip y técnicamente consta de múltiples miembros estándar de gzip. Para descomprimir el exportado de la base de datos puedes usar un comando como `gzip -dc database.sql.gz > database.sql` en un sistema con gzip. Los archivos de sitio web externos fuera de `ABSPATH` (excepto el `wp-config.php` detectado externo) no están incluidos.
+Usa HTTPS y un navegador actualizado para la descarga directa. Este navegador puede almacenar hasta 256 MiB temporalmente. Para copias más grandes, usa un navegador con acceso directo a los archivos.
 
-## Restauración manual
+## Crear una copia
 
-**Prueba la restauración primero en un entorno de pruebas o de desarrollo.** La versión 2.0.1 **no** incluye un botón para restaurar y aún no se ha verificado en entornos de producción.
+1. Abre **Easy Backup → Copias de seguridad**. Revisa qué se incluye en **Haz una copia de tu sitio**.
+2. Haz clic en **Crear copia**. Deja la pestaña abierta y evita editar el sitio hasta que termine la copia.
+3. Haz clic en **Descargar copia**. Más tarde puedes usar **Última copia → Descargar ZIP**.
+4. Guarda una copia en un lugar seguro fuera del servidor. El ZIP puede contener credenciales y datos personales.
 
-1. Descomprime el ZIP en tu equipo y lee `manifest.json`. Comprueba que el archivo corresponde al sitio correcto e incluye las tablas que necesitas.
-2. Antes de hacer cambios, crea otra copia de seguridad del sitio de destino y de su base de datos.
-3. Copia el contenido de `site/` en el directorio de instalación de WordPress correspondiente. Si `wp-config.php` estaba un nivel por encima de ese directorio, vuelve a copiar `external-config/wp-config.php` en su ubicación original. **No lo muevas automáticamente a la raíz pública del sitio.**
-4. Descomprime por completo `database.sql.gz` con un programa compatible con gzip. Importa el volcado SQL en la base de datos MySQL o MariaDB correcta con un cliente adecuado. El volcado incluye instrucciones `DROP TABLE IF EXISTS` y **reemplaza las tablas incluidas**. Si lo importas en un sitio en producción, puedes sobrescribir datos de forma irreversible.
-5. Verifica las credenciales de la base de datos, el prefijo de las tablas y las URL. Si cambias de dominio, usa una herramienta de búsqueda y reemplazo compatible con datos serializados.
+**¿Se interrumpió la conexión?** Vuelve a abrir Easy Backup y haz clic en **Reanudar**. Si se interrumpió la escritura, quizá debas iniciar otra copia.
 
-La base de datos de WordPress puede cambiar durante los distintos pasos de la copia de seguridad. La exportación **no es una instantánea transaccional de la base de datos**. Si las transacciones son críticas para tu sitio, activa el modo de mantenimiento o detén las escrituras y crea además una copia externa coherente del servidor.
+**Cancelar** descarta la copia en curso. **Eliminar** elimina el ZIP terminado del servidor. Las descargas se conservan.
 
-## Requisitos y limitaciones
+## Contenido del ZIP
 
-- WordPress 6.4+ y PHP 7.4+.
-- Se requiere **PHP de 64 bits** porque se necesita soporte ZIP64 para copias más grandes.
-- Se debe tener disponible la extensión PHP **zlib** para exportaciones de bases de datos en formato gzip.
-- Se necesita un directorio local escribible **fuera del directorio público del sitio web** con suficiente espacio libre en almacenamiento. Los permisos de archivo reales y el acceso posible a través de alias adicionales del servidor web dependen del entorno de alojamiento.
-- **Sin enlaces simbólicos** – Si se detecta uno en el directorio de instalación, se detiene el proceso para evitar que se dé por válida una copia de seguridad incompleta.
-- Todavía no se exportan las vistas de la base de datos. Si la selección incluye alguna vista, se muestra un mensaje de error.
-- Campos muy grandes de la base de datos, tablas enormes, límites de proxy, memoria PHP baja o listados de directorios muy grandes pueden impedir aún así la copia de seguridad, a pesar del diseño en chunks.
-- Los códigos CRC de ZIP se calculan mientras se escriben. El plugin **no** realiza una verificación automática de restauración.
-- Sin copias de seguridad automáticas, almacenamiento en la nube, copias de seguridad incrementales, copias de seguridad de múltiples sitios o restauración en un solo clic en la versión 2.0.1.
-- Se requieren permisos administrativos (`manage_options`) para ejecutar, descargar y eliminar copias de seguridad. Se utilizan también nonces de WordPress.
-- La carpeta de las copias de seguridad se conserva en el servidor tras desactivar o desinstalar el plugin. **No borres las copias a menos que tengas otra copia fuera del servidor.**
+- `site/` contiene los archivos normales y todas las carpetas de `ABSPATH`, incluso las vacías.
+- `database.sql.gz` contiene las tablas seleccionadas en una exportación SQL comprimida.
+- `manifest.json` indica el sitio, la fecha, la versión de WordPress, el alcance y el número de archivos.
+- `external-config/wp-config.php` se incluye si la configuración está un nivel por encima de `ABSPATH`.
+
+## Restaurar el sitio manualmente
+
+**Haz primero una prueba en otra instalación.**
+
+**Antes de importar, guarda una copia de los archivos y de la base de datos de destino.** La importación usa `DROP TABLE IF EXISTS` para sustituir las tablas del mismo nombre. Puedes perder los datos más recientes de forma irreversible.
+
+1. Descomprime el ZIP. Comprueba el sitio, la fecha y el alcance en `manifest.json`.
+2. Copia el contenido de `site/` al directorio de WordPress. Si `wp-config.php` estaba un nivel más arriba, vuelve a colocar `external-config/wp-config.php` allí.
+3. Descomprime **todos** los flujos gzip de `database.sql.gz`. En una carpeta vacía usa `gzip -dc database.sql.gz > database.sql`.
+4. Verifica la **base de datos de destino**. Importa el archivo SQL con un cliente MySQL o MariaDB.
+5. Revisa las credenciales y el prefijo de tablas en `wp-config.php`. Comprueba las URL del sitio. Si cambias de dominio, usa una herramienta de búsqueda y reemplazo que respete los datos serializados.
+6. Inicia sesión. Revisa páginas, entradas, imágenes y funciones principales.
+
+## Requisitos
+
+- WordPress 6.4 o posterior en un solo sitio, PHP de 64 bits desde la versión 7.4 y zlib con `gzencode()`. Los archivos grandes usan ZIP64.
+- **ZIP local** — Carpeta privada con permiso de escritura. En Unix debe admitir `0700`. Comprueba que ningún alias del servidor web permita el acceso público.
+- Permisos de administración (`manage_options`). Los nonces de WordPress también protegen las solicitudes. **Guardar ZIP en la computadora** (`install_plugins`).
+- La carpeta se conserva al desinstalar el plugin. Guarda una copia externa antes de eliminarla.
 
 ## Notas técnicas
 
-- El plugin guarda los archivos temporales y el estado del proceso únicamente en la carpeta privada de copias de seguridad. La nueva copia solo está disponible cuando el archivo se ha escrito por completo. Después se elimina la copia anterior.
-- Los datos de la copia de seguridad se escriben en tramos. Si se pierde la conexión de red, se pueden continuar las tareas recuperables. Si el plugin detecta una operación de escritura incompleta, se descarta la copia de seguridad parcial.
-- El uso del disco es aproximadamente el tamaño de los archivos de WordPress sin comprimir **más** el backup de SQL y los datos del archivo temporal. Como los payloads de archivos no están comprimidos dentro del archivo ZIP, debe haber suficiente espacio libre disponible.
-- Las notificaciones de éxito y error utilizan `wp_mail()`. Usa el botón **Enviar correo de prueba** para comprobar si WordPress acepta un mensaje. Un resultado exitoso no garantiza el envío en el buzón; configura un transporte SMTP confiable y revisa el filtrado de spam si el correo no llega.
+**ZIP local** · **Espacio.** Cuenta con los archivos sin comprimir, la exportación SQL en gzip, los archivos temporales y la copia anterior.
 
-## Soporte privado
+**ZIP local** · **Proceso.** La copia se realiza por etapas sin Bash, `mysqldump` ni cron. Los archivos temporales se guardan en la carpeta privada. El identificador de la tarea en curso no se exporta.
 
-RESLVD ofrece soporte solo en inglés y alemán.
+**Coherencia.** Las tablas se leen una a una. Los pedidos nuevos pueden cambiar los datos. Si hace falta, pausa las escrituras y crea otra copia coherente del servidor. Las sumas CRC del ZIP no sustituyen una prueba de restauración.
 
-Las copias de seguridad se ejecutan localmente sin conexión de soporte. Para contactar a RESLVD mediante HTTPS, abre **Easy Backup → Soporte**. Enviar un formulario de soporte envía la URL del sitio, un ID de administrador pseudónimo y los detalles de la solicitud a RESLVD. El plugin no adjunta copias de seguridad ni registros. Nunca pegues contraseñas u otros secretos en un ticket.
+**Correo.** Que `wp_mail()` acepte el mensaje no garantiza su entrega. Revisa la dirección, el correo no deseado y la configuración SMTP.
 
-Incluir detalles del sistema es opcional. Abre **Mis tickets** para leer respuestas y seguir adelante, o envía un correo a [hello@reslvd.com](mailto:hello@reslvd.com). Consulta [Soporte y privacidad](https://reslvd.com/support/).
+## Soporte
+
+Soporte solo en inglés y alemán.
+
+Abre **Easy Backup → Soporte** o escribe a [hello@reslvd.com](mailto:hello@reslvd.com). Lee las respuestas en **Mis tickets**.
+
+El formulario envía a RESLVD por HTTPS la URL del sitio, un identificador seudónimo de cuenta y los datos del ticket. RESLVD verifica la solicitud con tu sitio. Las versiones del plugin, WordPress y PHP y el estado de zlib son opcionales. Las copias no requieren conexión con el soporte.
+
+No se adjuntan copias ni registros. No envíes contraseñas, registros ni archivos privados. [Soporte y privacidad](https://reslvd.com/support/)
 
 ## Apoya a Easy Backup
 
-**[¡Invítame un café o dos!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Muchas gracias ♥
+**[¡Invítame un café o dos!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** ¡Muchas gracias! ♥
 
 ## Licencia
 
-GPL-2.0-or-later · [LICENSE.txt](../LICENSE.txt)
+GPL-2.0-or-later · [Texto de la licencia](../LICENSE.txt)
 
-## Plugin Check y nombre de la carpeta del plugin
+## Plugin Check detecta el nombre de carpeta anterior
 
-Si Plugin Check espera `reslvd-manual-backup` mientras el dominio de texto es `reslvd-easy-backup`, comprueba que has seleccionado el nuevo plugin en **Herramientas → Plugin Check**, no una copia antigua. El plugin debe estar ubicado en `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php`. Desactiva el plugin antiguo e instala el ZIP actual desde **Plugins → Añadir nuevo plugin → Subir plugin**. Una vez confirmado que la nueva instalación funciona, elimina el directorio inactivo del plugin antiguo; nunca elimines el directorio de almacenamiento de respaldos privado.
+Si Plugin Check espera `reslvd-manual-backup`, selecciona la instalación actual en **Herramientas → Plugin Check**. La ruta correcta es `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php`.
 
-Para publicar el plugin en WordPress.org, el equipo de revisión debe asignar el enlace permanente solicitado, `reslvd-easy-backup`. Un archivo ZIP no puede cambiar el enlace reservado en WordPress.org. El plugin sigue llamándose **RESLVD Easy Backup** y su dominio de texto sigue siendo `reslvd-easy-backup`.
+Desactiva la versión anterior e instala el ZIP actual. Compruébalo antes de eliminar la carpeta antigua del plugin. **Conserva la carpeta privada de copias.**
+
+El nombre es **RESLVD Easy Backup** y el dominio de texto es `reslvd-easy-backup`. El equipo de WordPress.org asigna el nombre del directorio. Renombrar el ZIP no lo cambia.

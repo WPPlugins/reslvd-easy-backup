@@ -3,7 +3,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+require_once __DIR__ . '/trait-reslvd-easy-backup-portable.php';
+
 final class RESLVD_Easy_Backup {
+    use RESLVD_Easy_Backup_Portable;
     const SETTINGS = 'reslvd_easy_backup_settings';
     const ACTIVE   = 'reslvd_easy_backup_active';
     const NONCE    = 'reslvd_easy_backup_admin';
@@ -29,6 +32,8 @@ final class RESLVD_Easy_Backup {
         add_filter( 'plugin_action_links_' . plugin_basename( RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ), array( __CLASS__, 'plugin_action_links' ) );
         add_filter( 'plugin_row_meta', array( __CLASS__, 'plugin_row_meta' ), 10, 2 );
         add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+        add_filter( 'reb_local_import_zip', array( __CLASS__, 'latest_for_pro' ) );
+        add_action( 'wp_ajax_reslvd_easy_backup_portable', array( __CLASS__, 'portable_download' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_save', array( __CLASS__, 'ajax_save' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_start', array( __CLASS__, 'ajax_start' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_step', array( __CLASS__, 'ajax_step' ) );
@@ -99,9 +104,9 @@ final class RESLVD_Easy_Backup {
         ?>
         <div class="notice notice-error">
             <p>
-                <?php esc_html_e( 'RESLVD Easy Backup is installed in a folder with an outdated name. The plugin directory must be named', 'reslvd-easy-backup' ); ?>
+                <?php esc_html_e( 'RESLVD Easy Backup is in an outdated folder. The folder name must be', 'reslvd-easy-backup' ); ?>
                 <code>reslvd-easy-backup</code>.
-                <?php esc_html_e( 'Deactivate this copy, install the current plugin ZIP, and run Plugin Check against the new installation. Do not delete your separate private backup folder.', 'reslvd-easy-backup' ); ?>
+                <?php esc_html_e( 'Deactivate the old version, install the latest plugin ZIP and run Plugin Check. Keep your private backup folder.', 'reslvd-easy-backup' ); ?>
             </p>
         </div>
         <?php
@@ -111,7 +116,7 @@ final class RESLVD_Easy_Backup {
     public static function plugin_action_links( $links ) {
         if ( current_user_can( 'manage_options' ) ) {
             if ( self::show_pro_comparison() ) {
-                array_unshift( $links, '<a style="display:inline-flex;align-items:center;max-width:100%;vertical-align:middle;" href="' . esc_url( admin_url( self::ADMIN_PAGE . '#rb-pro' ) ) . '">' . self::pro_badge() . '<strong>' . esc_html__( 'Upgrade to Pro', 'reslvd-easy-backup' ) . '</strong></a>' );
+                array_unshift( $links, '<a style="display:inline-flex;align-items:center;max-width:100%;vertical-align:middle;" href="' . esc_url( admin_url( self::ADMIN_PAGE . '#rb-pro' ) ) . '">' . self::pro_badge() . '<strong>' . esc_html__( 'Compare with Pro', 'reslvd-easy-backup' ) . '</strong></a>' );
             }
             array_unshift( $links, '<a href="' . esc_url( admin_url( self::ADMIN_PAGE ) ) . '">' . esc_html__( 'Open RESLVD Easy Backup', 'reslvd-easy-backup' ) . '</a>' );
         }
@@ -124,7 +129,7 @@ final class RESLVD_Easy_Backup {
             return $links;
         }
         $logo_url = plugins_url( 'assets/reslvd-logo.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' );
-        $links[] = '<a class="reslvd-easy-backup-brand-meta" href="' . esc_url( self::TOUR_URL ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr__( 'Easy Backup 20-second tour (opens in a new tab)', 'reslvd-easy-backup' ) . '">' .
+        $links[] = '<a class="reslvd-easy-backup-brand-meta" href="' . esc_url( self::TOUR_URL ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr__( 'Easy Backup in 20 seconds (opens in a new tab)', 'reslvd-easy-backup' ) . '">' .
             '<img src="' . esc_url( $logo_url ) . '" alt="RESLVD" width="91" height="14" loading="lazy" style="width:91px;height:auto;vertical-align:middle;margin-right:6px;" />' .
             esc_html__( '20-second tour', 'reslvd-easy-backup' ) . '</a>';
         if ( current_user_can( 'manage_options' ) ) {
@@ -150,46 +155,50 @@ final class RESLVD_Easy_Backup {
             'nonce'  => wp_create_nonce( self::NONCE ),
             'active' => (string) get_option( self::ACTIVE, '' ),
             'strings' => array(
-                'backupZip' => __( 'Download backup ZIP', 'reslvd-easy-backup' ),
+                'secure' => __('Use HTTPS and a current browser for direct downloads.', 'reslvd-easy-backup'),
+                'limit' => __('This browser can buffer up to 256 MiB. Use a browser with direct file access for larger backups.', 'reslvd-easy-backup'),
+                'stopped' => __('Export stopped. Check access, available space and the selected files.', 'reslvd-easy-backup'),
+                'finished' => __('ZIP ready. Check the saved file on your computer.', 'reslvd-easy-backup'),
+                'backupZip' => __( 'Download backup', 'reslvd-easy-backup' ),
                 'downloadZip' => __( 'Download ZIP', 'reslvd-easy-backup' ),
-                'readyFallback' => __( 'Your backup is ready. Use Download in the Stored backup section below.', 'reslvd-easy-backup' ),
-                'ready' => __( 'Your backup is ready.', 'reslvd-easy-backup' ),
-                'keepCopy' => __( 'Download your backup ZIP and keep a copy in a safe location.', 'reslvd-easy-backup' ),
-                'failed' => __( 'The request could not be completed.', 'reslvd-easy-backup' ),
-                'empty' => __( 'No backup is available yet.', 'reslvd-easy-backup' ),
+                'readyFallback' => __( 'Your backup is ready. Find the download under “Latest backup”.', 'reslvd-easy-backup' ),
+                'ready' => __( 'Your backup is ready', 'reslvd-easy-backup' ),
+                'keepCopy' => __( 'Keep the ZIP somewhere safe off this server.', 'reslvd-easy-backup' ),
+                'failed' => __( 'Request failed. Reload the page and try again.', 'reslvd-easy-backup' ),
+                'empty' => __( 'Your first backup will appear here when it’s ready.', 'reslvd-easy-backup' ),
                 'deleteBackup' => __( 'Delete', 'reslvd-easy-backup' ),
-                'network' => __( 'The connection was interrupted. You can continue the backup with “Resume”.', 'reslvd-easy-backup' ),
-                'confirmCancel' => __( 'Do you really want to cancel this unfinished backup?', 'reslvd-easy-backup' ),
-                'confirmDelete' => __( 'Do you really want to delete this backup?', 'reslvd-easy-backup' ),
+                'network' => __( 'Couldn’t read the server’s response. Reload the page and select “Resume” if a backup is in progress.', 'reslvd-easy-backup' ),
+                'confirmCancel' => __( 'Cancel this backup? You’ll lose your progress. Your last completed backup will stay on the server.', 'reslvd-easy-backup' ),
+                'confirmDelete' => __( 'Permanently delete this backup from the server? Downloaded copies won’t be affected.', 'reslvd-easy-backup' ),
             ),
         ) );
     }
 
     private static function authorize_ajax() {
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'reslvd-easy-backup' ) ), 403 );
+            wp_send_json_error( array( 'message' => __( 'You don’t have permission to do that.', 'reslvd-easy-backup' ) ), 403 );
         }
         if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
-            wp_send_json_error( array( 'message' => __( 'Your security token is no longer valid. Please reload the page.', 'reslvd-easy-backup' ) ), 403 );
+            wp_send_json_error( array( 'message' => __( 'Security check failed. Reload the page.', 'reslvd-easy-backup' ) ), 403 );
         }
     }
 
     private static function ensure_compatible() {
         if ( is_multisite() ) {
-            throw new RuntimeException( __( 'This version does not support WordPress multisite yet.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Use Easy Backup on a single WordPress site.', 'reslvd-easy-backup' ) );
         }
         if ( PHP_INT_SIZE < 8 ) {
-            throw new RuntimeException( __( 'A 64-bit PHP environment is required for larger backup files.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Backups require 64-bit PHP.', 'reslvd-easy-backup' ) );
         }
         if ( ! function_exists( 'gzencode' ) ) {
-            throw new RuntimeException( __( 'The PHP extension zlib (gzencode) is required for database backups.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Database exports require the PHP zlib extension with gzencode().', 'reslvd-easy-backup' ) );
         }
     }
 
     private static function root() {
         $path = realpath( ABSPATH );
         if ( false === $path || ! is_dir( $path ) ) {
-            throw new RuntimeException( __( 'The WordPress installation path could not be detected.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'WordPress folder not found.', 'reslvd-easy-backup' ) );
         }
         return rtrim( $path, '/\\' );
     }
@@ -212,14 +221,79 @@ final class RESLVD_Easy_Backup {
         return hash( 'sha256', home_url( '/' ) . wp_salt( 'auth' ) );
     }
 
-    private static function default_path() {
+    // Prefer a durable folder belonging to this site. Never move a saved
+    // catalogue or use the public uploads folder as an implicit fallback.
+    private static function storage_candidates() {
         $root = self::root();
-        $docroot = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? realpath( sanitize_text_field( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) ) : false;
-        $parent = dirname( $root );
-        if ( $docroot && self::inside( $parent, $docroot ) ) {
-            $parent = dirname( $docroot );
+        $doc = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? @realpath( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) : false;
+        if ( ! $doc ) {
+            return array();
         }
-        return $parent . DIRECTORY_SEPARATOR . 'easybackup-backups-' . substr( self::owner_token(), 0, 12 );
+        $base = $doc && self::inside( $root, $doc ) ? dirname( $doc ) : dirname( $root );
+        $name = 'easybackup-backups-' . substr( self::owner_token(), 0, 12 );
+        $parents = array( $base, $base . '/private', $base . '/backups' );
+        if ( defined( 'RESLVD_BACKUP_PARENT' ) && is_string( RESLVD_BACKUP_PARENT ) ) {
+            array_unshift( $parents, RESLVD_BACKUP_PARENT );
+        }
+        $home = getenv( 'HOME' );
+        if ( $home && $home !== $base && self::inside( $root, $home ) ) {
+            $parents[] = $home . '/private';
+            $parents[] = $home . '/backups';
+            $parents[] = $home;
+        }
+        $paths = array();
+        foreach ( $parents as $parent ) {
+            if ( ! $parent || $parent === dirname( $parent ) || @is_link( $parent ) ) {
+                continue;
+            }
+            $real = @realpath( $parent );
+            if ( ! $real || ! @is_dir( $real ) || self::inside( $real, $root ) || ( $doc && self::inside( $real, $doc ) ) ) {
+                continue;
+            }
+            $path = $real . DIRECTORY_SEPARATOR . $name;
+            if ( @is_link( $path ) || ! @is_writable( @is_dir( $path ) ? $path : $real ) ) {
+                continue;
+            }
+            $paths[] = $path;
+        }
+        // Resolve the previously used automatic path first when possible.
+        $owned = array();
+        foreach ( $paths as $path ) {
+            $marker = $path . '/.easybackup-owner';
+            if ( ! @is_link( $marker ) && @is_file( $marker ) && trim( (string) @file_get_contents( $marker ) ) === self::owner_token() ) {
+                $owned[] = $path;
+            }
+        }
+        return array_unique( array_merge( $owned, $paths ) );
+    }
+
+    private static function default_path() {
+        $paths = self::storage_candidates();
+        return $paths ? reset( $paths ) : '';
+    }
+
+    private static function automatic_storage() {
+        $last = null;
+        foreach ( self::storage_candidates() as $path ) {
+            try {
+                $path = self::secure_storage( $path, true );
+                $probe = $path . '/.probe-' . bin2hex( random_bytes( 12 ) );
+                $fp = @fopen( $probe, 'xb' );
+                if ( ! $fp ) {
+                    continue;
+                }
+                $ready = @fwrite( $fp, '1' ) === 1 && @fflush( $fp );
+                fclose( $fp );
+                if ( ! @unlink( $probe ) || ! $ready ) {
+                    continue;
+                }
+                self::check_free_space( $path, 0 );
+                return $path;
+            } catch ( Throwable $e ) {
+                $last = $e;
+            }
+        }
+        throw new RuntimeException( __('Save a ZIP to your computer or choose a server folder in settings.', 'reslvd-easy-backup'), 0, $last );
     }
 
     private static function settings() {
@@ -239,7 +313,7 @@ final class RESLVD_Easy_Backup {
             $settings = array();
         }
         $settings = wp_parse_args( $settings, array(
-            'path'   => self::default_path(),
+            'path'   => isset( $settings['path'] ) ? $settings['path'] : self::default_path(),
             'keep'   => 1,
             'scope'  => 'prefix',
             'email'  => get_option( 'admin_email', '' ),
@@ -253,40 +327,53 @@ final class RESLVD_Easy_Backup {
     }
 
     private static function secure_storage( $requested, $create = false ) {
-        $requested = trim( (string) $requested );
+        $requested = rtrim( trim( (string) $requested ), '/\\' );
         if ( '' === $requested || strpos( $requested, '://' ) !== false || strpos( $requested, "\0" ) !== false || ! preg_match( '~^(?:/|[A-Za-z]:[\\\\/])~', $requested ) ) {
-            throw new RuntimeException( __( 'Please enter an absolute local server path.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Enter the full server path to your backup folder.', 'reslvd-easy-backup' ) );
+        }
+        if ( preg_match( '~(?:^|/)[.]{1,2}(?:/|$)~', self::clean_path( $requested ) ) ) {
+            throw new RuntimeException( __( 'Enter the full server path to your backup folder.', 'reslvd-easy-backup' ) );
         }
         if ( is_link( $requested ) ) {
-            throw new RuntimeException( __( 'The backup folder must not be a symbolic link.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Choose a backup folder that isn’t a symbolic link.', 'reslvd-easy-backup' ) );
         }
         $exists = is_dir( $requested );
         if ( ! $exists && file_exists( $requested ) ) {
-            throw new RuntimeException( __( 'The backup path points to a file, not a folder.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'This path points to a file. Enter a folder path.', 'reslvd-easy-backup' ) );
         }
-        $parent = realpath( $exists ? $requested : dirname( $requested ) );
+        $parent = @realpath( $exists ? $requested : dirname( $requested ) );
         if ( false === $parent || ! is_dir( $parent ) ) {
-            throw new RuntimeException( __( 'The backup folder or its parent folder does not exist.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Parent folder not found. Check the path.', 'reslvd-easy-backup' ) );
         }
         $path = $exists ? $parent : $parent . DIRECTORY_SEPARATOR . basename( $requested );
         if ( in_array( basename( $path ), array( '.', '..', '' ), true ) || self::clean_path( $path ) === self::clean_path( dirname( $path ) ) ) {
-            throw new RuntimeException( __( 'Please use a dedicated backup subfolder.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Use a dedicated subfolder for backups.', 'reslvd-easy-backup' ) );
         }
         $root = self::root();
-        $docroot = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? realpath( sanitize_text_field( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) ) : false;
+        $docroot = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? @realpath( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) : false;
+        if ( ! $docroot && PHP_SAPI !== 'cli' ) {
+            throw new RuntimeException( __('Save a ZIP to your computer or choose a server folder in settings.', 'reslvd-easy-backup') );
+        }
         if ( self::inside( $path, $root ) || ( $docroot && self::inside( $path, $docroot ) ) ) {
-            throw new RuntimeException( __( 'Backups must not be stored inside a public WordPress or web directory. Please choose a folder outside the web root.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Choose a folder outside WordPress and the public web root.', 'reslvd-easy-backup' ) );
         }
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir -- Private storage must be created with 0700 before any sensitive bytes are written.
         if ( $create && ! $exists && ! @mkdir( $path, 0700 ) ) {
-            throw new RuntimeException( __( 'The backup folder could not be created. Please choose a writable path.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Couldn’t create the folder. Check write permissions on the parent folder.', 'reslvd-easy-backup' ) );
         }
         if ( ! $create ) {
             return $path;
         }
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Check local direct I/O capability before initiating a streamed backup.
         if ( ! is_dir( $path ) || ! is_writable( $path ) ) {
-            throw new RuntimeException( __( 'The backup folder is not writable.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'PHP can’t write here. Check the folder permissions.', 'reslvd-easy-backup' ) );
+        }
+        // Never chmod a parent of the site, a foreign store or a shared folder.
+        $marker = $path . '/.easybackup-owner';
+        if ( is_link( $marker ) || self::inside( $root, $path ) || ( $docroot && self::inside( $docroot, $path ) )
+            || ( $exists && ( ! is_file( $marker ) || trim( (string) @file_get_contents( $marker ) ) !== self::owner_token() )
+                && array_diff( @scandir( $path ) ?: array( 'unknown' ), array( '.', '..' ) ) ) ) {
+            throw new RuntimeException( __( 'This folder is already in use. Choose an empty subfolder.', 'reslvd-easy-backup' ) );
         }
         if ( DIRECTORY_SEPARATOR !== '\\' ) {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Private backup files require strict POSIX permission checks (0600/0700).
@@ -294,21 +381,21 @@ final class RESLVD_Easy_Backup {
             clearstatcache( true, $path );
             $mode = @fileperms( $path );
             if ( false === $mode || ( $mode & 0077 ) !== 0 ) {
-                throw new RuntimeException( __( 'The backup folder must allow private permissions (0700) on this server. Please choose a dedicated writable folder.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'This folder doesn’t support private permissions (0700). Choose another folder.', 'reslvd-easy-backup' ) );
             }
         }
         $marker = $path . DIRECTORY_SEPARATOR . '.easybackup-owner';
         if ( file_exists( $marker ) ) {
             if ( ! is_file( $marker ) || trim( (string) @file_get_contents( $marker ) ) !== self::owner_token() ) {
-                throw new RuntimeException( __( 'This folder belongs to a different installation or contains an invalid ownership marker. Please choose a different folder.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'This folder belongs to another installation or has an invalid owner marker. Choose another folder.', 'reslvd-easy-backup' ) );
             }
         } else {
             $existing = @scandir( $path );
             if ( false === $existing || count( array_diff( $existing, array( '.', '..' ) ) ) > 0 ) {
-                throw new RuntimeException( __( 'The selected folder is not empty and is not yet managed by this plugin. Please choose a new subfolder.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'This folder is already in use. Choose an empty subfolder.', 'reslvd-easy-backup' ) );
             }
             if ( false === @file_put_contents( $marker, self::owner_token() . "\n", LOCK_EX ) ) {
-                throw new RuntimeException( __( 'The backup folder could not be initialized.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t set up the backup folder. Check its permissions.', 'reslvd-easy-backup' ) );
             }
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Private backup files require strict POSIX permission checks (0600/0700).
             @chmod( $marker, 0600 );
@@ -322,6 +409,14 @@ final class RESLVD_Easy_Backup {
 
     private static function storage() {
         $settings = self::settings();
+        if ( ! isset( get_option( self::SETTINGS, array() )['path'] ) && ! get_option( self::ACTIVE ) ) {
+            $settings['path'] = self::automatic_storage();
+            $settings['automatic'] = true;
+            if ( ! update_option( self::SETTINGS, $settings, false ) && get_option( self::SETTINGS ) !== $settings ) {
+                throw new RuntimeException( __('Save a ZIP to your computer or choose a server folder in settings.', 'reslvd-easy-backup') );
+            }
+            return $settings['path'];
+        }
         return self::secure_storage( $settings['path'], true );
     }
 
@@ -367,23 +462,23 @@ final class RESLVD_Easy_Backup {
         }
         $json = wp_json_encode( $job, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE );
         if ( ! is_string( $json ) ) {
-            throw new RuntimeException( __( 'The backup state could not be encoded.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Couldn’t encode the backup progress.', 'reslvd-easy-backup' ) );
         }
         $temp = $path . '.tmp';
         if ( false === @file_put_contents( $temp, $json, LOCK_EX ) ) {
-            throw new RuntimeException( __( 'The backup state could not be saved.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Couldn’t save progress. Check free space and write permissions.', 'reslvd-easy-backup' ) );
         }
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Private backup files require strict POSIX permission checks (0600/0700).
         @chmod( $temp, 0600 );
         // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Atomic same-filesystem rename commits the verified backup or job state without a partially visible copy.
         if ( ! @rename( $temp, $path ) ) {
-            throw new RuntimeException( __( 'The backup state could not be updated.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Couldn’t update progress. Check write permissions.', 'reslvd-easy-backup' ) );
         }
     }
 
     private static function assert_committed( $storage, $job ) {
         if ( ! isset( $job['committed'] ) || ! is_array( $job['committed'] ) ) {
-            throw new RuntimeException( __( 'The backup state is missing verification data. Please start a new backup.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Verification data is missing. Start a new backup.', 'reslvd-easy-backup' ) );
         }
         foreach ( $job['committed'] as $kind => $expected ) {
             $path = self::job_path( $storage, $job['id'], $kind );
@@ -391,7 +486,7 @@ final class RESLVD_Easy_Backup {
             $actual = is_file( $path ) ? filesize( $path ) : -1;
             if ( $actual !== $expected ) {
                 /* translators: %s: Type of backup file. */
-                throw new RuntimeException( sprintf( __( 'An interrupted write operation was detected (%s). To avoid a corrupted backup, please start again.', 'reslvd-easy-backup' ), esc_html( $kind ) ) );
+                throw new RuntimeException( sprintf( __( 'Write interrupted (%s). Start a new backup.', 'reslvd-easy-backup' ), esc_html( $kind ) ) );
             }
         }
     }
@@ -400,7 +495,7 @@ final class RESLVD_Easy_Backup {
         $raw = @file_get_contents( self::job_path( $storage, $id, 'job' ) );
         $job = false === $raw ? null : json_decode( $raw, true );
         if ( ! is_array( $job ) || ! isset( $job['id'], $job['stage'] ) || $job['id'] !== $id ) {
-            throw new RuntimeException( __( 'The backup state is missing or corrupted.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Saved progress is missing or damaged. Start a new backup.', 'reslvd-easy-backup' ) );
         }
         return $job;
     }
@@ -413,7 +508,7 @@ final class RESLVD_Easy_Backup {
                 // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the streaming file handle and release its operating-system resources.
                 fclose( $handle );
             }
-            throw new RuntimeException( __( 'Another backup request is still being processed. Please try again.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'The server is still processing a backup request. Try again shortly.', 'reslvd-easy-backup' ) );
         }
         return $handle;
     }
@@ -429,7 +524,7 @@ final class RESLVD_Easy_Backup {
     private static function append_jsonl( $path, $item ) {
         $json = wp_json_encode( $item, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE );
         if ( ! is_string( $json ) || false === @file_put_contents( $path, $json . "\n", FILE_APPEND | LOCK_EX ) ) {
-            throw new RuntimeException( __( 'The backup entry list could not be saved.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Couldn’t save the file list. Check free space.', 'reslvd-easy-backup' ) );
         }
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Private backup files require strict POSIX permission checks (0600/0700).
         @chmod( $path, 0600 );
@@ -444,18 +539,18 @@ final class RESLVD_Easy_Backup {
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streamed backup requires a seekable file handle or an OS flock; WP_Filesystem loads whole files.
         $handle = @fopen( $path, 'rb' );
         if ( ! $handle ) {
-            throw new RuntimeException( __( 'The ZIP entry list could not be read.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Can’t read the list of ZIP entries.', 'reslvd-easy-backup' ) );
         }
         try {
             while ( ( $line = fgets( $handle ) ) !== false ) {
                 $entry = json_decode( $line, true );
                 if ( ! is_array( $entry ) ) {
-                    throw new RuntimeException( __( 'The ZIP entry list is corrupted.', 'reslvd-easy-backup' ) );
+                    throw new RuntimeException( __( 'The ZIP entry list is damaged. Start a new backup.', 'reslvd-easy-backup' ) );
                 }
                 yield $entry;
             }
             if ( ! feof( $handle ) ) {
-                throw new RuntimeException( __( 'The ZIP entry list could not be read completely.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t read the entire ZIP entry list. Start a new backup.', 'reslvd-easy-backup' ) );
             }
         } finally {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the streaming file handle and release its operating-system resources.
@@ -466,7 +561,7 @@ final class RESLVD_Easy_Backup {
     private static function check_free_space( $storage, $needed ) {
         $free = @disk_free_space( $storage );
         if ( false !== $free && $free < $needed + 8 * 1024 * 1024 ) {
-            throw new RuntimeException( __( 'There is not enough free disk space for the backup.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Not enough space. Free up space or choose another backup folder.', 'reslvd-easy-backup' ) );
         }
     }
 
@@ -479,9 +574,9 @@ final class RESLVD_Easy_Backup {
             $relative = array_shift( $job['dirs'] );
             $dir = $root . ( '' === $relative ? '' : DIRECTORY_SEPARATOR . str_replace( '/', DIRECTORY_SEPARATOR, $relative ) );
             $items = @scandir( $dir );
-            if ( false === $items ) {
+            if ( is_link( $dir ) || self::clean_path( realpath( $dir ) ) !== self::clean_path( $dir ) || false === $items ) {
                 /* translators: %s: File or directory name. */
-                throw new RuntimeException( sprintf( __( 'Directory is not readable: %s', 'reslvd-easy-backup' ), esc_html( $dir ) ) );
+                throw new RuntimeException( sprintf( __( 'Can’t read folder: %s', 'reslvd-easy-backup' ), esc_html( $dir ) ) );
             }
             foreach ( $items as $item ) {
                 if ( '.' === $item || '..' === $item ) {
@@ -491,11 +586,11 @@ final class RESLVD_Easy_Backup {
                 $absolute = $dir . DIRECTORY_SEPARATOR . $item;
                 if ( is_link( $absolute ) ) {
                     /* translators: %s: File or directory name. */
-                    throw new RuntimeException( sprintf( __( 'A symbolic link was found, so a complete backup cannot be guaranteed: %s', 'reslvd-easy-backup' ), esc_html( $relative_item ) ) );
+                    throw new RuntimeException( sprintf( __( 'Backup stopped. Symbolic link found: %s', 'reslvd-easy-backup' ), esc_html( $relative_item ) ) );
                 }
                 if ( ! preg_match( '//u', $relative_item ) ) {
                     /* translators: %s: File or directory name. */
-                    throw new RuntimeException( sprintf( __( 'Filename is not UTF-8 compatible: %s', 'reslvd-easy-backup' ), esc_html( bin2hex( $relative_item ) ) ) );
+                    throw new RuntimeException( sprintf( __( 'Invalid UTF-8 filename: %s', 'reslvd-easy-backup' ), esc_html( bin2hex( $relative_item ) ) ) );
                 }
                 if ( is_dir( $absolute ) ) {
                     $job['dirs'][] = $relative_item;
@@ -503,12 +598,12 @@ final class RESLVD_Easy_Backup {
                 } elseif ( is_file( $absolute ) ) {
                     if ( ! is_readable( $absolute ) ) {
                         /* translators: %s: File or directory name. */
-                        throw new RuntimeException( sprintf( __( 'File is not readable: %s', 'reslvd-easy-backup' ), esc_html( $relative_item ) ) );
+                        throw new RuntimeException( sprintf( __( 'Can’t read file: %s', 'reslvd-easy-backup' ), esc_html( $relative_item ) ) );
                     }
                     $size = @filesize( $absolute );
                     if ( false === $size ) {
                         /* translators: %s: File or directory name. */
-                        throw new RuntimeException( sprintf( __( 'File size could not be read: %s', 'reslvd-easy-backup' ), esc_html( $relative_item ) ) );
+                        throw new RuntimeException( sprintf( __( 'Unknown file size: %s', 'reslvd-easy-backup' ), esc_html( $relative_item ) ) );
                     }
                     self::append_jsonl( $queue, array( 'type' => 'file', 'path' => $relative_item, 'size' => $size ) );
                     ++$job['total_files'];
@@ -524,9 +619,9 @@ final class RESLVD_Easy_Backup {
         if ( empty( $job['dirs'] ) ) {
             // WordPress allows wp-config.php to sit one level above ABSPATH.
             $outer = dirname( $root ) . DIRECTORY_SEPARATOR . 'wp-config.php';
-            if ( ! is_file( $root . DIRECTORY_SEPARATOR . 'wp-config.php' ) && is_file( $outer ) && ! is_file( dirname( $root ) . DIRECTORY_SEPARATOR . 'wp-settings.php' ) ) {
+            if ( ! is_file( $root . DIRECTORY_SEPARATOR . 'wp-config.php' ) && @is_file( $outer ) && ! is_file( dirname( $root ) . DIRECTORY_SEPARATOR . 'wp-settings.php' ) ) {
                 if ( is_link( $outer ) || ! is_readable( $outer ) ) {
-                    throw new RuntimeException( __( 'The external wp-config.php is not readable or is a symbolic link.', 'reslvd-easy-backup' ) );
+                    throw new RuntimeException( __( 'The external wp-config.php is unreadable or is a symbolic link.', 'reslvd-easy-backup' ) );
                 }
                 self::append_jsonl( $queue, array( 'type' => 'external_config', 'size' => filesize( $outer ) ) );
                 ++$job['total_files'];
@@ -542,23 +637,23 @@ final class RESLVD_Easy_Backup {
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streamed backup requires a seekable file handle or an OS flock; WP_Filesystem loads whole files.
         $handle = @fopen( self::job_path( $storage, $job['id'], 'queue' ), 'rb' );
         if ( ! $handle ) {
-            throw new RuntimeException( __( 'The entry list could not be opened.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Can’t open the file list.', 'reslvd-easy-backup' ) );
         }
         try {
             if ( 0 !== fseek( $handle, $job['queue_position'] ) ) {
-                throw new RuntimeException( __( 'The entry list could not be positioned.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Can’t seek to the saved position in the file list.', 'reslvd-easy-backup' ) );
             }
             $line = fgets( $handle );
             if ( false === $line ) {
                 if ( ! feof( $handle ) ) {
-                    throw new RuntimeException( __( 'The entry list could not be read.', 'reslvd-easy-backup' ) );
+                    throw new RuntimeException( __( 'Can’t read the file list.', 'reslvd-easy-backup' ) );
                 }
                 return null;
             }
             $job['queue_position'] = ftell( $handle );
             $item = json_decode( $line, true );
             if ( ! is_array( $item ) || ! isset( $item['type'] ) ) {
-                throw new RuntimeException( __( 'The entry list is corrupted.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'The file list is damaged. Start a new backup.', 'reslvd-easy-backup' ) );
             }
             return $item;
         } finally {
@@ -575,29 +670,29 @@ final class RESLVD_Easy_Backup {
             : $root . DIRECTORY_SEPARATOR . str_replace( '/', DIRECTORY_SEPARATOR, $current['relative'] );
         if ( is_link( $source ) || ! is_file( $source ) || ! is_readable( $source ) ) {
             /* translators: %s: File or directory name. */
-            throw new RuntimeException( sprintf( __( 'The source file was removed or is no longer readable: %s', 'reslvd-easy-backup' ), esc_html( $source ) ) );
+            throw new RuntimeException( sprintf( __( 'File missing or unreadable: %s', 'reslvd-easy-backup' ), esc_html( $source ) ) );
         }
         $stat = @filesize( $source );
         if ( false === $stat || $stat !== $current['expected_size'] ) {
             /* translators: %s: File or directory name. */
-            throw new RuntimeException( sprintf( __( 'The file size changed during the backup: %s. Please start the backup again.', 'reslvd-easy-backup' ), esc_html( $source ) ) );
+            throw new RuntimeException( sprintf( __( 'The size of “%s” changed. Restart the backup when the file stops changing.', 'reslvd-easy-backup' ), esc_html( $source ) ) );
         }
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streamed backup requires a seekable file handle or an OS flock; WP_Filesystem loads whole files.
         $input = @fopen( $source, 'rb' );
         if ( ! $input ) {
             /* translators: %s: File or directory name. */
-            throw new RuntimeException( sprintf( __( 'The file could not be opened: %s', 'reslvd-easy-backup' ), esc_html( $source ) ) );
+            throw new RuntimeException( sprintf( __( 'Can’t open file: %s', 'reslvd-easy-backup' ), esc_html( $source ) ) );
         }
         try {
             if ( 0 !== fseek( $input, $current['offset'] ) ) {
-                throw new RuntimeException( __( 'The source file could not be positioned.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Can’t seek to the saved position in the source file.', 'reslvd-easy-backup' ) );
             }
             $remaining = $current['expected_size'] - $current['offset'];
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- Read a bounded chunk: WP_Filesystem get_contents loads entire potentially multi-GB backup.
             $data = $remaining > 0 ? fread( $input, min( $chunk_bytes, $remaining ) ) : '';
             if ( false === $data || ( '' === $data && $current['offset'] < $current['expected_size'] ) ) {
                 /* translators: %s: File or directory name. */
-                throw new RuntimeException( sprintf( __( 'The source file could not be read completely: %s', 'reslvd-easy-backup' ), esc_html( $source ) ) );
+                throw new RuntimeException( sprintf( __( 'Couldn’t read the entire file: %s', 'reslvd-easy-backup' ), esc_html( $source ) ) );
             }
         } finally {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the streaming file handle and release its operating-system resources.
@@ -642,7 +737,7 @@ final class RESLVD_Easy_Backup {
                 continue;
             }
             if ( ! in_array( $item['type'], array( 'file', 'external_config' ), true ) ) {
-                throw new RuntimeException( __( 'Unknown entry in the file list.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Unknown file list entry. Start a new backup.', 'reslvd-easy-backup' ) );
             }
             $name = 'external_config' === $item['type'] ? 'external-config/wp-config.php' : 'site/' . $item['path'];
             $job['current'] = array(
@@ -661,28 +756,32 @@ final class RESLVD_Easy_Backup {
     }
 
     private static function db_append( $storage, $job, $text ) {
-        $path = self::job_path( $storage, $job['id'], 'db' );
+        $path = null === $storage ? null : self::job_path( $storage, $job['id'], 'db' );
         $gzip = gzencode( $text, 6, FORCE_GZIP );
         if ( false === $gzip ) {
-            throw new RuntimeException( __( 'The SQL data could not be compressed.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Couldn’t compress the SQL export with gzip.', 'reslvd-easy-backup' ) );
+        }
+        if ( null === $storage ) {
+            self::$portable_sql .= $gzip;
+            return;
         }
         self::check_free_space( $storage, strlen( $gzip ) );
-        if ( false === @file_put_contents( $path, $gzip, FILE_APPEND | LOCK_EX ) ) {
-            throw new RuntimeException( __( 'The database backup could not be written.', 'reslvd-easy-backup' ) );
+        if ( strlen( $gzip ) !== @file_put_contents( $path, $gzip, FILE_APPEND | LOCK_EX ) ) {
+            throw new RuntimeException( __( 'Couldn’t save the SQL export. Check free space and write permissions.', 'reslvd-easy-backup' ) );
         }
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Private backup files require strict POSIX permission checks (0600/0700).
         @chmod( $path, 0600 );
     }
 
-    private static function database_init( $storage, &$job ) {
+    private static function database_init( $storage, &$job, $scope = null ) {
         global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A backup must export live schema/rows; SHOW is read-only and caching could produce an inconsistent dump.
         $tables = $wpdb->get_results( 'SHOW FULL TABLES', ARRAY_N );
         if ( ! is_array( $tables ) || $wpdb->last_error ) {
             /* translators: %s: Database error. */
-            throw new RuntimeException( sprintf( __( 'The database tables could not be read: %s', 'reslvd-easy-backup' ), esc_html( $wpdb->last_error ) ) );
+            throw new RuntimeException( sprintf( __( 'Can’t list database tables: %s', 'reslvd-easy-backup' ), esc_html( $wpdb->last_error ) ) );
         }
-        $scope = self::settings()['scope'];
+        $scope = $scope ?? self::settings()['scope'];
         $result = array();
         $views = array();
         foreach ( $tables as $table ) {
@@ -698,10 +797,10 @@ final class RESLVD_Easy_Backup {
         }
         if ( $views ) {
             /* translators: %s: Database view names. */
-            throw new RuntimeException( sprintf( __( 'The database contains views that this version cannot export yet: %s', 'reslvd-easy-backup' ), esc_html( implode( ", ", array_slice( $views, 0, 4 ) ) ) ) );
+            throw new RuntimeException( sprintf( __( 'These database views can’t be exported: %s', 'reslvd-easy-backup' ), esc_html( implode( ", ", array_slice( $views, 0, 4 ) ) ) ) );
         }
         if ( ! $result ) {
-            throw new RuntimeException( __( 'No database tables were found for the selected table prefix.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'No tables match this prefix. Check your table selection.', 'reslvd-easy-backup' ) );
         }
         sort( $result, SORT_STRING );
         $job['tables'] = $result;
@@ -718,7 +817,7 @@ final class RESLVD_Easy_Backup {
         global $wpdb;
         $start = microtime( true );
         $loops = 0;
-        while ( $job['table_index'] < count( $job['tables'] ) && $loops < 5 && microtime( true ) - $start < 2.2 ) {
+        while ( $job['table_index'] < count( $job['tables'] ) && $loops < 5 && microtime( true ) - $start < 2.2 && ( null !== $storage || strlen( self::$portable_sql ) < 1048576 ) ) {
             $table = $job['tables'][$job['table_index']];
             $quoted = self::table_identifier( $table );
             if ( 0 === $job['row_offset'] ) {
@@ -726,19 +825,19 @@ final class RESLVD_Easy_Backup {
                 $create = $wpdb->get_row( $wpdb->prepare( 'SHOW CREATE TABLE %i', $table ), ARRAY_A );
                 if ( ! is_array( $create ) || $wpdb->last_error || ! isset( $create['Create Table'] ) ) {
                     /* translators: 1: Table name, 2: Database error. */
-                    throw new RuntimeException( sprintf( __( 'The CREATE TABLE statement for %1$s could not be read: %2$s', 'reslvd-easy-backup' ), esc_html( $table ), esc_html( $wpdb->last_error ) ) );
+                    throw new RuntimeException( sprintf( __( 'Can’t read CREATE TABLE for “%1$s”: %2$s', 'reslvd-easy-backup' ), esc_html( $table ), esc_html( $wpdb->last_error ) ) );
                 }
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A backup must export live schema/rows; SHOW is read-only and caching could produce an inconsistent dump.
                 $columns = $wpdb->get_results( $wpdb->prepare( 'SHOW FULL COLUMNS FROM %i', $table ), ARRAY_A );
                 if ( ! is_array( $columns ) || ! $columns || $wpdb->last_error ) {
                     /* translators: 1: Table name, 2: Database error. */
-                    throw new RuntimeException( sprintf( __( 'Column types for %1$s could not be read: %2$s', 'reslvd-easy-backup' ), esc_html( $table ), esc_html( $wpdb->last_error ) ) );
+                    throw new RuntimeException( sprintf( __( 'Can’t read column types for “%1$s”: %2$s', 'reslvd-easy-backup' ), esc_html( $table ), esc_html( $wpdb->last_error ) ) );
                 }
                 $job['columns'] = array();
                 foreach ( $columns as $column ) {
                     if ( ! isset( $column['Field'], $column['Type'] ) ) {
                         /* translators: %s: Table name. */
-                        throw new RuntimeException( sprintf( __( 'Invalid column metadata in table %s', 'reslvd-easy-backup' ), esc_html( $table ) ) );
+                        throw new RuntimeException( sprintf( __( 'Invalid column details in table “%s”.', 'reslvd-easy-backup' ), esc_html( $table ) ) );
                     }
                     // DEFAULT_GENERATED marks a writable column with an expression default;
                     // its stored value must be exported rather than regenerated on restore.
@@ -749,7 +848,7 @@ final class RESLVD_Easy_Backup {
                 }
                 if ( ! $job['columns'] ) {
                     /* translators: %s: Table name. */
-                    throw new RuntimeException( sprintf( __( 'No regular columns were found in table %s', 'reslvd-easy-backup' ), esc_html( $table ) ) );
+                    throw new RuntimeException( sprintf( __( 'No exportable columns in table “%s”.', 'reslvd-easy-backup' ), esc_html( $table ) ) );
                 }
                 self::db_append( $storage, $job, "\n-- Table: " . $table . "\nDROP TABLE IF EXISTS " . $quoted . ";\n" . $create['Create Table'] . ";\n" );
                 // Mark schema as exported, including for tables without rows.
@@ -767,7 +866,7 @@ final class RESLVD_Easy_Backup {
             }
             if ( ! is_array( $rows ) || $wpdb->last_error ) {
                 /* translators: 1: Table name, 2: Database error. */
-                throw new RuntimeException( sprintf( __( 'Table rows from %1$s could not be read: %2$s', 'reslvd-easy-backup' ), esc_html( $table ), esc_html( $wpdb->last_error ) ) );
+                throw new RuntimeException( sprintf( __( 'Can’t read rows from table “%1$s”: %2$s', 'reslvd-easy-backup' ), esc_html( $table ), esc_html( $wpdb->last_error ) ) );
             }
             if ( $rows ) {
                 $sql = '';
@@ -811,7 +910,7 @@ final class RESLVD_Easy_Backup {
         $db = self::job_path( $storage, $job['id'], 'db' );
         $size = @filesize( $db );
         if ( ! is_file( $db ) || false === $size || $size <= 0 ) {
-            throw new RuntimeException( __( 'The compressed database export is missing or empty.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'The compressed SQL export is missing or empty. Start a new backup.', 'reslvd-easy-backup' ) );
         }
         $job['current'] = array(
             'kind' => 'db', 'offset' => 0, 'expected_size' => $size,
@@ -824,16 +923,16 @@ final class RESLVD_Easy_Backup {
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streamed backup requires a seekable file handle or an OS flock; WP_Filesystem loads whole files.
         $input = @fopen( self::job_path( $storage, $job['id'], 'db' ), 'rb' );
         if ( ! $input ) {
-            throw new RuntimeException( __( 'The database export could not be read for the ZIP archive.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Can’t read the SQL export for the ZIP archive.', 'reslvd-easy-backup' ) );
         }
         try {
             if ( 0 !== fseek( $input, $job['current']['offset'] ) ) {
-                throw new RuntimeException( __( 'The database export could not be positioned.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Can’t seek to the saved position in the SQL export.', 'reslvd-easy-backup' ) );
             }
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- Read a bounded chunk: WP_Filesystem get_contents loads entire potentially multi-GB backup.
             $data = fread( $input, min( 12 * 1024 * 1024, $job['current']['expected_size'] - $job['current']['offset'] ) );
             if ( false === $data || ( '' === $data && $job['current']['offset'] < $job['current']['expected_size'] ) ) {
-                throw new RuntimeException( __( 'The database export could not be read completely.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t read the entire SQL export. Start a new backup.', 'reslvd-easy-backup' ) );
             }
         } finally {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the streaming file handle and release its operating-system resources.
@@ -858,7 +957,7 @@ final class RESLVD_Easy_Backup {
      */
     private static function send_email( $recipient, $subject, $body ) {
         if ( ! is_email( $recipient ) ) {
-            return array( 'state' => 'failed', 'message' => __( 'No valid email recipient is configured. Open Settings to add an address.', 'reslvd-easy-backup' ) );
+            return array( 'state' => 'failed', 'message' => __( 'Enter a valid email address in Settings.', 'reslvd-easy-backup' ) );
         }
 
         $error_message = '';
@@ -882,33 +981,33 @@ final class RESLVD_Easy_Backup {
             return array(
                 'state'   => 'failed',
                 /* translators: 1: Recipient email address, 2: Optional mail server error. */
-                'message' => sprintf( __( 'WordPress could not send the email to %1$s.%2$s Check your WordPress mail or SMTP configuration.', 'reslvd-easy-backup' ), $recipient, $reason ),
+                'message' => sprintf( __( 'Couldn’t send email to %1$s.%2$s Check your email or SMTP settings.', 'reslvd-easy-backup' ), $recipient, $reason ),
             );
         }
         return array(
             'state'   => 'accepted',
             /* translators: %s: Recipient email address. */
-            'message' => sprintf( __( 'WordPress accepted the email for sending to %s. Inbox delivery is not guaranteed; check your spam folder if needed.', 'reslvd-easy-backup' ), $recipient ),
+            'message' => sprintf( __( 'WordPress accepted the email for delivery to %s. Check your inbox and spam folder.', 'reslvd-easy-backup' ), $recipient ),
         );
     }
 
     private static function notify_backup( $event, $details ) {
         $settings = self::settings();
         if ( empty( $settings['notify'] ) ) {
-            return array( 'state' => 'disabled', 'message' => __( 'Email notifications are turned off in Settings.', 'reslvd-easy-backup' ) );
+            return array( 'state' => 'disabled', 'message' => __( 'Email notifications are off.', 'reslvd-easy-backup' ) );
         }
         $recipient = $settings['email'];
         $host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
         $subject = 'success' === $event
             /* translators: %s: Website host. */
-            ? sprintf( __( '[RESLVD Easy Backup] Backup completed - %s', 'reslvd-easy-backup' ), $host )
+            ? sprintf( __( '[RESLVD Easy Backup] Backup ready for %s', 'reslvd-easy-backup' ), $host )
             /* translators: %s: Website host. */
-            : sprintf( __( '[RESLVD Easy Backup] Backup failed - %s', 'reslvd-easy-backup' ), $host );
+            : sprintf( __( '[RESLVD Easy Backup] Backup failed for %s', 'reslvd-easy-backup' ), $host );
         $body = 'success' === $event
             /* translators: %s: Site URL. */
-            ? sprintf( __( "Your manual backup has completed successfully.\n\nSite: %s\n\nOpen Easy Backup in the WordPress admin sidebar to download the ZIP.\n\nOnly one completed backup is kept on the server. Download and store a copy elsewhere.", 'reslvd-easy-backup' ), home_url( '/' ) )
+            ? sprintf( __( "Your backup for %s is ready.\n\nOpen Easy Backup in WordPress. Under “Latest backup”, click “Download ZIP”.\n\nYour next completed backup will replace this file. Keep a copy off the server.", 'reslvd-easy-backup' ), home_url( '/' ) )
             /* translators: 1: Site URL, 2: Error details. */
-            : sprintf( __( "Your manual backup could not be completed.\n\nSite: %1\$s\n\nDetails: %2\$s\n\nOpen Easy Backup in the WordPress admin sidebar for more information.", 'reslvd-easy-backup' ), home_url( '/' ), $details );
+            : sprintf( __( "The backup for %1\$s failed.\n\n%2\$s\n\nFix the issue, then try again in Easy Backup.", 'reslvd-easy-backup' ), home_url( '/' ), $details );
         return self::send_email( $recipient, $subject, $body );
     }
 
@@ -925,9 +1024,9 @@ final class RESLVD_Easy_Backup {
         $result = self::send_email(
             $recipient,
             /* translators: %s: Website host. */
-            sprintf( __( '[RESLVD Easy Backup] Test email - %s', 'reslvd-easy-backup' ), wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ),
+            sprintf( __( '[RESLVD Easy Backup] Test email from %s', 'reslvd-easy-backup' ), wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ),
             /* translators: %s: Site URL. */
-            sprintf( __( "This is a test message from RESLVD Easy Backup.\n\nSite: %s\n\nIf you received this email, your WordPress mail configuration can deliver mail to this address.", 'reslvd-easy-backup' ), home_url( '/' ) )
+            sprintf( __( 'This test email from RESLVD Easy Backup confirms that %s can send email to this address.', 'reslvd-easy-backup' ), home_url( '/' ) )
         );
         if ( 'failed' === $result['state'] ) {
             wp_send_json_error( array( 'message' => $result['message'] ), 500 );
@@ -954,10 +1053,10 @@ final class RESLVD_Easy_Backup {
             'external_wp_config' => $job['external_config'],
             'structure' => array(
                 'site/'            => __( 'WordPress files', 'reslvd-easy-backup' ),
-                'database.sql.gz'  => __( 'SQL dump in gzip format (possibly multiple gzip members)', 'reslvd-easy-backup' ),
+                'database.sql.gz'  => __( 'Gzip-compressed SQL export, possibly in multiple streams', 'reslvd-easy-backup' ),
                 'external-config/' => __( 'External wp-config.php, if present', 'reslvd-easy-backup' ),
             ),
-            'limits' => __( 'This backup is not a verified restore test. Data may change while the backup is running.', 'reslvd-easy-backup' ),
+            'limits' => __( 'Test on a separate installation first.', 'reslvd-easy-backup' ),
         );
         $json = wp_json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE );
         $entry = RESLVD_Easy_Backup_Zip::add_text( $archive, 'manifest.json', $json . "\n" );
@@ -966,7 +1065,7 @@ final class RESLVD_Easy_Backup {
         RESLVD_Easy_Backup_Zip::finish( $archive, self::entries_iterator( self::job_path( $storage, $job['id'], 'entries' ) ), $job['entries_count'] );
         clearstatcache( true, $archive );
         if ( ! is_file( $archive ) || filesize( $archive ) <= 0 ) {
-            throw new RuntimeException( __( 'The completed ZIP archive is empty.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'The ZIP is empty. Start a new backup.', 'reslvd-easy-backup' ) );
         }
         $meta = array(
             'id' => $job['id'], 'timestamp' => time(), 'size' => filesize( $archive ),
@@ -975,7 +1074,7 @@ final class RESLVD_Easy_Backup {
         );
         $meta_path = self::job_path( $storage, $job['id'], 'meta' );
         if ( false === @file_put_contents( $meta_path, wp_json_encode( $meta ), LOCK_EX ) ) {
-            throw new RuntimeException( __( 'The backup metadata could not be saved.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Couldn’t save backup details. Check write permissions.', 'reslvd-easy-backup' ) );
         }
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Private backup files require strict POSIX permission checks (0600/0700).
         @chmod( $meta_path, 0600 );
@@ -983,7 +1082,7 @@ final class RESLVD_Easy_Backup {
         if ( ! @rename( $archive, self::job_path( $storage, $job['id'], 'backup' ) ) ) {
             // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Remove only validated files in the private, owner-verified backup directory.
             @unlink( $meta_path );
-            throw new RuntimeException( __( 'The completed backup could not be published.', 'reslvd-easy-backup' ) );
+            throw new RuntimeException( __( 'Can’t make the backup available for download. Check write permissions.', 'reslvd-easy-backup' ) );
         }
         $job['stage'] = 'done';
         self::cleanup_job( $storage, $job['id'], false );
@@ -1035,6 +1134,22 @@ final class RESLVD_Easy_Backup {
         }
     }
 
+    public static function latest_for_pro( $source ) {
+        if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'manage_options' ) || get_option( self::ACTIVE ) ) {
+            return null;
+        }
+        try {
+            $settings = self::settings();
+            if ( ! @is_dir( $settings['path'] ) || ! @is_file( $settings['path'] . '/.easybackup-owner' ) ) {
+                return null;
+            }
+            $files = self::completed_files( self::storage() );
+            return $files ? reset( $files ) : null;
+        } catch ( Throwable $e ) {
+            return null;
+        }
+    }
+
     private static function history_counts( $meta ) {
         $counts = '';
         if ( isset( $meta['files'] ) ) {
@@ -1076,29 +1191,29 @@ final class RESLVD_Easy_Backup {
         if ( 'scan' === $stage ) {
             $percent = 2;
             /* translators: %d: Number of files found. */
-            $message = sprintf( __( 'Scanning files (%d found).', 'reslvd-easy-backup' ), $job['total_files'] );
+            $message = sprintf( __( 'Scanning files. Found %d.', 'reslvd-easy-backup' ), $job['total_files'] );
         } elseif ( 'files' === $stage ) {
             $percent = 10 + (int) ( 65 * $job['bytes_done'] / max( 1, $job['total_bytes'] ) );
             /* translators: 1: Files backed up, 2: Total number of files. */
-            $message = sprintf( __( 'files: %1$d / %2$d', 'reslvd-easy-backup' ), $job['files_done'], $job['total_files'] );
+            $message = sprintf( __( 'Files backed up: %1$d of %2$d', 'reslvd-easy-backup' ), $job['files_done'], $job['total_files'] );
         } elseif ( 'db_init' === $stage ) {
             $percent = 76;
             $message = __( 'Preparing the database export.', 'reslvd-easy-backup' );
         } elseif ( 'database' === $stage ) {
             $percent = 77 + (int) ( 17 * $job['table_index'] / max( 1, count( $job['tables'] ) ) );
             /* translators: 1: Completed tables, 2: Total number of tables. */
-            $message = sprintf( __( 'Database: %1$d / %2$d tables', 'reslvd-easy-backup' ), $job['table_index'], count( $job['tables'] ) );
+            $message = sprintf( __( 'Tables exported: %1$d of %2$d', 'reslvd-easy-backup' ), $job['table_index'], count( $job['tables'] ) );
         } elseif ( 'pack' === $stage || 'pack_db' === $stage || 'finish' === $stage ) {
             $percent = 96;
             $message = 'pack' === $stage || ( 'pack_db' === $stage && empty( $job['current']['offset'] ) )
-                ? __( 'Finalizing the archive.', 'reslvd-easy-backup' )
-                : __( 'Adding the database export to the ZIP archive.', 'reslvd-easy-backup' );
+                ? __( 'Finishing the ZIP archive.', 'reslvd-easy-backup' )
+                : __( 'Adding the SQL export to the ZIP.', 'reslvd-easy-backup' );
         } elseif ( 'done' === $stage ) {
             $percent = 100;
-            $message = __( 'Backup completed successfully.', 'reslvd-easy-backup' );
+            $message = __( 'Backup complete.', 'reslvd-easy-backup' );
         } else {
             $percent = 0;
-            $message = isset( $job['error'] ) ? $job['error'] : __( 'Unknown status.', 'reslvd-easy-backup' );
+            $message = isset( $job['error'] ) ? $job['error'] : __( 'Backup status unknown.', 'reslvd-easy-backup' );
         }
         return array( 'stage' => $stage, 'percent' => min( 100, $percent ), 'message' => $message, 'id' => $job['id'] );
     }
@@ -1113,7 +1228,7 @@ final class RESLVD_Easy_Backup {
         check_ajax_referer( self::NONCE, 'nonce' );
         try {
             if ( get_option( self::ACTIVE, '' ) ) {
-                throw new RuntimeException( __( 'Settings cannot be changed while a backup is running.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'You can change settings once the backup ends.', 'reslvd-easy-backup' ) );
             }
             $path = isset( $_POST['path'] ) && is_string( $_POST['path'] ) ? sanitize_text_field( wp_unslash( $_POST['path'] ) ) : '';
             $keep = 1;
@@ -1121,16 +1236,30 @@ final class RESLVD_Easy_Backup {
             $email = isset( $_POST['email'] ) && is_string( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
             $notify = isset( $_POST['notify'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['notify'] ) );
             if ( 1 !== $keep ) {
-                throw new RuntimeException( __( 'Only one backup is kept in this version.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'This version keeps one completed backup.', 'reslvd-easy-backup' ) );
             }
             if ( ! in_array( $scope, array( 'prefix', 'all' ), true ) ) {
-                throw new RuntimeException( __( 'Invalid table selection.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Invalid selection. Check Database tables in Settings.', 'reslvd-easy-backup' ) );
             }
             if ( $notify && ! is_email( $email ) ) {
-                throw new RuntimeException( __( 'Please enter a valid email address.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Enter a valid email address.', 'reslvd-easy-backup' ) );
             }
-            $path = self::secure_storage( $path, true );
-            update_option( self::SETTINGS, array( 'path' => $path, 'keep' => 1, 'scope' => $scope, 'email' => $email, 'notify' => $notify ), false );
+            $auto = isset( $_POST['automatic'] ) && '1' === $_POST['automatic'];
+            $saved = self::settings();
+            if ( $auto && ! isset( get_option( self::SETTINGS, array() )['path'] ) ) {
+                try {
+                    $path = self::automatic_storage();
+                } catch ( RuntimeException $e ) {
+                    // Direct export needs only the table selection. Never lose a saved path.
+                    update_option( self::SETTINGS, array( 'automatic' => true, 'keep' => 1, 'scope' => $scope, 'email' => $email, 'notify' => $notify ), false );
+                    wp_send_json_success( array( 'message' => $e->getMessage(), 'path' => '', 'history' => array() ) );
+                }
+            } elseif ( $auto && empty( $saved['automatic'] ) ) {
+                $path = self::automatic_storage();
+            } else {
+                $path = self::secure_storage( $auto ? $saved['path'] : $path, true );
+            }
+            update_option( self::SETTINGS, array( 'automatic' => $auto, 'path' => $path, 'keep' => 1, 'scope' => $scope, 'email' => $email, 'notify' => $notify ), false );
             wp_send_json_success( array( 'message' => __( 'Settings saved.', 'reslvd-easy-backup' ), 'path' => $path, 'history' => self::history( $path ) ) );
         } catch ( Throwable $e ) {
             self::respond_error( $e );
@@ -1145,7 +1274,7 @@ final class RESLVD_Easy_Backup {
             $storage = self::storage();
             $lock = self::lock( $storage );
             if ( get_option( self::ACTIVE, '' ) ) {
-                throw new RuntimeException( __( 'A backup is already running. Please resume or cancel it first.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'A backup is in progress. Resume or cancel it first.', 'reslvd-easy-backup' ) );
             }
             $id = gmdate( 'Ymd-His' ) . '-' . bin2hex( random_bytes( 6 ) );
             $job = array(
@@ -1158,7 +1287,7 @@ final class RESLVD_Easy_Backup {
             foreach ( array( 'queue', 'entries', 'partial' ) as $kind ) {
                 $path = self::job_path( $storage, $id, $kind );
                 if ( false === @file_put_contents( $path, '' ) ) {
-                    throw new RuntimeException( __( 'Temporary backup files could not be created.', 'reslvd-easy-backup' ) );
+                    throw new RuntimeException( __( 'Couldn’t create temporary files. Check free space and write permissions.', 'reslvd-easy-backup' ) );
                 }
                 // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Private backup files require strict POSIX permission checks (0600/0700).
                 @chmod( $path, 0600 );
@@ -1183,7 +1312,7 @@ final class RESLVD_Easy_Backup {
             $lock = self::lock( $storage );
             $id = (string) get_option( self::ACTIVE, '' );
             if ( ! $id ) {
-                throw new RuntimeException( __( 'There is no active backup.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'No backup in progress.', 'reslvd-easy-backup' ) );
             }
             $job = self::read_job( $storage, $id );
             self::assert_committed( $storage, $job );
@@ -1205,12 +1334,12 @@ final class RESLVD_Easy_Backup {
             } elseif ( 'finish' === $job['stage'] ) {
                 self::finalize( $storage, $job );
             } else {
-                throw new RuntimeException( __( 'The backup is in an invalid state.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Can’t resume. Start a new backup.', 'reslvd-easy-backup' ) );
             }
             $response = array( 'status' => self::status( $job ) );
             if ( 'done' === $job['stage'] ) {
                 $response['history'] = self::history( $storage );
-                $response['notification'] = isset( $job['notification'] ) ? $job['notification'] : array( 'state' => 'unknown', 'message' => __( 'Email status could not be confirmed.', 'reslvd-easy-backup' ) );
+                $response['notification'] = isset( $job['notification'] ) ? $job['notification'] : array( 'state' => 'unknown', 'message' => __( 'Email status unknown. Check your inbox.', 'reslvd-easy-backup' ) );
             } else {
                 self::save_job( $storage, $job );
             }
@@ -1244,7 +1373,7 @@ final class RESLVD_Easy_Backup {
                 self::cleanup_job( $storage, $id );
                 delete_option( self::ACTIVE );
             }
-            wp_send_json_success( array( 'message' => __( 'The unfinished backup was removed.', 'reslvd-easy-backup' ) ) );
+            wp_send_json_success( array( 'message' => __( 'Backup canceled. Temporary files removed.', 'reslvd-easy-backup' ) ) );
         } catch ( Throwable $e ) {
             self::respond_error( $e );
         } finally {
@@ -1264,11 +1393,11 @@ final class RESLVD_Easy_Backup {
             $path = self::existing_backup_path( $storage, $id );
             // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Remove only validated files in the private, owner-verified backup directory.
             if ( ! is_file( $path ) || is_link( $path ) || ! @unlink( $path ) ) {
-                throw new RuntimeException( __( 'The backup could not be deleted.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'Couldn’t delete the backup. Check write permissions on the backup folder.', 'reslvd-easy-backup' ) );
             }
             // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Remove only validated files in the private, owner-verified backup directory.
             @unlink( substr( $path, 0, -4 ) . '.json' );
-            wp_send_json_success( array( 'message' => __( 'The backup was deleted.', 'reslvd-easy-backup' ), 'history' => self::history( $storage ) ) );
+            wp_send_json_success( array( 'message' => __( 'Backup deleted from the server.', 'reslvd-easy-backup' ), 'history' => self::history( $storage ) ) );
         } catch ( Throwable $e ) {
             self::respond_error( $e );
         } finally {
@@ -1290,23 +1419,23 @@ final class RESLVD_Easy_Backup {
 
     public static function download() {
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You do not have permission to do this.', 'reslvd-easy-backup' ), '', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'You don’t have permission to do that.', 'reslvd-easy-backup' ), '', array( 'response' => 403 ) );
         }
         // The backup and download use exactly the same nonce action and login session.
         // Sending a POST form avoids HTML-entity corruption (&amp;) in long GET links.
         if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '' ) ) {
-            wp_die( esc_html__( 'Please use the Download ZIP button in RESLVD Easy Backup.', 'reslvd-easy-backup' ), '', array( 'response' => 405 ) );
+            wp_die( esc_html__( 'Click “Download ZIP” in RESLVD Easy Backup.', 'reslvd-easy-backup' ), '', array( 'response' => 405 ) );
         }
         $nonce = isset( $_POST['nonce'] ) && is_string( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
         if ( ! wp_verify_nonce( $nonce, self::NONCE ) ) {
-            wp_die( esc_html__( 'Your session has expired. Reload RESLVD Easy Backup and try downloading again.', 'reslvd-easy-backup' ), '', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'Session expired. Reopen RESLVD Easy Backup and try downloading again.', 'reslvd-easy-backup' ), '', array( 'response' => 403 ) );
         }
         $id = isset( $_POST['id'] ) && is_string( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
         try {
             $storage = self::storage();
             $path = self::existing_backup_path( $storage, $id );
             if ( ! is_file( $path ) || is_link( $path ) || ! is_readable( $path ) ) {
-                throw new RuntimeException( __( 'The backup file could not be found.', 'reslvd-easy-backup' ) );
+                throw new RuntimeException( __( 'ZIP missing or unreadable. Reload the page.', 'reslvd-easy-backup' ) );
             }
             while ( ob_get_level() ) {
                 ob_end_clean();
@@ -1393,10 +1522,10 @@ final class RESLVD_Easy_Backup {
             </svg>
             <div class="rb-review-copy">
                 <h2 id="rb-review-title"><?php esc_html_e( 'How’s Easy Backup working for you?', 'reslvd-easy-backup' ); ?></h2>
-                <p><?php esc_html_e( 'We’d love to hear from you on WordPress.org. Even a few words help us improve. Thank you!', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
+                <p><?php esc_html_e( 'What works well? Let me know on WordPress.org.', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
             </div>
             <a class="rb-review-link" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/' ); ?>" target="_blank" rel="noopener noreferrer">
-                <?php esc_html_e( 'Write a review', 'reslvd-easy-backup' ); ?>
+                <?php esc_html_e( 'Leave a review', 'reslvd-easy-backup' ); ?>
                 <span class="screen-reader-text"><?php esc_html_e( 'on WordPress.org (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
                 <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
             </a>
@@ -1417,7 +1546,7 @@ final class RESLVD_Easy_Backup {
                 </picture>
                 <div>
                     <h2 id="rb-coffee-title"><?php esc_html_e( 'Buy me a coffee, or two!', 'reslvd-easy-backup' ); ?></h2>
-                    <p><?php esc_html_e( 'Your support helps me improve Easy Backup.', 'reslvd-easy-backup' ); ?><br>
+                    <p><?php esc_html_e( 'Your donation helps me improve Easy Backup.', 'reslvd-easy-backup' ); ?><br>
                         <?php esc_html_e( 'Thank you very much', 'reslvd-easy-backup' ); ?>&nbsp;<svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
                 </div>
                 <a class="rb-donate" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer">
@@ -1444,6 +1573,7 @@ final class RESLVD_Easy_Backup {
         try {
             self::ensure_compatible();
             $storage = self::storage();
+            $settings = self::settings();
             $history = self::history( $storage );
         } catch ( Throwable $e ) {
             $error = $e->getMessage();
@@ -1485,11 +1615,11 @@ final class RESLVD_Easy_Backup {
                                     <?php esc_html_e( '20-second tour', 'reslvd-easy-backup' ); ?>
                                     <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
                                 </a>
-                                <button type="button" hidden data-url="<?php echo esc_url( self::PRODUCT_URL ); ?>" data-copied="<?php esc_attr_e( 'Link copied', 'reslvd-easy-backup' ); ?>" aria-label="<?php esc_attr_e( 'Copy plugin link', 'reslvd-easy-backup' ); ?>" title="<?php esc_attr_e( 'Copy plugin link', 'reslvd-easy-backup' ); ?>">
+                                <button type="button" hidden data-url="<?php echo esc_url( self::PRODUCT_URL ); ?>" data-copied="<?php esc_attr_e( 'Link copied', 'reslvd-easy-backup' ); ?>" aria-label="<?php esc_attr_e( 'Copy the link to the product page', 'reslvd-easy-backup' ); ?>" title="<?php esc_attr_e( 'Copy the link to the product page', 'reslvd-easy-backup' ); ?>">
                                     <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                         <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                                     </svg>
-                                    <span><?php esc_html_e( 'Copy link', 'reslvd-easy-backup' ); ?></span>
+                                    <span><?php esc_html_e( 'Copy product link', 'reslvd-easy-backup' ); ?></span>
                                 </button>
                                 <span role="status"></span>
                             </div>
@@ -1502,24 +1632,24 @@ final class RESLVD_Easy_Backup {
 
                 <div id="rb-notice" class="rb-notice" role="status" aria-live="polite" hidden></div>
                 <?php if ( $error ) : ?>
-                    <div class="notice notice-warning inline"><p><?php echo esc_html( $error ); ?></p></div>
+                    <div class="notice notice-info inline" id="reb-storage-help"><p><?php echo esc_html( $error ); ?></p></div>
                 <?php endif; ?>
 
-                <?php self::review_invitation(); ?>
+
 
                 <div class="rb-card rb-primary" id="rb-backups" tabindex="-1">
                     <div class="rb-card-top">
                         <div>
-                            <h2><?php esc_html_e( 'Create a new backup', 'reslvd-easy-backup' ); ?></h2>
-                            <p>
+                            <h2><?php esc_html_e( 'Back up your site', 'reslvd-easy-backup' ); ?></h2>
+                            <p id="rb-scope-summary">
                                 <?php
-                                if ( 'prefix' === $settings['scope'] ) {
-                                    /* translators: %s: Database table prefix. */
-                                    echo esc_html( sprintf( __( 'Complete WordPress files and database tables with prefix %s.', 'reslvd-easy-backup' ), $wpdb->prefix ) );
-                                } else {
-                                    esc_html_e( 'Complete WordPress files and all database tables.', 'reslvd-easy-backup' );
-                                }
+                                $prefix_only = 'prefix' === $settings['scope'];
+                                /* translators: %s: Database table prefix. */
+                                $prefix_description = sprintf( __( 'WordPress files and tables with the prefix “%s”.', 'reslvd-easy-backup' ), $wpdb->prefix );
+                                $all_description    = __( 'WordPress files and all tables in this database, including those used by other apps.', 'reslvd-easy-backup' );
                                 ?>
+                                <span data-scope="prefix" <?php echo $prefix_only ? '' : 'hidden'; ?>><?php echo esc_html( $prefix_description ); ?></span>
+                                <span data-scope="all" <?php echo $prefix_only ? 'hidden' : ''; ?>><?php echo esc_html( $all_description ); ?></span>
                             </p>
                         </div>
                         <span class="rb-card-icon" aria-hidden="true">
@@ -1529,26 +1659,35 @@ final class RESLVD_Easy_Backup {
 
                     <div class="rb-progress" id="rb-progress" <?php echo get_option( self::ACTIVE, '' ) ? '' : 'hidden'; ?>>
                         <div class="rb-progress-track"><div id="rb-progress-fill"></div></div>
-                        <div class="rb-progress-text"><span id="rb-progress-message"><?php esc_html_e( 'An existing backup can be resumed.', 'reslvd-easy-backup' ); ?></span><strong id="rb-progress-percent">0%</strong></div>
+                        <div class="rb-progress-text"><span id="rb-progress-message"><?php esc_html_e( 'You can resume your backup.', 'reslvd-easy-backup' ); ?></span><strong id="rb-progress-percent">0%</strong></div>
                     </div>
 
+                    <?php if ( ! $error ) : ?><strong class="reb-storage-ok">✓ <?php echo esc_html( __('Server folder ready', 'reslvd-easy-backup') ); ?></strong><?php endif; ?>
                     <div class="rb-actions">
                         <button type="button" class="button button-primary button-hero" id="rb-start" <?php disabled( (bool) $error || (bool) get_option( self::ACTIVE, '' ) ); ?>><?php esc_html_e( 'Create backup', 'reslvd-easy-backup' ); ?></button>
                         <button type="button" class="button button-primary" id="rb-resume" <?php echo get_option( self::ACTIVE, '' ) ? '' : 'hidden'; ?>><?php esc_html_e( 'Resume', 'reslvd-easy-backup' ); ?></button>
                         <button type="button" class="button" id="rb-cancel" <?php echo get_option( self::ACTIVE, '' ) ? '' : 'hidden'; ?>><?php esc_html_e( 'Cancel', 'reslvd-easy-backup' ); ?></button>
                         <span class="rb-inline-note">
                             <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-info"></use></svg>
-                            <?php esc_html_e( 'Only one completed backup is kept in this version.', 'reslvd-easy-backup' ); ?>
+                            <?php esc_html_e( 'Your last backup stays available until the new one is ready.', 'reslvd-easy-backup' ); ?>
                         </span>
                     </div>
-                    <p class="rb-small"><?php esc_html_e( 'Please keep this page open while the backup is running. If the connection is interrupted, you can return and continue later. To keep the backup consistent, avoid updating the website while a backup is in progress.', 'reslvd-easy-backup' ); ?></p>
+                    <div class="reb-portable">
+                        <div class="reb-portable-actions">
+                            <button type="button" class="button <?php echo $error ? 'button-primary' : ''; ?>" id="reb-direct"><?php echo esc_html( __('Save ZIP to computer', 'reslvd-easy-backup') ); ?></button>
+                            <button type="button" class="button" id="reb-stop" hidden><?php echo esc_html( __('Cancel', 'reslvd-easy-backup') ); ?></button>
+                            <span id="reb-size" role="status"></span>
+                        </div>
+                        <p id="reb-buffer" hidden><?php esc_html_e('The browser encrypts temporary data with AES-GCM.', 'reslvd-easy-backup'); ?></p>
+                        <p><?php echo esc_html( __('Keep this tab open during export. Store the unencrypted ZIP securely.', 'reslvd-easy-backup') ); ?></p>
+                    </div>
                 </div>
 
                 <div class="rb-card">
                     <div class="rb-card-top">
                         <div>
-                            <h2><?php esc_html_e( 'Stored backup', 'reslvd-easy-backup' ); ?></h2>
-                            <p><?php esc_html_e( 'Free keeps your latest completed backup on this server.', 'reslvd-easy-backup' ); ?></p>
+                            <h2><?php esc_html_e( 'Latest backup', 'reslvd-easy-backup' ); ?></h2>
+                            <p><?php esc_html_e( 'Download your latest server backup again whenever you like.', 'reslvd-easy-backup' ); ?></p>
                         </div>
                         <div class="rb-card-count">
                             <span class="rb-count" id="rb-count"><?php echo esc_html( count( $history ) ); ?></span>
@@ -1559,7 +1698,7 @@ final class RESLVD_Easy_Backup {
                     </div>
                     <div id="rb-history">
                         <?php if ( ! $history ) : ?>
-                            <p class="rb-empty"><?php esc_html_e( 'No backup is available yet.', 'reslvd-easy-backup' ); ?></p>
+                            <p class="rb-empty"><?php esc_html_e( 'Your first backup will appear here when it’s ready.', 'reslvd-easy-backup' ); ?></p>
                         <?php else : ?>
                             <?php foreach ( $history as $item ) : ?>
                                 <div class="rb-history-item">
@@ -1578,7 +1717,6 @@ final class RESLVD_Easy_Backup {
                 </div>
 
                 <?php
-                self::community_links();
                 if ( self::show_pro_comparison() ) {
                     require RESLVD_EASY_BACKUP_DIR . 'includes/pro-comparison.php';
                 }
@@ -1588,47 +1726,50 @@ final class RESLVD_Easy_Backup {
                     <div class="rb-card-top">
                         <div>
                             <h2><?php esc_html_e( 'Settings', 'reslvd-easy-backup' ); ?></h2>
-                            <p><?php esc_html_e( 'Most technical values are detected automatically. You can adjust only what needs manual control.', 'reslvd-easy-backup' ); ?></p>
+                            <p><?php esc_html_e( 'Choose a folder, database tables and an email address.', 'reslvd-easy-backup' ); ?></p>
                         </div>
                         <span class="rb-card-icon" aria-hidden="true">
                             <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-settings"></use></svg>
                         </span>
                     </div>
                     <form id="rb-settings" autocomplete="off">
+                        <label class="rb-toggle reb-auto-field"><input type="checkbox" name="automatic" id="reb-auto" value="1" <?php checked(!empty($settings['automatic']) || !isset(get_option(self::SETTINGS,[])['path'])); ?>><span><?php echo esc_html( __('Choose the backup folder automatically', 'reslvd-easy-backup') ); ?></span></label>
+                        <div id="reb-custom">
                         <div class="rb-field">
-                            <label for="rb-path"><?php esc_html_e( 'Backup storage path', 'reslvd-easy-backup' ); ?> <span>– <?php esc_html_e( 'absolute server path, outside the web root', 'reslvd-easy-backup' ); ?></span></label>
+                            <label for="rb-path"><?php esc_html_e( 'Backup folder', 'reslvd-easy-backup' ); ?> <span>– <?php esc_html_e( 'absolute path outside the web root', 'reslvd-easy-backup' ); ?></span></label>
                             <input id="rb-path" name="path" type="text" value="<?php echo esc_attr( $settings['path'] ); ?>" required spellcheck="false">
-                            <small><?php esc_html_e( 'The folder will be created if needed. Example: /home/account/easybackup-backups-my-site. Do not place it inside public_html, www or wp-content.', 'reslvd-easy-backup' ); ?></small>
+                            <small><?php esc_html_e( 'Use a path like /home/account/backups, outside public_html, www and wp-content. The plugin creates the folder if needed.', 'reslvd-easy-backup' ); ?></small>
                         </div>
 
+                        </div>
                         <div class="rb-grid">
                             <div class="rb-field">
                                 <label for="rb-scope"><?php esc_html_e( 'Database tables', 'reslvd-easy-backup' ); ?></label>
                                 <select id="rb-scope" name="scope">
-                                    <option value="prefix" <?php selected( $settings['scope'], 'prefix' ); ?>><?php esc_html_e( 'WordPress prefix only', 'reslvd-easy-backup' ); ?></option>
-                                    <option value="all" <?php selected( $settings['scope'], 'all' ); ?>><?php esc_html_e( 'All tables in this database', 'reslvd-easy-backup' ); ?></option>
+                                    <option value="prefix" <?php selected( $settings['scope'], 'prefix' ); ?>><?php esc_html_e( 'With WordPress prefix', 'reslvd-easy-backup' ); ?></option>
+                                    <option value="all" <?php selected( $settings['scope'], 'all' ); ?>><?php esc_html_e( 'All tables', 'reslvd-easy-backup' ); ?></option>
                                 </select>
                                 <small><?php
                                     /* translators: %s: Database table prefix, wrapped in code tags. */
-                                    printf( esc_html__( 'We recommend backing up tables with the detected prefix %s.', 'reslvd-easy-backup' ), '<code>' . esc_html( $wpdb->prefix ) . '</code>' );
+                                    printf( esc_html__( 'Your site’s prefix is “%s”. “All tables” includes tables used by other apps.', 'reslvd-easy-backup' ), '<code>' . esc_html( $wpdb->prefix ) . '</code>' );
                                 ?></small>
                             </div>
                             <div class="rb-field">
-                                <label for="rb-email"><?php esc_html_e( 'Notification email', 'reslvd-easy-backup' ); ?></label>
+                                <label for="rb-email"><?php esc_html_e( 'Email address', 'reslvd-easy-backup' ); ?></label>
                                 <input id="rb-email" name="email" type="email" value="<?php echo esc_attr( $settings['email'] ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
-                                <small><?php esc_html_e( 'Your WordPress administrator email is used automatically unless you enter another address. Email delivery depends on your server\'s mail configuration.', 'reslvd-easy-backup' ); ?></small>
-                                <label class="rb-toggle" for="rb-notify"><input type="checkbox" id="rb-notify" name="notify" value="1" <?php checked( ! empty( $settings['notify'] ) ); ?>> <?php esc_html_e( 'Send notifications after backup completion or failure', 'reslvd-easy-backup' ); ?></label>
+                                <small><?php esc_html_e( 'Defaults to your WordPress admin email. Send a test email to check delivery.', 'reslvd-easy-backup' ); ?></small>
+                                <label class="rb-toggle" for="rb-notify"><input type="checkbox" id="rb-notify" name="notify" value="1" <?php checked( ! empty( $settings['notify'] ) ); ?>> <?php esc_html_e( 'Email me when a backup succeeds or fails', 'reslvd-easy-backup' ); ?></label>
                             </div>
                         </div>
 
                         <div class="rb-system">
-                            <div><span><?php esc_html_e( 'WordPress path', 'reslvd-easy-backup' ); ?></span><code><?php echo esc_html( self::root() ); ?></code></div>
-                            <div><span><?php esc_html_e( 'Database', 'reslvd-easy-backup' ); ?></span><code><?php echo esc_html( DB_NAME ); ?> / <?php echo esc_html( $wpdb->prefix ); ?></code></div>
+                            <div><span><?php esc_html_e( 'WordPress folder', 'reslvd-easy-backup' ); ?></span><code><?php echo esc_html( self::root() ); ?></code></div>
+                            <div><span><?php esc_html_e( 'Database and prefix', 'reslvd-easy-backup' ); ?></span><code><?php echo esc_html( DB_NAME ); ?> / <?php echo esc_html( $wpdb->prefix ); ?></code></div>
                             <div><span>PHP</span><code><?php echo esc_html( PHP_VERSION ); ?> / <?php echo PHP_INT_SIZE >= 8 ? esc_html__( '64-bit', 'reslvd-easy-backup' ) : esc_html__( '32-bit', 'reslvd-easy-backup' ); ?></code></div>
                             <div>
-                                <span><?php esc_html_e( 'Storage policy', 'reslvd-easy-backup' ); ?></span>
+                                <span><?php esc_html_e( 'Retention', 'reslvd-easy-backup' ); ?></span>
                                 <div>
-                                    <code><?php esc_html_e( 'One completed backup maximum', 'reslvd-easy-backup' ); ?></code>
+                                    <code><?php esc_html_e( 'Latest completed backup', 'reslvd-easy-backup' ); ?></code>
                                     <?php if ( self::show_pro_comparison() ) : ?>
                                         <a class="rb-pro-link" href="#rb-pro"><?php echo self::pro_badge(); ?><?php esc_html_e( 'Explore Pro for up to 90 restore points', 'reslvd-easy-backup' ); ?> <span aria-hidden="true">→</span></a>
                                     <?php endif; ?>
@@ -1642,10 +1783,14 @@ final class RESLVD_Easy_Backup {
                     </form>
                 </div>
 
+                <?php
+                self::review_invitation();
+                self::community_links();
+                ?>
                 <p class="rb-footer"><?php
                     /* translators: 1: Site directory, 2: Database export, 3: Manifest file. */
                     printf(
-                        esc_html__( 'Backups contain sensitive data. Store ZIP files securely. A backup stored on the same server is not a substitute for an off-site backup. Each archive contains %1$s, %2$s and %3$s. Restore is manual in this version.', 'reslvd-easy-backup' ),
+                        esc_html__( 'The ZIP contains %1$s, %2$s and %3$s. It may include credentials. Keep a copy somewhere safe off the server.', 'reslvd-easy-backup' ),
                         '<code>site/</code>', '<code>database.sql.gz</code>', '<code>manifest.json</code>'
                     );
                 ?></p>

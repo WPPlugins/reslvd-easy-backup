@@ -39,10 +39,10 @@ final class RESLVD_Easy_Backup_Support {
             'other' => __( 'Other question', 'reslvd-easy-backup' ),
             'error' => __( 'Backup error', 'reslvd-easy-backup' ),
             'restore' => __( 'Restore or data loss', 'reslvd-easy-backup' ),
-            'security' => __( 'Security concern', 'reslvd-easy-backup' ),
+            'security' => __( 'Security question', 'reslvd-easy-backup' ),
             'download' => __( 'How do I download my backup?', 'reslvd-easy-backup' ),
-            'schedule' => __( 'Does the free version schedule backups?', 'reslvd-easy-backup' ),
-            'contents' => __( 'What is included in the ZIP?', 'reslvd-easy-backup' ),
+            'schedule' => __( 'Can I schedule backups in the free version?', 'reslvd-easy-backup' ),
+            'contents' => __( 'What’s in the ZIP?', 'reslvd-easy-backup' ),
         );
     }
 
@@ -50,7 +50,7 @@ final class RESLVD_Easy_Backup_Support {
         $zlib = extension_loaded( 'zlib' );
         if ( $display ) {
             /* translators: 1: Plugin version, 2: WordPress version, 3: PHP version, 4: zlib availability. */
-            return sprintf( __( 'Plugin %1$s · WordPress %2$s · PHP %3$s · zlib %4$s', 'reslvd-easy-backup' ), RESLVD_EASY_BACKUP_VERSION, get_bloginfo( 'version' ), PHP_VERSION, $zlib ? __( 'yes', 'reslvd-easy-backup' ) : __( 'no', 'reslvd-easy-backup' ) );
+            return sprintf( __( 'Plugin %1$s · WordPress %2$s · PHP %3$s · zlib %4$s', 'reslvd-easy-backup' ), RESLVD_EASY_BACKUP_VERSION, get_bloginfo( 'version' ), PHP_VERSION, $zlib ? __( 'available', 'reslvd-easy-backup' ) : __( 'unavailable', 'reslvd-easy-backup' ) );
         }
         return sprintf( 'Plugin %s · WordPress %s · PHP %s · zlib %s', RESLVD_EASY_BACKUP_VERSION, get_bloginfo( 'version' ), PHP_VERSION, $zlib ? 'yes' : 'no' );
     }
@@ -91,16 +91,16 @@ final class RESLVD_Easy_Backup_Support {
 
     public static function request() {
         if ( ! current_user_can( 'manage_options' ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
-            return new WP_Error( 'forbidden', __( 'Administrator access required.', 'reslvd-easy-backup' ) );
+            return new WP_Error( 'forbidden', __( 'You need administrator access.', 'reslvd-easy-backup' ) );
         }
         check_admin_referer( self::PAGE );
         $action = self::input( 'ticket_action' );
         if ( ! in_array( $action, array( 'list', 'read', 'create', 'reply', 'resolve', 'reopen', 'human' ), true ) || 'yes' !== self::input( 'connect' ) ) {
-            return new WP_Error( 'consent', __( 'Please confirm the support connection.', 'reslvd-easy-backup' ) );
+            return new WP_Error( 'consent', __( 'Allow this request to connect to reslvd.com.', 'reslvd-easy-backup' ) );
         }
         $site = untrailingslashit( site_url() );
         if ( ! is_ssl() || 0 !== strpos( $site, 'https://' ) ) {
-            return new WP_Error( 'https', __( 'Private support requires HTTPS on this WordPress installation.', 'reslvd-easy-backup' ) );
+            return new WP_Error( 'https', __( 'Private tickets require HTTPS. You can also email hello@reslvd.com.', 'reslvd-easy-backup' ) );
         }
         $account = get_user_meta( get_current_user_id(), 'reslvd_easy_backup_support_id', true );
         if ( ! $account ) {
@@ -108,7 +108,7 @@ final class RESLVD_Easy_Backup_Support {
             $account = get_user_meta( get_current_user_id(), 'reslvd_easy_backup_support_id', true );
         }
         if ( ! is_string( $account ) || ! preg_match( '/^[a-f0-9]{64}$/D', $account ) ) {
-            return new WP_Error( 'account', __( 'Unable to verify this administrator.', 'reslvd-easy-backup' ) );
+            return new WP_Error( 'account', __( 'Couldn’t verify your account. Email hello@reslvd.com.', 'reslvd-easy-backup' ) );
         }
         $nonce = bin2hex( random_bytes( 32 ) );
         $secret = bin2hex( random_bytes( 32 ) );
@@ -157,14 +157,14 @@ final class RESLVD_Easy_Backup_Support {
                 return new WP_Error( 'support', $data['error'] );
             }
         }
-        return new WP_Error( 'support', __( 'Could not reach private support. Check My tickets before resending or contact hello@reslvd.com.', 'reslvd-easy-backup' ) );
+        return new WP_Error( 'support', __( 'Support is unavailable. Check “My tickets” before sending again or email hello@reslvd.com.', 'reslvd-easy-backup' ) );
     }
 
     private static function form( $ticket = array(), $action = '' ) {
         echo '<form method="post" action="' . esc_url( admin_url( 'admin.php?page=' . self::PAGE ) ) . '">';
         echo '<input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::PAGE ) ) . '">';
         if ( 'list' === $action ) {
-            echo '<label><input type="checkbox" name="connect" value="yes" required> ' . esc_html__( 'Connect to reslvd.com for this request', 'reslvd-easy-backup' ) . '</label> ';
+            echo '<label><input type="checkbox" name="connect" value="yes" required> ' . esc_html__( 'Connect to reslvd.com to view my tickets', 'reslvd-easy-backup' ) . '</label> ';
         } elseif ( 'create' !== $action ) {
             echo '<input type="hidden" name="connect" value="yes">';
         }
@@ -182,7 +182,7 @@ final class RESLVD_Easy_Backup_Support {
         self::form( array(), 'create' );
         ?>
         <h2><?php esc_html_e( 'New ticket', 'reslvd-easy-backup' ); ?></h2>
-        <p><label for="rb-topic"><?php esc_html_e( 'Topic', 'reslvd-easy-backup' ); ?></label><br>
+        <p><label for="rb-topic"><?php esc_html_e( 'What do you need help with?', 'reslvd-easy-backup' ); ?></label><br>
         <select name="category" id="rb-topic" style="max-width:100%;margin-inline:0">
         <?php foreach ( self::topics() as $id => $title ) : ?>
             <option value="<?php echo esc_attr( $id ); ?>" <?php selected( self::input( 'category' ), $id ); ?>><?php echo esc_html( $title ); ?></option>
@@ -190,11 +190,11 @@ final class RESLVD_Easy_Backup_Support {
         </select></p>
         <p><label><?php esc_html_e( 'Subject (optional)', 'reslvd-easy-backup' ); ?><br>
         <input class="large-text" name="subject" maxlength="120" value="<?php echo esc_attr( self::input( 'subject' ) ); ?>"></label></p>
-        <p><label><?php esc_html_e( 'Message', 'reslvd-easy-backup' ); ?><br>
+        <p><label><?php esc_html_e( 'Your message', 'reslvd-easy-backup' ); ?><br>
         <textarea name="message" class="large-text" rows="5" maxlength="4000"><?php echo esc_textarea( self::input( 'message' ) ); ?></textarea></label><br>
-        <?php esc_html_e( 'For a preset question, leave the subject and message blank. Otherwise describe what happened. Never include passwords, logs or private files.', 'reslvd-easy-backup' ); ?></p>
-        <p><label><input type="checkbox" name="diagnostics" value="yes"> <?php esc_html_e( 'Include these system details', 'reslvd-easy-backup' ); ?> <code><?php echo esc_html( self::details( true ) ); ?></code></label></p>
-        <p><label><input type="checkbox" name="connect" value="yes" required> <?php esc_html_e( 'Send this ticket to RESLVD support.', 'reslvd-easy-backup' ); ?></label></p>
+        <?php esc_html_e( 'Selected a preset question? Leave the subject and message blank. Otherwise, briefly describe the issue. Don’t send passwords, logs or private files.', 'reslvd-easy-backup' ); ?></p>
+        <p><label><input type="checkbox" name="diagnostics" value="yes"> <?php esc_html_e( 'Include system details', 'reslvd-easy-backup' ); ?> <code><?php echo esc_html( self::details( true ) ); ?></code></label></p>
+        <p><label><input type="checkbox" name="connect" value="yes" required> <?php esc_html_e( 'Send this ticket to RESLVD.', 'reslvd-easy-backup' ); ?></label></p>
         <?php
         self::button( 'create', __( 'Send private ticket', 'reslvd-easy-backup' ), true );
         echo '</form>';
@@ -222,9 +222,9 @@ final class RESLVD_Easy_Backup_Support {
         if ( 'RESLVD' === $ticket['status'] ) {
             self::button( 'reopen', __( 'Reopen ticket', 'reslvd-easy-backup' ) );
         } else {
-            echo '<p><label>' . esc_html__( 'Reply', 'reslvd-easy-backup' ) . '<textarea name="message" class="large-text" rows="4" maxlength="4000"></textarea></label></p>';
+            echo '<p><label>' . esc_html__( 'Your reply', 'reslvd-easy-backup' ) . '<textarea name="message" class="large-text" rows="4" maxlength="4000"></textarea></label></p>';
             self::button( 'reply', __( 'Send reply', 'reslvd-easy-backup' ), true );
-            self::button( 'human', __( 'Contact the support team', 'reslvd-easy-backup' ) );
+            self::button( 'human', __( 'Ask the support team for help', 'reslvd-easy-backup' ) );
             self::button( 'resolve', __( 'Mark resolved', 'reslvd-easy-backup' ) );
         }
         self::button( 'read', __( 'Refresh', 'reslvd-easy-backup' ) );
@@ -233,16 +233,16 @@ final class RESLVD_Easy_Backup_Support {
 
     public static function page() {
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'Administrator access required.', 'reslvd-easy-backup' ), '', array( 'response' => 403 ) );
+            wp_die( esc_html__( 'You need administrator access.', 'reslvd-easy-backup' ), '', array( 'response' => 403 ) );
         }
         $data = 'POST' === $_SERVER['REQUEST_METHOD'] ? self::request() : null;
         ?>
         <div class="wrap" style="max-width:760px;overflow-wrap:anywhere">
         <h1><?php esc_html_e( 'Easy Backup · Support', 'reslvd-easy-backup' ); ?></h1>
-        <p><strong><?php esc_html_e( 'RESLVD provides support in English and German only.', 'reslvd-easy-backup' ); ?></strong>
-        <?php esc_html_e( 'Private tickets are linked to this site and your WordPress account. Check My tickets here for replies.', 'reslvd-easy-backup' ); ?></p>
-        <p><?php esc_html_e( 'By submitting a form below you connect to reslvd.com and share the site URL, a pseudonymous account identifier and the submitted ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may receive a standard FAQ answer.', 'reslvd-easy-backup' ); ?></p>
-        <p><a href="https://reslvd.com/support/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support & privacy', 'reslvd-easy-backup' ); ?></a>
+        <p><strong><?php esc_html_e( 'Support is available in English and German only.', 'reslvd-easy-backup' ); ?></strong>
+        <?php esc_html_e( 'Find replies for this site and your WordPress account under “My tickets”.', 'reslvd-easy-backup' ); ?></p>
+        <p><?php esc_html_e( 'When you submit a form, reslvd.com receives your site URL, a pseudonymous account ID and the ticket details. RESLVD verifies the request with your site. No backups or logs are attached. Preset questions may get an FAQ answer.', 'reslvd-easy-backup' ); ?></p>
+        <p><a href="https://reslvd.com/support/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support and privacy', 'reslvd-easy-backup' ); ?></a>
         &middot; <a href="mailto:hello@reslvd.com">hello@reslvd.com</a></p>
         <?php
         self::form( array(), 'list' );
@@ -253,13 +253,13 @@ final class RESLVD_Easy_Backup_Support {
             if ( 'create' === self::input( 'ticket_action' ) ) {
                 self::compose();
             } elseif ( 'reply' === self::input( 'ticket_action' ) ) {
-                echo '<p>' . esc_html__( 'Your unsent text. Copy it before reopening My tickets.', 'reslvd-easy-backup' ) . '</p><textarea class="large-text" rows="4" readonly>' . esc_textarea( self::input( 'message' ) ) . '</textarea>';
+                echo '<p>' . esc_html__( 'Sending wasn’t confirmed. Copy your text before opening “My tickets”.', 'reslvd-easy-backup' ) . '</p><textarea class="large-text" rows="4" readonly>' . esc_textarea( self::input( 'message' ) ) . '</textarea>';
             }
         } elseif ( isset( $data['ticket'] ) ) {
             self::conversation( $data['ticket'] );
         } elseif ( isset( $data['tickets'] ) ) {
             if ( ! $data['tickets'] ) {
-                echo '<p>' . esc_html__( 'No tickets yet.', 'reslvd-easy-backup' ) . '</p>';
+                echo '<p>' . esc_html__( 'No tickets for this site and account yet.', 'reslvd-easy-backup' ) . '</p>';
             }
             foreach ( $data['tickets'] as $ticket ) {
                 self::form( $ticket );

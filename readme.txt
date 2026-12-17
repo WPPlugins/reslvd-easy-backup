@@ -5,230 +5,214 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-FREE VERSION — Now in 13 languages. Back up your WordPress files and database to one downloadable ZIP on your server. No cloud account needed.
+FREE VERSION — Save WordPress files and your database in one ZIP on your computer or server. Automatic folder selection. Available in 13 languages.
 
 == Description ==
 
-= RESLVD Easy Backup now speaks 13 languages =
+= Back up WordPress directly to your computer =
 
-New in 2.0.1 — Follow your backup from the first click to the confirmation email in your language. You’ll also find a step-by-step guide to restoring your site in each of the 13 languages.
+Open **Easy Backup → Save ZIP to computer** before an update. Your browser receives the files and database directly, even on shared hosting with restricted server paths. Keep the tab open and store the unencrypted ZIP securely.
+
+Prefer to keep a copy on the server? Easy Backup finds a protected folder outside the public web root. You can also choose your own path in Settings. Click **Create backup**, then **Download ZIP**. The latest completed backup stays available until the next one finishes successfully.
+
+= Easy Backup in your language =
+
+Follow progress, read email updates and restore your site with step-by-step guides in 13 languages.
 
 English · Deutsch (Deutschland, Schweiz) · Español (España, México) · Français · Bahasa Indonesia · Italiano · 日本語 · Nederlands · Polski · Português (Brasil) · Русский · Türkçe · Tiếng Việt
 
-**FREE VERSION** — Before you update WordPress, a theme or a plugin, download a copy of your site files and database in one ZIP.
-
-[Watch the 20-second tour and see screenshots](https://reslvd.com/reslvd-easy-backup/#tour-title)
-
-Open **Easy Backup** in your WordPress dashboard and click **Create backup**. Follow the progress on screen, then click **Download ZIP** to save the archive to your computer. It includes your site files and a gzip-compressed SQL export of your database.
-
-RESLVD Easy Backup keeps the latest completed backup on your server even after you download it. You can create backups without a cloud account, a cron job or shell access. The plugin sends no backup data or telemetry to third parties.
+[Watch the 20-second tour and view screenshots](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
 **[Buy me a coffee, or two!](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Thank you very much ♥
 
-= Manual WordPress backup in a few clicks =
+= What you can back up with Free =
 
-* Create a manual backup of WordPress files and database from wp-admin.
-* Store website files in a downloadable ZIP archive.
-* Include a gzip-compressed SQL database dump (`database.sql.gz`).
-* Configure the database table scope.
-* Choose a secure writable local backup folder outside the public web root.
-* Download the completed backup directly from WordPress.
-* Receive optional backup status notifications by email.
-* Run the backup in small admin requests without cron jobs or shell tools.
-* Keep only the latest successfully completed backup to limit server storage use.
+* Start a file and database backup from your dashboard.
+* Save your site files in a ZIP.
+* Find the compressed SQL export in `database.sql.gz`.
+* Back up tables with the WordPress prefix or all tables in the database.
+* Choose automatic storage or a custom folder outside the web root.
+* Download the ZIP directly or keep the latest completed backup on the server.
+* Receive optional email updates about server backups.
 
-= Local backup without a cloud account =
+= How direct downloads work =
 
-RESLVD Easy Backup is designed for site owners and developers who want a straightforward local WordPress backup without connecting Dropbox, Google Drive, Amazon S3 or another third-party storage account. The completed backup can be downloaded to your computer or moved to your own off-site storage.
+Over HTTPS, a compatible browser writes the ZIP directly to a file you select. Other modern browsers can buffer up to 256 MiB in memory using AES-GCM with a temporary key. The final ZIP is unencrypted. Protect it as carefully as your site credentials.
 
-This makes it useful for creating a manual backup before WordPress core, plugin, theme or site changes, or whenever you want a downloadable copy of your files and database.
+= What goes into a backup? =
 
-= Safe replacement of the previous backup =
+Easy Backup detects the WordPress installation, database and table prefix. It saves regular files, folders and a gzip-compressed SQL export of the selected base tables. Choose a quiet time and test recovery on a separate installation.
 
-Only the latest successfully completed backup is retained. The previous completed backup is removed only after a replacement has been created successfully, so a failed new backup does not intentionally delete the last completed one.
+= Compare Easy Backup Pro =
 
-= Server-friendly processing =
-
-The backup process is split across small admin requests instead of relying on a long-running shell command. RESLVD Easy Backup automatically detects the WordPress path, database and table prefix. Website files are stored in the ZIP archive without additional compression, while the SQL dump is gzip-compressed.
-
-= Free version limitations =
-
-The free version focuses on manual backups. It does not include scheduled or automatic backups, one-click restore, cloud storage integration or WordPress multisite support. Symbolic links and database views inside the selected scope cause a clear error instead of silently creating an incomplete backup.
-
-= Explore Easy Backup Pro =
-
-Need scheduled backups or a longer history? Easy Backup Pro is a separate plugin with incremental file backups, up to 90 local restore points, encrypted copies on your own storage and test restores. Open **Easy Backup → Explore Pro** to compare the editions. All free features remain available without a purchase.
+[Easy Backup Pro](https://reslvd.com/reslvd-easy-backup-pro/) adds scheduled and incremental backups, up to 90 local restore points and encrypted copies on NAS, SFTP, WebDAV or S3-compatible storage. Import a full Free backup from this site, test a restore, recover individual files or prepare a copy for another domain.
 
 == Installation ==
 
 1. Install and activate RESLVD Easy Backup.
-2. Select **Easy Backup** near the top of the WordPress admin sidebar.
-3. Review the local backup path outside the public web root and save the settings.
-4. Click Create backup.
-5. Download the completed ZIP and keep an additional copy away from the web server.
+2. Open **Easy Backup** in the WordPress sidebar.
+3. Select **Save ZIP to computer** or **Create backup** for server storage.
+4. Keep this tab open until the backup finishes.
+5. Open the saved ZIP and check the site and date in the manifest.
 
 == Screenshots ==
 
-1. Start a manual backup and download the latest ZIP from your WordPress dashboard.
-2. Follow the progress bar as Easy Backup prepares the database export.
-3. Choose a private backup folder, select which tables to include and set up optional email notifications.
-4. Check the date and size of your latest backup and download the ZIP on mobile.
-5. The backup screen in Japanese, one of 13 languages available in the free version.
+1. Start a backup and download the latest ZIP.
+2. Easy Backup prepares the database export.
+3. Choose a backup folder and database tables, then set up optional email notifications.
+4. Check the date and size of your latest backup and download it on your phone.
+5. The backup screen in Japanese, one of 13 languages.
 
 == FAQ ==
 
-= How do I change the plugin language? =
+= How do I switch languages? =
 
-In WordPress, go to Users → Profile → Language. Choose an installed language and save your profile. RESLVD Easy Backup follows your selection without changing the language visitors see.
+Select an installed language under Users → Profile → Language and save your profile. RESLVD Easy Backup follows your choice. Your site’s public language stays the same.
 
 = What does RESLVD Easy Backup back up? =
 
-It creates a file backup of your WordPress site and a database backup. The completed ZIP contains `site/`, `database.sql.gz` and `manifest.json`.
+Your ZIP contains the site files in `site/`, selected tables in `database.sql.gz` and backup details in `manifest.json`.
 
-= Can I create a WordPress backup without cloud storage? =
+= When can I start a backup? =
 
-Yes. RESLVD Easy Backup creates the backup locally on your server and does not require a cloud account or external backup service. You can download the completed ZIP and store it wherever you choose.
+Start one from your dashboard whenever you like. Save each downloaded ZIP separately to keep several copies.
 
-= Is this a manual backup plugin? =
+= Where is my backup stored? =
 
-Yes. Select **Easy Backup** in the WordPress admin sidebar and click **Create backup**. Scheduled or automatic backups are not included in the current version.
+Choose a direct download to your computer or a protected server folder. For server storage the plugin checks for a writable folder outside the web root. To specify a path yourself, turn off automatic selection in Settings.
 
-= Can I download the backup to my computer? =
+= Does the ZIP include files and the database? =
 
-Yes. After a backup completes successfully, the ZIP archive can be downloaded from the WordPress administration area. Keeping an additional copy off the web server is recommended.
+Yes. The ZIP contains WordPress files and a gzip-compressed SQL export. Choose tables with the WordPress prefix or all tables in the database.
 
-= Where are local backups stored? =
+= What does my server need? =
 
-You configure a secure writable backup folder outside the public web root. The plugin requires this location so completed backup archives are not intentionally stored in a publicly accessible web directory.
+Use single-site WordPress 6.4+, 64-bit PHP 7.4+ and zlib. For direct downloads use HTTPS and an administrator account that can install plugins. For server backups provide a writable, protected folder outside the web root.
 
-= Does it back up both files and the database? =
+= How do I restore my site? =
 
-Yes. WordPress files are stored in the ZIP archive and the database is exported as a gzip-compressed SQL dump. The database table scope can be configured.
+Check `manifest.json`. Copy the files from `site/` and import the decompressed SQL from `database.sql.gz`. This replaces tables with matching names. Test the steps in `docs/RESTORE.md` on a separate installation first.
 
-= Does it run on every server? =
+= What data leaves my site? =
 
-It requires PHP 7.4 or newer, 64-bit PHP, zlib and a secure writable folder outside the public web root. Many shared hosting environments provide these requirements, but compatibility depends on the server configuration.
-
-= Does it require SSH, cron or command-line tools? =
-
-No. The backup runs through small WordPress admin requests and does not require shell access, a cron job or external server tools.
-
-= How do I restore a backup? =
-
-The ZIP file contains `site/`, `database.sql.gz` and `manifest.json`. A step-by-step manual restore guide is included in `docs/RESTORE.md` inside the plugin folder. Test restores in a staging environment first.
-
-= Does it send data anywhere? =
-
-Backups stay on your server and the plugin sends no telemetry. If you enable notifications, WordPress sends status emails through your site's email service. A successful test email does not guarantee inbox delivery. Submitting a private support form sends the request to RESLVD. See External services below for details.
+You control the server copy and direct downloads. The plugin sends no telemetry. Your site sends any optional emails. A successful test send doesn’t guarantee delivery. For private tickets, see the data shared with RESLVD under “External services”.
 
 == Privacy ==
 
-RESLVD Easy Backup processes website files and database contents locally on your server. It does not send backups, usage data or telemetry to third-party services. If email notifications are enabled, WordPress sends an email containing your site address and backup status to the address you configure using your site's own mail transport. Backups can contain personal data and credentials; protect and store them accordingly.
+RESLVD Easy Backup processes files and database content locally. It sends no backups, usage data or telemetry to third parties. If enabled, notifications include your site URL and backup status and use your site’s email service. Protect your ZIP. It may contain personal data and credentials.
 
-The optional tour and product links open the Easy Backup website in a new tab. The copy button copies only the public product URL. It does not include your site address or backup details.
+Tour and product links open the Easy Backup site in a new tab. “Copy product link” copies only the public product URL, without site or backup details.
 
-The optional review link opens WordPress.org in a new tab. The plugin does not track clicks or send backup details to WordPress.org.
+“Leave a review” opens WordPress.org in a new tab. The plugin doesn’t track clicks or send backup details to WordPress.org.
 
-The optional donation link opens PayPal in your browser. The plugin does not load PayPal scripts or share backup details with PayPal.
+The donation link opens PayPal. The plugin loads no PayPal scripts and sends no backup data to PayPal.
 
-The Free and Pro comparison runs locally. If you dismiss the suggestion, your browser remembers that choice for your administrator account on this site. Selecting Ask about Pro opens your email application with a subject line and no site or backup data.
+The Free and Pro comparison runs locally. Your browser remembers if you hide it for your account. “Explore Pro” links to the Pro product page.
 
 == External services ==
 
-Private support is optional and requires HTTPS. In Easy Backup → Support, submitting a form connects to [RESLVD support](https://reslvd.com/support/). RESLVD receives the site URL, a pseudonymous administrator identifier and the submitted ticket data, then verifies the request over HTTPS using admin-ajax.php. You can choose to include the plugin, WordPress and PHP versions and zlib availability. No backup or log is attached. Return to My tickets for replies. [Public support on WordPress.org](https://wordpress.org/support/plugin/reslvd-easy-backup/) is also available.
+Private tickets require HTTPS. Submitting a form in Easy Backup → Support sends your site URL, a pseudonymous account ID and ticket details to [RESLVD support](https://reslvd.com/support/). RESLVD verifies the request via admin-ajax.php on your site. Plugin, WordPress and PHP versions and zlib status are optional. No backups or logs are attached. See replies under “My tickets” or use the [public WordPress.org forum](https://wordpress.org/support/plugin/reslvd-easy-backup/).
 
-RESLVD provides support in English and German only.
+Support is available in English and German.
 
-You can also email hello@reslvd.com. [RESLVD support terms and privacy](https://reslvd.com/support/).
+Email hello@reslvd.com. [RESLVD support and privacy](https://reslvd.com/support/)
 
 == Upgrade Notice ==
 
+= 2.1.0 =
+Save your ZIP directly to your computer or let Easy Backup choose a protected server folder. Existing server paths stay in place.
+
 = 2.0.1 =
-Back up WordPress in 13 languages. Version 2.0.1 includes translated progress messages, emails and manual restore guides. Your existing backup settings stay the same.
+Version 2.0.1 brings backup messages, emails and guides in 13 languages. Your settings stay the same.
 
 == Changelog ==
 
+= 2.1.0 =
+* Save a ZIP directly to your computer, including on shared hosting.
+* Choose automatic folder detection or a custom server path.
+* Updated the dashboard, comparison and restore guides in all 13 languages.
+
 = 2.0.1 =
-* Added translations for 14 WordPress locales, including backup messages, emails, support and restore instructions.
-* Fixed a problem that could block new backups after a database restore. New backups now omit the temporary job status.
+* Translated backup messages, emails, support forms and restore guides for 14 WordPress locales.
+* Database exports now omit the running job flag, so you can start a new backup right after a restore.
 
 = 1.1.21 =
-* Moved the optional coffee invitation directly below Stored backup and added a Donate via PayPal button. The cup animation respects reduced motion preferences.
-* Added a matching coffee icon in the Easy Backup menu and on the Installed Plugins screen.
+* The PayPal coffee invitation appears under “Latest backup”. Its animation respects reduced motion settings.
+* Added a coffee icon to the Easy Backup menu and Installed Plugins.
 
 = 1.1.20 =
-* Moved the optional WordPress.org review invitation near the top of Easy Backup, below status messages and downloads. The new star animation respects reduced motion preferences.
-* Updated the Pro comparison with a gold icon and a summary of scheduled backups, restore points and encrypted off-site copies.
+* The Easy Backup review invitation appears below status and downloads. The star animation respects reduced motion settings.
+* The Pro comparison shows the gold icon, schedules, restore points and encrypted copies.
 
 = 1.1.19 =
-* Aligned the backup arrow with the drive in the dashboard and directory artwork. The smaller FREE label leaves the animated icon fully visible.
+* Aligned the arrow with the drive and reduced the FREE label to keep the animation visible.
 
 = 1.1.18 =
-* Open the 20-second backup tour and screenshots from Easy Backup or the Installed Plugins screen.
-* Copy the public plugin link from the dashboard to share it with a colleague.
+* Access the 20-second tour and screenshots from Easy Backup and Installed Plugins.
+* Copy the public plugin link from the dashboard.
 
 = 1.1.17 =
-* Added an optional Free and Pro comparison under Easy Backup → Explore Pro and a dismissible suggestion below completed backups.
-* Moved the review and donation links into a compact row below the backup history.
+* Compare Free and Pro under Easy Backup → Explore Pro. You can hide the suggestion.
+* Review and donation links appear below backup history.
 
 = 1.1.16 =
-* Simplified the private ticket form and added a direct email link to the support page. System details remain optional.
+* Shorter ticket form, optional system details and a direct email link.
 
 = 1.1.15 =
-* Added optional private support tickets for administrators under Easy Backup → Support.
-* Included the full GPLv2 text and clarified how to identify official releases. The license remains GPL-2.0-or-later.
+* Administrators can open private tickets under Easy Backup → Support.
+* Added the full GPLv2 text and notes on identifying official releases. The license remains GPL-2.0-or-later.
 
 = 1.1.14 =
-* The WordPress.org review link now stays near the top of the Easy Backup page, even if you previously dismissed the invitation. Backup downloads and status messages appear above it.
+* The Easy Backup review link stays below downloads and status, even if previously dismissed.
 
 = 1.1.13 =
-* Added an optional invitation to review Easy Backup on WordPress.org. Each administrator can hide it permanently on the backup page.
+* Administrators can permanently hide the invitation to review Easy Backup on WordPress.org.
 
 = 1.1.12 =
-* Added a prominent FREE VERSION label to the Easy Backup heading and plugin descriptions.
+* The Easy Backup heading and plugin descriptions now show FREE VERSION.
 
 = 1.1.11 =
-* Moved Easy Backup to the top of the WordPress admin sidebar with quick links to backups, settings and the optional donation section.
-* Updated the plugin shortcut, email instructions and restore guide. Existing bookmarks to the Tools page still work.
+* Easy Backup appears near the top of the sidebar with links to backups, settings and donations.
+* Updated the plugin shortcut, email instructions and restore guide. Old Tools bookmarks still work.
 
 = 1.1.10 =
-* Updated the optional PayPal invitation and added a coffee icon.
+* Updated the PayPal invitation and added a coffee icon.
 
 = 1.1.9 =
-* Added optional PayPal donation links to the backup page and the Installed Plugins list. All backup features remain free.
+* Optional PayPal donations on the backup and Installed Plugins screens. Backup features remain free.
 
 = 1.1.8 =
-* Updated the plugin icon, banners and WordPress admin page with the new RESLVD design.
-* Improved the layout on small screens and made action icons consistent before and after a backup.
+* Updated the plugin icon, banners and dashboard with the RESLVD design.
+* Improved the mobile layout and made action icons consistent.
 
 = 1.1.7 =
-* Fixed database exports omitting values from columns with expression defaults (DEFAULT_GENERATED), including original timestamps.
-* Continue excluding virtual and stored generated columns from INSERT statements.
-* Updated WordPress compatibility metadata to 7.2 and synchronized displayed plugin versions.
+* Exports now include DEFAULT_GENERATED columns, preserving original timestamps.
+* INSERT statements skip virtual and stored generated columns.
+* Updated WordPress 7.2 compatibility details and aligned version displays.
 
 = 1.1.6 =
-* Improved WordPress.org description, search metadata and FAQ wording.
-* Clarified manual file backup, database backup, local storage and no-cloud workflow.
+* Revised the WordPress.org description, search metadata and FAQs.
+* Clarified manual file and database backups without cloud storage.
 
 = 1.1.5 =
-* Updated documentation and plugin information.
+* Updated the guide and plugin information.
 
 = 1.1.4 =
-* Renamed to RESLVD Easy Backup with a matching slug and text domain.
-* Added an administrator warning for installations using an outdated plugin folder.
-* Documented the distinction between the installed directory, text domain and WordPress.org reserved slug.
+* Renamed the plugin to RESLVD Easy Backup with a matching slug and text domain.
+* Added an admin notice for outdated plugin folder names.
+* Explained how the plugin folder, text domain and WordPress.org slug differ.
 * Existing settings and backups remain readable.
-* Original RESLVD logo links to https://reslvd.com.
+* The RESLVD logo links to https://reslvd.com.
 
 = 1.1 =
-* Added an Open RESLVD Easy Backup shortcut to Plugins > Installed Plugins.
-* Replaced download GET URLs with authenticated POST forms, avoiding HTML-encoded query strings and reusing the nonce validated for the backup action.
-* Retained the one-completed-backup policy and the prominent ZIP download button.
-* Improved WordPress.org submission metadata and documentation.
+* Added “Open RESLVD Easy Backup” to Plugins > Installed Plugins.
+* Downloads use authenticated POST forms and the verified backup nonce. Removed HTML-encoded URL parameters.
+* Kept one completed backup and a prominent ZIP download button.
+* Improved the WordPress.org submission details and documentation.
 
 = 0.1.2 =
-* Initial public test release: manual file and database backup, ZIP64, protected storage, single-backup retention, email notifications and test email.
+* First public test release with manual file and database backups, ZIP64, private storage for one backup, email notifications and a test email.

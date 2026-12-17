@@ -1,77 +1,93 @@
-# RESLVD Easy Backup – Tworzenie i przywracanie kopii zapasowych
+# RESLVD Easy Backup – Tworzenie i przywracanie kopii zapasowej
 
-Ręczne kopie zapasowe **pojedynczych instalacji WordPressa**. Nie potrzebujesz powłoki Bash, narzędzia `mysqldump`, zadań cron na serwerze, konta w zewnętrznej usłudze ani dostępu do chmury.
+Przed aktualizacją zapisz pliki WordPressa i bazę danych w jednym archiwum ZIP. Zapisz ZIP na komputerze lub wybierz folder na serwerze w ustawieniach.
 
-## Instalacja
+[Zobacz 20-sekundową prezentację](https://reslvd.com/reslvd-easy-backup/#tour-title)
 
-[Zobacz, jak powstaje kopia zapasowa, i obejrzyj zrzuty ekranu](https://reslvd.com/reslvd-easy-backup/#tour-title)
+## Pierwsza konfiguracja
 
-1. W WordPressie, otwórz **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer** i wybierz `reslvd-easy-backup.2.0.1.zip`.
-2. Włącz wtyczkę i wybierz **Easy Backup** u góry bocznego menu w panelu administracyjnym WordPressa.
-3. Sprawdź proponowany katalog kopii zapasowych. Musi znajdować się **poza publicznym katalogiem głównym witryny**, a PHP musi mieć w nim prawo zapisu. Jeśli WordPress nie może go utworzyć automatycznie, podaj odpowiednią bezwzględną ścieżkę na serwerze i kliknij **Zapisz ustawienia**.
-4. Wybierz, czy chcesz wyeksportować tylko tabele z prefiksem WordPressa, czy wszystkie tabele w bazie danych. Możesz zmienić adres e-mail do powiadomień. Domyślnie RESLVD Easy Backup używa adresu administratora WordPressa. Powiadomienia możesz wyłączyć w sekcji Ustawienia.
-5. Kliknij **Utwórz kopię** i pozostaw otwartą kartę przeglądarki. Po zakończeniu tworzenia kopii pobierz plik ZIP. Jeśli połączenie zostanie przerwane, ponownie otwórz stronę i kliknij **Wznów**. Jeśli serwer wykryje przerwę w zapisie, niepełna kopia zostanie usunięta i trzeba będzie zacząć od nowa.
+1. Zainstaluj **RESLVD Easy Backup** z katalogu WordPressa lub prześlij `reslvd-easy-backup.2.1.0.zip` w sekcji **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Włącz wtyczkę.
+2. **Easy Backup → Ustawienia** · **Automatycznie wybierz folder kopii zapasowych**.
+3. W sekcji **Tabele bazy danych** zwykle wystarczy opcja **Z prefiksem WordPressa**. Opcja **Wszystkie tabele** obejmuje też tabele innych aplikacji w tej bazie. Import zastąpi również te tabele.
+4. Chcesz otrzymywać powiadomienia? Sprawdź adres i zaznacz pole wyboru. Opcja **Wyślij e-mail testowy** sprawdza wysyłkę bez zapisywania zmian.
+5. Kliknij **Zapisz ustawienia**.
 
-## Co zawiera kopia zapasowa?
+## Zapisz ZIP na komputerze
 
-- `site/`: Wszystkie regularne pliki i puste katalogi **wewnątrz `ABSPATH`** (katalogu instalacji WordPress).
-- `database.sql.gz` zawiera zrzut SQL tabel z prefiksem WordPressa lub, jeśli wybierzesz tę opcję, wszystkich tabel bazowych w tej samej bazie danych.
-- Plik `external-config/wp-config.php` jest dodawany do kopii, gdy plik konfiguracyjny WordPressa znajduje się o jeden poziom powyżej katalogu `ABSPATH`.
-- `manifest.json`: Podstawowe dane metadane dotyczące kopii zapasowej, takie jak adres strony, czas utworzenia, wersja WordPress, zakres tabel i liczba plików.
+**Easy Backup → Kopie zapasowe → Zapisz ZIP na komputerze**. Podczas eksportu pozostaw tę kartę otwartą. Przechowuj niezaszyfrowany plik ZIP w bezpiecznym miejscu.
 
-**Ważne:** Regularne pliki strony są przechowywane bez dodatkowego kompresji, dzięki czemu plik archiwum może być zapisywany w krótkich, odnowialnych etapach. Eksport SQL jest kompresowany w formacie gzip i technicznie składa się z wielu standardowych członów gzip. Aby rozpakować eksport bazy danych, można użyć polecenia typu `gzip -dc database.sql.gz > database.sql` na systemie z narzędziem gzip. Pliki zewnętrzne strony poza `ABSPATH` (z wyjątkiem wykrytego zewnętrznego `wp-config.php`) nie są uwzględniane.
+Do bezpośredniego pobierania użyj HTTPS i aktualnej przeglądarki. Ta przeglądarka może tymczasowo przechować do 256 MiB. Do większych kopii użyj przeglądarki z bezpośrednim dostępem do plików.
 
-## Ręczne przywracanie
+## Tworzenie kopii
 
-**Najpierw przetestuj przywracanie w środowisku testowym lub programistycznym.** Wersja 2.0.1 **nie ma** przycisku przywracania i nie została zweryfikowana w środowisku produkcyjnym.
+1. Otwórz **Easy Backup → Kopie zapasowe**. Sprawdź zakres w sekcji **Utwórz kopię witryny**.
+2. Kliknij **Utwórz kopię**. Nie zamykaj karty ani nie zmieniaj witryny do zakończenia operacji.
+3. Kliknij **Pobierz kopię**. Później wybierz **Ostatnia kopia → Pobierz ZIP**.
+4. Przechowuj kopię w bezpiecznym miejscu poza serwerem. Archiwum może zawierać dane logowania i dane osobowe.
 
-1. Rozpakuj lokalnie archiwum ZIP i przeczytaj `manifest.json`. Sprawdź, czy archiwum dotyczy właściwej witryny i zawiera odpowiednie tabele.
-2. Przed wprowadzeniem zmian utwórz dodatkową kopię zapasową witryny docelowej i jej bazy danych.
-3. Skopiuj zawartość `site/` do właściwego katalogu instalacji WordPressa. Jeśli plik `wp-config.php` znajdował się o poziom wyżej, skopiuj `external-config/wp-config.php` z powrotem do pierwotnej lokalizacji. **Nie przenoś go automatycznie do publicznego katalogu głównego witryny.**
-4. Całkowicie rozpakuj `database.sql.gz` programem obsługującym gzip. Za pomocą odpowiedniego klienta zaimportuj zrzut SQL do właściwej bazy MySQL lub MariaDB. Zrzut zawiera instrukcje `DROP TABLE IF EXISTS` i **zastępuje uwzględnione w nim tabele**. Import w działającej witrynie może nieodwracalnie nadpisać dane.
-5. Sprawdź dane dostępowe do bazy danych, prefiks tabel i adresy URL. Przy zmianie domeny użyj narzędzia do wyszukiwania i zamiany, które obsługuje dane serializowane.
+**Przerwano połączenie?** Otwórz ponownie Easy Backup i kliknij **Wznów**. Po przerwaniu zapisu może być konieczne rozpoczęcie od nowa.
 
-Baza danych WordPressa może się zmienić podczas wieloetapowego tworzenia kopii zapasowej. Eksport **nie jest spójną transakcyjnie migawką bazy danych**. Jeśli spójność transakcji ma kluczowe znaczenie, włącz tryb konserwacji lub wstrzymaj zapis i wykonaj dodatkową, spójną kopię zapasową serwera w zewnętrznej lokalizacji.
+Opcja **Anuluj** odrzuca niedokończoną kopię. **Usuń** usuwa gotowe archiwum z serwera. Pobrane kopie pozostają bez zmian.
 
-## Wymagania i ograniczenia
+## Zawartość archiwum ZIP
 
-- WordPress 6.4+ i PHP 7.4+.
-- Wymagane jest **PHP 64-bit**, ponieważ konieczne jest wsparcie ZIP64 dla większych kopii.
-- Wymagana jest biblioteka PHP **zlib**, aby można było eksportować bazę danych w formacie gzip.
-- Wymagana jest lokalna katalog, który jest **zewnętrzny względem publicznego katalogu serwera**, z dostatecznymi wolnymi miejscami na dysku. Właściwości plików i dostępność przez dodatkowe aliasy serwera zależą od środowiska hostingowego.
-- **Bez dowiązań symbolicznych** – Po wykryciu dowiązania symbolicznego w katalogu instalacji proces zostaje przerwany, aby nie oznaczyć niepełnej kopii jako udanej.
-- Eksport widoków bazy danych nie jest jeszcze obsługiwany. Jeśli wybierzesz zakres zawierający widok, zobaczysz komunikat o błędzie.
-- Wielkie pola bazy danych, ogromne tabele, ograniczenia proxy, niskie pamięci PHP lub bardzo duże listy katalogów mogą nadal blokować zapis kopii, mimo że został zaprojektowany z użyciem fragmentów.
-- Podczas zapisywania archiwum ZIP obliczane są sumy kontrolne CRC. Wtyczka **nie** sprawdza automatycznie, czy kopię można przywrócić.
-- Brak automatycznych kopii zapasowych, przechowywania w chmurze, kopii częściowych, kopii wielokrotnych lub przywrócenia w jednym kliczku w wersji 2.0.1.
-- Do tworzenia, pobierania i usuwania kopii zapasowych potrzebne są uprawnienia administratora (`manage_options`). Wtyczka korzysta także z tokenów nonce WordPressa.
-- Po wyłączeniu lub odinstalowaniu wtyczki katalog kopii zapasowych pozostaje na serwerze. **Nie usuwaj kopii zapasowych, jeśli nie masz własnej kopii zewnętrznej.**
+- `site/` zawiera zwykłe pliki i wszystkie katalogi w `ABSPATH`, także puste.
+- `database.sql.gz` zawiera skompresowany eksport SQL wybranych tabel.
+- `manifest.json` podaje adres witryny, datę, wersję WordPressa, zakres tabel i liczbę plików.
+- `external-config/wp-config.php` trafia do archiwum, jeśli konfiguracja znajduje się poziom wyżej niż `ABSPATH`.
 
-## Uwagi techniczne
+## Ręczne przywracanie witryny
 
-- Wtyczka zapisuje pliki tymczasowe i stan zadania tylko w prywatnym katalogu kopii zapasowych. Nowa kopia jest dostępna dopiero po pomyślnym zapisaniu całego archiwum. Dopiero wtedy poprzednia kopia jest usuwana.
-- Dane archiwum są zapisywane partiami. Po utracie połączenia można wznowić przerwane zadanie, jeśli jego stan na to pozwala. Gdy wtyczka wykryje nieukończony zapis, usuwa częściową kopię.
-- Użycie dysku wynosi około rozmiaru niekompresowanych plików WordPress **plus** danych bazy SQL i danych tymczasowych archiwum. Ponieważ treści plików nie są kompresowane wewnątrz archiwum ZIP, powinno być dostateczna ilość wolnego miejsca.
-- Powiadomienia o sukcesie i błędzie używają `wp_mail()`. Użyj przycisku **Wyślij e-mail testowy**, aby sprawdzić, czy WordPress akceptuje wiadomość. Pomyślny wynik nie gwarantuje dostarczenia do skrzynki odbiorcy; skonfiguruj zaufany transport SMTP i sprawdź filtry spamu, jeśli wiadomość nie została odbiorona.
+**Najpierw przeprowadź próbę na osobnej instalacji.**
 
-## Pomoc prywatna
+**Najpierw zabezpiecz pliki i bazę danych w miejscu docelowym, tworząc ich kopię.** Import używa `DROP TABLE IF EXISTS` i zastępuje tabele o tych samych nazwach. Nowsze dane mogą zostać bezpowrotnie utracone.
 
-RESLVD udziela pomocy wyłącznie w języku angielskim i niemieckim.
+1. Rozpakuj ZIP. Sprawdź witrynę, datę i zakres w `manifest.json`.
+2. Skopiuj zawartość `site/` do katalogu WordPressa. Jeśli `wp-config.php` był poziom wyżej, umieść tam `external-config/wp-config.php`.
+3. Rozpakuj **wszystkie** strumienie gzip z `database.sql.gz`. W pustym katalogu roboczym wykonaj `gzip -dc database.sql.gz > database.sql`.
+4. Sprawdź **docelową bazę danych**. Zaimportuj plik SQL za pomocą klienta MySQL lub MariaDB.
+5. Sprawdź dane logowania i prefiks tabel w `wp-config.php` oraz adresy URL witryny. Przy zmianie domeny użyj narzędzia do wyszukiwania i zamiany obsługującego dane serializowane.
+6. Zaloguj się i sprawdź strony, wpisy, obrazki oraz najważniejsze funkcje.
 
-Kopie zapasowe powstają lokalnie, bez połączenia z pomocą techniczną. Aby skontaktować się z RESLVD przez HTTPS, otwórz **Easy Backup → Pomoc**. Po wysłaniu formularza RESLVD otrzymuje adres URL witryny, pseudonimizowany identyfikator administratora i szczegóły zgłoszenia. Wtyczka nie załącza kopii zapasowych ani dzienników. Nigdy nie podawaj haseł ani innych poufnych informacji w zgłoszeniu.
+## Wymagania
 
-Dane systemowe są opcjonalne. Otwórz **Moje zgłoszenia**, aby przeczytać odpowiedzi lub zadać kolejne pytanie. Możesz też napisać na adres [hello@reslvd.com](mailto:hello@reslvd.com). Więcej informacji znajdziesz w sekcji [Pomoc i prywatność](https://reslvd.com/support/).
+- Pojedyncza witryna z WordPressem 6.4 lub nowszym, 64-bitowy PHP od wersji 7.4 i zlib z `gzencode()`. Duże archiwa korzystają z ZIP64.
+- **Lokalny ZIP** — Prywatny katalog z prawem zapisu. W systemie Unix musi obsługiwać uprawnienia `0700`. Sprawdź, czy aliasy serwera WWW nie udostępniają katalogu publicznie.
+- Uprawnienia administratora (`manage_options`). WordPress dodatkowo zabezpiecza żądania za pomocą tokenów nonce. **Zapisz ZIP na komputerze** (`install_plugins`).
+- Po odinstalowaniu wtyczki katalog pozostaje na serwerze. Przed usunięciem zachowaj kopię poza serwerem.
+
+## Informacje techniczne
+
+**Lokalny ZIP** · **Miejsce.** Uwzględnij nieskompresowane pliki, eksport SQL w gzip, pliki tymczasowe i poprzednią kopię.
+
+**Lokalny ZIP** · **Przebieg.** Kopia powstaje etapami bez użycia Bash, `mysqldump` ani cron. Pliki robocze pozostają w prywatnym katalogu. Eksport pomija identyfikator bieżącego zadania.
+
+**Spójność.** Tabele są odczytywane kolejno. Nowe zamówienia mogą zmienić dane. W razie potrzeby wstrzymaj zapis i wykonaj dodatkową spójną kopię serwera. Sumy CRC w ZIP nie zastępują próby przywrócenia.
+
+**E-mail.** Przyjęcie wiadomości przez `wp_mail()` nie gwarantuje dostarczenia. Sprawdź adres, spam i ustawienia SMTP.
+
+## Pomoc
+
+Pomoc tylko w języku angielskim i niemieckim.
+
+Otwórz **Easy Backup → Pomoc** lub napisz na [hello@reslvd.com](mailto:hello@reslvd.com). Odpowiedzi znajdziesz w sekcji **Moje zgłoszenia**.
+
+Formularz przesyła do RESLVD przez HTTPS adres witryny, pseudonimowy identyfikator konta i dane zgłoszenia. RESLVD weryfikuje żądanie za pośrednictwem witryny. Wersje wtyczki, WordPressa i PHP oraz stan zlib są opcjonalne. Tworzenie kopii nie wymaga połączenia z pomocą techniczną.
+
+Kopie i dzienniki nie są dołączane. Nie wysyłaj haseł, dzienników ani prywatnych plików. [Pomoc i prywatność](https://reslvd.com/support/)
 
 ## Wesprzyj Easy Backup
 
-**[Postaw mi kawę. A może dwie?](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Bardzo dziękuję ♥
+**[Postaw mi kawę. A może dwie?](https://www.paypal.com/donate/?business=reslvd%40proton.me&item_name=RESLVD%20Easy%20Backup&currency_code=CHF)** Dziękuję! ♥
 
 ## Licencja
 
-GPL-2.0-or-later · [LICENSE.txt](../LICENSE.txt)
+GPL-2.0-or-later · [Treść licencji](../LICENSE.txt)
 
-## Plugin Check i nazwa katalogu wtyczki
+## Plugin Check zgłasza starą nazwę katalogu
 
-Jeśli Plugin Check oczekuje `reslvd-manual-backup`, a domena tekstowa to `reslvd-easy-backup`, upewnij się, że zaznaczyłeś nowy plugin w **Narzędzia → Plugin Check**, a nie wersję z przestarzałym kodem. Plugin powinien znajdować się w `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php`. Deaktywuj stary plugin i zainstaluj nową wersję ZIP z **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Po potwierdzeniu, że nowa instalacja działa, usunąć katalog nieaktywnego starych wtyczek; nigdy nie usuwać katalogu prywatnego magazynu kopii zapasowych.
+Jeśli Plugin Check oczekuje `reslvd-manual-backup`, wybierz bieżącą instalację w sekcji **Narzędzia → Plugin Check**. Prawidłowa ścieżka to `wp-content/plugins/reslvd-easy-backup/reslvd-easy-backup.php`.
 
-Podczas zgłaszania wtyczki do WordPress.org zespół weryfikujący musi przydzielić wnioskowany identyfikator odnośnika `reslvd-easy-backup`. Plik ZIP nie może zmienić odnośnika zarezerwowanego na WordPress.org. Nazwa wtyczki to nadal **RESLVD Easy Backup**, a jej domena tekstowa to `reslvd-easy-backup`.
+Wyłącz starą wersję i zainstaluj aktualne archiwum ZIP. Sprawdź instalację przed usunięciem starego katalogu wtyczki. **Zachowaj prywatny katalog kopii.**
+
+Nazwa to **RESLVD Easy Backup**, a domena tłumaczeń to `reslvd-easy-backup`. Nazwę katalogu przydziela zespół WordPress.org. Zmiana nazwy pliku ZIP na nią nie wpływa.

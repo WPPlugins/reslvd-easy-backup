@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <img class="rb-pro-art" alt="" width="116" height="116" loading="lazy" src="<?php echo esc_url( plugins_url( 'assets/pro-icon.svg', RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' ) ); ?>" />
         <div class="rb-pro-copy">
             <div class="rb-pro-name"><?php esc_html_e( 'Easy Backup Pro', 'reslvd-easy-backup' ); ?></div>
-            <h2 id="rb-pro-title"><?php esc_html_e( 'Back up automatically.', 'reslvd-easy-backup' ); ?> <span><?php esc_html_e( 'Restore with confidence.', 'reslvd-easy-backup' ); ?></span></h2>
+            <h2 id="rb-pro-title"><?php esc_html_e( 'Back up automatically.', 'reslvd-easy-backup' ); ?> <span><?php esc_html_e( 'Restore an earlier version.', 'reslvd-easy-backup' ); ?></span></h2>
         </div>
         <ul class="rb-pro-benefits">
             <li>
@@ -31,8 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <circle cx="20" cy="20" r="6.2" fill="#241b4a"/><path d="M20 17v3l2 1"/>
                 </svg>
                 <div>
-                    <strong><?php esc_html_e( 'On your schedule', 'reslvd-easy-backup' ); ?></strong>
-                    <p><?php esc_html_e( 'Run backups hourly, every 12 hours, daily or weekly.', 'reslvd-easy-backup' ); ?></p>
+                    <strong><?php esc_html_e( 'Your schedule', 'reslvd-easy-backup' ); ?></strong>
+                    <p><?php esc_html_e( 'Hourly, every 12 hours, daily or weekly.', 'reslvd-easy-backup' ); ?></p>
                 </div>
             </li>
             <li>
@@ -41,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 </svg>
                 <div>
                     <strong><?php esc_html_e( 'Up to 90 restore points', 'reslvd-easy-backup' ); ?></strong>
-                    <p><?php esc_html_e( 'Choose an earlier version and test it before you restore.', 'reslvd-easy-backup' ); ?></p>
+                    <p><?php esc_html_e( 'Test an earlier version of your site before restoring it.', 'reslvd-easy-backup' ); ?></p>
                 </div>
             </li>
             <li>
@@ -50,8 +50,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <rect x="10" y="12" width="8" height="7" rx="1.5"/><path d="M11.5 12v-2a2.5 2.5 0 0 1 5 0v2"/>
                 </svg>
                 <div>
-                    <strong><?php esc_html_e( 'Encrypted off-site copies', 'reslvd-easy-backup' ); ?></strong>
-                    <p><?php esc_html_e( 'Use your own NAS, SFTP, WebDAV or S3-compatible storage.', 'reslvd-easy-backup' ); ?></p>
+                    <strong><?php esc_html_e( 'Encrypted copies', 'reslvd-easy-backup' ); ?></strong>
+                    <p><?php esc_html_e( 'Use your NAS, SFTP, WebDAV or S3-compatible storage.', 'reslvd-easy-backup' ); ?></p>
                 </div>
             </li>
         </ul>
@@ -80,42 +80,57 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <td><?php esc_html_e( 'Manual, hourly, every 12 hours, daily or weekly', 'reslvd-easy-backup' ); ?></td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e( 'Local history', 'reslvd-easy-backup' ); ?></th>
-                    <td><?php esc_html_e( 'Latest backup only', 'reslvd-easy-backup' ); ?></td>
+                    <th scope="row"><?php esc_html_e( 'Backup history', 'reslvd-easy-backup' ); ?></th>
+                    <td><?php esc_html_e( 'Latest completed backup', 'reslvd-easy-backup' ); ?></td>
                     <td><?php esc_html_e( 'Up to 90 restore points', 'reslvd-easy-backup' ); ?></td>
                 </tr>
                 <tr>
                     <th scope="row"><?php esc_html_e( 'Files', 'reslvd-easy-backup' ); ?></th>
-                    <td><?php esc_html_e( 'Full ZIP each time', 'reslvd-easy-backup' ); ?></td>
-                    <td><?php esc_html_e( 'Incremental backups of changed files', 'reslvd-easy-backup' ); ?></td>
+                    <td><?php esc_html_e( 'A full ZIP every time', 'reslvd-easy-backup' ); ?></td>
+                    <td><?php esc_html_e( 'Only new and changed files after the first backup', 'reslvd-easy-backup' ); ?></td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e( 'Storage', 'reslvd-easy-backup' ); ?></th>
-                    <td><?php esc_html_e( 'Local ZIP', 'reslvd-easy-backup' ); ?></td>
-                    <td><?php esc_html_e( 'Local backups and encrypted copies on your own NAS, SFTP, WebDAV or S3-compatible storage', 'reslvd-easy-backup' ); ?></td>
+                    <th scope="row"><?php esc_html_e( 'Storage location', 'reslvd-easy-backup' ); ?></th>
+                    <td><?php esc_html_e( 'ZIP on your server', 'reslvd-easy-backup' ); ?><br><?php esc_html_e( 'Save ZIP to computer', 'reslvd-easy-backup' ); ?></td>
+                    <td><?php esc_html_e( 'Local backups plus encrypted copies on a NAS or S3-compatible storage, or via SFTP or WebDAV', 'reslvd-easy-backup' ); ?></td>
                 </tr>
                 <tr>
                     <th scope="row"><?php esc_html_e( 'Recovery', 'reslvd-easy-backup' ); ?></th>
-                    <td><?php esc_html_e( 'Manual restore guide', 'reslvd-easy-backup' ); ?></td>
-                    <td><?php esc_html_e( 'Test restores and offline recovery tools', 'reslvd-easy-backup' ); ?></td>
+                    <td><?php esc_html_e( 'Manual restore with a guide', 'reslvd-easy-backup' ); ?></td>
+                    <td><?php esc_html_e( 'Test restores and offline recovery', 'reslvd-easy-backup' ); ?><br><?php esc_html_e( 'Import from Free', 'reslvd-easy-backup' ); ?> · <?php esc_html_e( 'Selective restore and migration', 'reslvd-easy-backup' ); ?></td>
                 </tr>
                 <tr>
                     <th scope="row"><?php esc_html_e( 'Price', 'reslvd-easy-backup' ); ?></th>
-                    <td><?php esc_html_e( 'CHF 0', 'reslvd-easy-backup' ); ?></td>
+                    <td><?php esc_html_e( 'Free of charge', 'reslvd-easy-backup' ); ?></td>
                     <td><?php esc_html_e( 'CHF 49 once (planned)', 'reslvd-easy-backup' ); ?></td>
                 </tr>
             </tbody>
         </table>
         <div class="rb-pro-offer">
             <div>
-                <strong><?php esc_html_e( 'One-time purchase, no subscription', 'reslvd-easy-backup' ); ?></strong>
-                <p><?php esc_html_e( 'Includes the purchased Pro release and support for one site. Future feature releases are sold separately.', 'reslvd-easy-backup' ); ?>
-                    <?php esc_html_e( 'RESLVD provides support in English and German only.', 'reslvd-easy-backup' ); ?></p>
-                <p><?php esc_html_e( 'Separate plugin for a single WordPress site. Requires 64-bit PHP 8.2 or later.', 'reslvd-easy-backup' ); ?></p>
+                <strong><?php esc_html_e( 'Pay once, no subscription', 'reslvd-easy-backup' ); ?></strong>
+                <p><?php esc_html_e( 'Includes the purchased Pro version and support for one site. Future feature releases cost extra.', 'reslvd-easy-backup' ); ?>
+                    <?php esc_html_e( 'Support is available in English and German only.', 'reslvd-easy-backup' ); ?></p>
+                <p><?php esc_html_e( 'Separate plugin for one WordPress site. Requires 64-bit PHP 8.2 or later.', 'reslvd-easy-backup' ); ?></p>
             </div>
-            <a class="rb-pro-contact" href="<?php echo esc_url( 'mailto:hello@reslvd.com?subject=Easy%20Backup%20Pro' ); ?>">
-                <?php esc_html_e( 'Ask about Pro', 'reslvd-easy-backup' ); ?>
-                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-mail"></use></svg>
+            <?php
+            $checks = array(
+                'PHP 8.2+' => PHP_VERSION_ID >= 80200 && PHP_INT_SIZE >= 8,
+                'ZipArchive' => class_exists( 'ZipArchive' ),
+                'zlib' => function_exists( 'gzencode' ),
+                'OpenSSL AES-256-GCM' => function_exists( 'openssl_get_cipher_methods' ) && in_array( 'aes-256-gcm', openssl_get_cipher_methods(), true ),
+                'Sodium' => extension_loaded( 'sodium' ),
+                'MySQLi' => extension_loaded( 'mysqli' ),
+                'WordPress' => current_user_can( 'install_plugins' ) && ! is_multisite(),
+            );
+            ?>
+            <div class="reb-requirements"><strong><?php esc_html_e( 'Pro hosting check', 'reslvd-easy-backup' ); ?></strong>
+            <p><?php foreach ( $checks as $feature => $ok ) : ?>
+                <span><?php echo esc_html( ( $ok ? '✓ ' : '⚠ ' ) . $feature ); ?></span>
+            <?php endforeach; ?></p></div>
+            <a target="_blank" rel="noopener noreferrer" class="rb-pro-contact" href="<?php echo esc_url( 'https://reslvd.com/reslvd-easy-backup-pro/' ); ?>">
+                <?php esc_html_e( 'Explore Pro', 'reslvd-easy-backup' ); ?>
+                <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>
             </a>
         </div>
     </div>

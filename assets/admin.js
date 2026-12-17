@@ -212,7 +212,126 @@
         notice.append(icon, text);
     }
 
+    // Desktop browsers can write each block immediately. Else keep only
+    // encrypted blocks in tab memory until the final Blob is assembled.
+    async function portableExport(config, action, report, signal) {
+        const t = config.strings;
+        if (!window.isSecureContext || !window.crypto?.subtle) throw new Error(t.secure);
+        const mode = 'full';
+        const scope = settings.elements.scope.value;
+        const filename = 'easy-backup-' + mode + '-' + new Date().toISOString().replace(/[:.]/g, '-') + '.zip';
+        let stream;
+        const index = [], blocks = [];
+        let size = 0, cursor = '';
+        const decode = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+        try {
+            if (window.top === window && typeof window.showSaveFilePicker === 'function') {
+                const file = await window.showSaveFilePicker({ suggestedName: filename,
+                    types: [{description:'ZIP', accept:{'application/zip':['.zip']}}] });
+                stream = await file.createWritable();
+            }
+            const key = await crypto.subtle.generateKey({name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
+            const seal = async bytes => {
+                const iv = crypto.getRandomValues(new Uint8Array(12));
+                return {iv, bytes:await crypto.subtle.encrypt({name:'AES-GCM',iv}, key, bytes)};
+            };
+            const open = record => crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv}, key, record.bytes);
+            do {
+                const body = new URLSearchParams({action,nonce:config.nonce,cursor,scope,mode});
+                const response = await fetch(config.ajax || config.url, {method:'POST',body,signal,cache:'no-store',credentials:'same-origin',redirect:'error'});
+                const result = await response.json();
+                if (!result?.success || typeof result.data?.cursor !== 'string') throw new Error(t.stopped);
+                const part = result.data;
+                const data = decode(part.data);
+                const directory = decode(part.index);
+                size += data.length + directory.length;
+                if (!stream && size > 256 * 1024 * 1024) throw new Error(t.limit);
+                if (directory.length) index.push(await seal(directory));
+                if (data.length) {
+                    if (stream) await stream.write(data);
+                    else blocks.push(await seal(data));
+                }
+                report((size / 1048576).toFixed(1) + ' MiB');
+                cursor = part.cursor;
+                if (!cursor) {
+                    if (!part.tail || !index.length) throw new Error(t.stopped);
+                    const tail = decode(part.tail);
+                    if (stream) {
+                        for (const chunk of index) {
+                            if (signal.aborted) throw new DOMException('', 'AbortError');
+                            await stream.write(await open(chunk));
+                        }
+                        await stream.write(tail);
+                        if (signal.aborted) throw new DOMException('', 'AbortError');
+                        await stream.close();
+                        stream = null;
+                    } else {
+                        const parts = [];
+                        for (const chunk of blocks.concat(index)) {
+                            if (signal.aborted) throw new DOMException('', 'AbortError');
+                            parts.push(new Blob([await open(chunk)]));
+                        }
+                        if (signal.aborted) throw new DOMException('', 'AbortError');
+                        const link = document.createElement('a');
+                        link.href = URL.createObjectURL(new Blob([...parts,tail],{type:'application/zip'}));
+                        link.download = filename;
+                        document.body.append(link);
+                        link.click();
+                        link.remove();
+                        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+                    }
+                }
+            } while (cursor);
+        } finally {
+            if (stream) await stream.abort().catch(() => {});
+        }
+    }
+
+    const auto = document.getElementById('reb-auto');
+    const local = document.getElementById('reb-direct');
+    const stop = document.getElementById('reb-stop');
+    const size = document.getElementById('reb-size');
+    function storageChoice() {
+        document.getElementById('reb-custom').hidden = auto.checked;
+        document.getElementById('rb-path').required = !auto.checked;
+    }
+    if (auto) {
+        storageChoice();
+        auto.addEventListener('change', storageChoice);
+    }
+    if (local && window.isSecureContext && window.crypto?.subtle && (window.top !== window || typeof window.showSaveFilePicker !== 'function')) {
+        document.getElementById('reb-buffer').hidden = false;
+    }
+    local?.addEventListener('click', async () => {
+        if (running || active) return;
+        running = true;
+        controls();
+        const abort = new AbortController();
+        stop.hidden = false;
+        stop.disabled = false;
+        stop.onclick = () => abort.abort();
+        size.textContent = '…';
+        try {
+            await portableExport(RESLVD_EASY_BACKUP, 'reslvd_easy_backup_portable', value => { size.textContent = value; }, abort.signal);
+            showNotice(RESLVD_EASY_BACKUP.strings.finished, 'success');
+            if (pro && !dismissed) pro.hidden = false;
+        } catch (error) {
+            if (error.name !== 'AbortError') {
+                const t = RESLVD_EASY_BACKUP.strings;
+                const message = [t.limit, t.secure].includes(error.message) ? error.message : t.stopped;
+                showNotice(message, 'error');
+            }
+        } finally {
+            stop.hidden = true;
+            stop.onclick = null;
+            size.textContent = '';
+            running = false;
+            controls();
+        }
+    });
+
     function controls() {
+        if (local) local.disabled = running || active;
         start.disabled = running || active || start.dataset.unavailable === 'true';
         resume.hidden = !active;
         resume.disabled = running;
@@ -366,9 +485,13 @@
             const values = Object.fromEntries(new FormData(settings).entries());
             const data = await request('save', values);
             $('rb-path').value = data.path;
+            app.querySelectorAll('#rb-scope-summary [data-scope]').forEach(function (summary) {
+                summary.hidden = summary.dataset.scope !== values.scope;
+            });
             history(data.history);
             showNotice(data.message, 'success');
-            start.dataset.unavailable = 'false';
+            start.dataset.unavailable = data.path ? 'false' : 'true';
+            if (data.path) $('reb-storage-help')?.remove();
         } catch (e) {
             showNotice(e.message || RESLVD_EASY_BACKUP.strings.network, 'error');
         } finally {
