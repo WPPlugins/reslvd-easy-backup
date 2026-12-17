@@ -6,7 +6,7 @@ Sebelum memperbarui situs, simpan berkas WordPress dan basis data dalam satu ZIP
 
 ## Pengaturan awal
 
-1. Pasang **RESLVD Easy Backup** dari direktori WordPress atau unggah `reslvd-easy-backup.2.1.0.zip` melalui **Plugin → Tambah Plugin Baru → Unggah Plugin**. Aktifkan plugin.
+1. Pasang **RESLVD Easy Backup** dari direktori WordPress atau unggah `reslvd-easy-backup.2.1.1.zip` melalui **Plugin → Tambah Plugin Baru → Unggah Plugin**. Aktifkan plugin.
 2. **Easy Backup → Pengaturan** · **Pilih folder cadangan secara otomatis**.
 3. Di bagian **Tabel basis data**, pilihan **Dengan awalan WordPress** biasanya cukup. Jika Anda memilih **Semua tabel**, tabel aplikasi lain di basis data ini juga dicadangkan dan akan ditimpa saat pemulihan.
 4. Ingin menerima notifikasi? Periksa alamat email dan aktifkan notifikasi. Gunakan **Kirim email uji coba** untuk memeriksa penerimaan email tanpa menyimpan perubahan.

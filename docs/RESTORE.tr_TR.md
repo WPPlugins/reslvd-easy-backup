@@ -6,7 +6,7 @@ Güncellemeden önce WordPress dosyalarınızı ve veritabanınızı tek bir ZIP
 
 ## İlk kurulum
 
-1. **RESLVD Easy Backup** eklentisini WordPress dizininden kurun veya **Eklentiler → Yeni eklenti ekle → Eklenti yükle** yoluyla `reslvd-easy-backup.2.1.0.zip` dosyasını yükleyin. Eklentiyi etkinleştirin.
+1. **RESLVD Easy Backup** eklentisini WordPress dizininden kurun veya **Eklentiler → Yeni eklenti ekle → Eklenti yükle** yoluyla `reslvd-easy-backup.2.1.1.zip` dosyasını yükleyin. Eklentiyi etkinleştirin.
 2. **Easy Backup → Ayarlar** · **Yedekleme klasörünü otomatik seç**.
 3. **Veritabanı tabloları** bölümünde genellikle **WordPress ön ekli olanlar** yeterlidir. **Tüm tablolar** seçeneği, aynı veritabanındaki diğer uygulamaların tablolarını da yedekler. Geri yüklemede bu tabloların da üzerine yazılır.
 4. Bildirim almak için e-posta adresinizi kontrol edip bildirimleri açın. **Deneme e-postası gönder** ile ayarları kaydetmeden teslimatı sınayabilirsiniz.

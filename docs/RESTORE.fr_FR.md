@@ -6,7 +6,7 @@ Avant une mise à jour, enregistrez les fichiers WordPress et la base de donnée
 
 ## Configuration initiale
 
-1. Installez **RESLVD Easy Backup** depuis le répertoire WordPress ou téléversez `reslvd-easy-backup.2.1.0.zip` via **Extensions → Ajouter une extension → Téléverser une extension**. Activez l’extension.
+1. Installez **RESLVD Easy Backup** depuis le répertoire WordPress ou téléversez `reslvd-easy-backup.2.1.1.zip` via **Extensions → Ajouter une extension → Téléverser une extension**. Activez l’extension.
 2. **Easy Backup → Réglages** · **Choisir automatiquement le dossier de sauvegarde**.
 3. Sous **Tables de la base de données**, **Avec préfixe WordPress** suffit généralement. L’option **Toutes les tables** inclut les tables des autres applications de cette base. L’importation les remplacera aussi.
 4. Pour recevoir les notifications, vérifiez l’adresse et cochez la case. **Envoyer un e-mail de test** permet de tester l’envoi sans enregistrer les modifications.

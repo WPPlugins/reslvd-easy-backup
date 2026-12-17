@@ -6,7 +6,7 @@ Sla vóór een update je WordPress-bestanden en database op in één ZIP-bestand
 
 ## Eenmalig instellen
 
-1. Installeer **RESLVD Easy Backup** vanuit de WordPress-pluginbibliotheek of upload `reslvd-easy-backup.2.1.0.zip` via **Plugins → Nieuwe plugin toevoegen → Plugin uploaden**. Activeer de plugin.
+1. Installeer **RESLVD Easy Backup** vanuit de WordPress-pluginbibliotheek of upload `reslvd-easy-backup.2.1.1.zip` via **Plugins → Nieuwe plugin toevoegen → Plugin uploaden**. Activeer de plugin.
 2. **Easy Backup → Instellingen** · **Back-upmap automatisch kiezen**.
 3. Bij **Databasetabellen** volstaat meestal **Met WordPress-voorvoegsel**. Met **Alle tabellen** neem je ook tabellen van andere toepassingen in dezelfde database mee. Bij het terugzetten worden die ook vervangen.
 4. Wil je e-mail ontvangen? Controleer het adres en schakel meldingen in. Met **Testmail verzenden** test je de verzending zonder wijzigingen op te slaan.

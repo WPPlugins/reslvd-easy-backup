@@ -6,7 +6,7 @@ Antes de actualizar, guarda los archivos de WordPress y la base de datos en un Z
 
 ## Configuración inicial
 
-1. Instala **RESLVD Easy Backup** desde el directorio de WordPress o sube `reslvd-easy-backup.2.1.0.zip` en **Plugins → Agregar nuevo plugin → Subir plugin**. Activa el plugin.
+1. Instala **RESLVD Easy Backup** desde el directorio de WordPress o sube `reslvd-easy-backup.2.1.1.zip` en **Plugins → Agregar nuevo plugin → Subir plugin**. Activa el plugin.
 2. **Easy Backup → Configuración** · **Elegir automáticamente la carpeta de copias de seguridad**.
 3. En **Tablas de la base de datos** suele bastar con **Con prefijo de WordPress**. La opción **Todas las tablas** incluye también tablas de otras aplicaciones. Al importar la copia, esas tablas también se reemplazan.
 4. ¿Quieres recibir avisos? Comprueba la dirección y activa las notificaciones. **Enviar correo de prueba** te permite comprobar el envío sin guardar cambios.

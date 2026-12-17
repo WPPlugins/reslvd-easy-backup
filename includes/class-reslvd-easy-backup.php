@@ -1522,9 +1522,9 @@ final class RESLVD_Easy_Backup {
             </svg>
             <div class="rb-review-copy">
                 <h2 id="rb-review-title"><?php esc_html_e( 'How’s Easy Backup working for you?', 'reslvd-easy-backup' ); ?></h2>
-                <p><?php esc_html_e( 'What works well? Let me know on WordPress.org.', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
+                <p><?php esc_html_e( 'What worked well? What could be better? Your honest review helps other WordPress users.', 'reslvd-easy-backup' ); ?> <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-heart"></use></svg></p>
             </div>
-            <a class="rb-review-link" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/' ); ?>" target="_blank" rel="noopener noreferrer">
+            <a class="rb-review-link" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/reslvd-easy-backup/reviews/#new-post' ); ?>" target="_blank" rel="noopener noreferrer">
                 <?php esc_html_e( 'Leave a review', 'reslvd-easy-backup' ); ?>
                 <span class="screen-reader-text"><?php esc_html_e( 'on WordPress.org (opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
                 <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-external"></use></svg>

@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,6 +130,9 @@ Save your ZIP directly to your computer or let Easy Backup choose a protected se
 Version 2.0.1 brings backup messages, emails and guides in 13 languages. Your settings stay the same.
 
 == Changelog ==
+
+= 2.1.1 =
+* After a backup, the optional review link appears below the result. The download stays first.
 
 = 2.1.0 =
 * Save a ZIP directly to your computer, including on shared hosting.

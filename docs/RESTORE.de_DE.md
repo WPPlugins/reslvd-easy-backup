@@ -6,7 +6,7 @@ Sichere vor einem Update deine WordPress-Dateien und die Datenbank in einer ZIP-
 
 ## Einmal einrichten
 
-1. Installiere **RESLVD Easy Backup** über das WordPress-Verzeichnis. Alternativ wählst du `reslvd-easy-backup.2.1.0.zip` unter **Plugins → Neues Plugin hinzufügen → Plugin hochladen** aus. Aktiviere das Plugin.
+1. Installiere **RESLVD Easy Backup** über das WordPress-Verzeichnis. Alternativ wählst du `reslvd-easy-backup.2.1.1.zip` unter **Plugins → Neues Plugin hinzufügen → Plugin hochladen** aus. Aktiviere das Plugin.
 2. **Easy Backup → Einstellungen** · **Backup-Ordner automatisch auswählen**.
 3. Unter **Datenbanktabellen** genügt meist **Mit WordPress-Präfix**. **Alle Tabellen** sichert auch Tabellen anderer Anwendungen in derselben Datenbank. Beim Import werden diese ebenfalls ersetzt.
 4. Möchtest du E-Mails erhalten? Prüfe die Adresse und aktiviere die Benachrichtigungen. Mit **Test-E-Mail senden** prüfst du den Versand, ohne Änderungen zu speichern.

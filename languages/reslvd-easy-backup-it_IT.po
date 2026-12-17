@@ -2,8 +2,8 @@
 # Distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: RESLVD Easy Backup 2.1.0\n"
-"PO-Revision-Date: 2026-12-17 09:27+0100\n"
+"Project-Id-Version: RESLVD Easy Backup 2.1.1\n"
+"PO-Revision-Date: 2026-12-17 10:00+0000\n"
 "Last-Translator: RESLVD Easy Backup\n"
 "Language-Team: it_IT\n"
 "Language: it_IT\n"
@@ -628,8 +628,8 @@ msgid "How’s Easy Backup working for you?"
 msgstr "Come ti trovi con Easy Backup?"
 
 #: includes/class-reslvd-easy-backup.php:1525
-msgid "What works well? Let me know on WordPress.org."
-msgstr "Cosa ti piace? Raccontamelo su WordPress.org."
+msgid "What worked well? What could be better? Your honest review helps other WordPress users."
+msgstr "Cosa ha funzionato bene? Cosa possiamo migliorare? Una recensione sincera aiuta chi usa WordPress."
 
 #: includes/class-reslvd-easy-backup.php:1528
 msgid "Leave a review"

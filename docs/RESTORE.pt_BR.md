@@ -6,7 +6,7 @@ Antes de atualizar, salve os arquivos do WordPress e o banco de dados em um ZIP.
 
 ## Configuração inicial
 
-1. Instale o **RESLVD Easy Backup** pelo diretório do WordPress ou envie `reslvd-easy-backup.2.1.0.zip` em **Plugins → Adicionar plugin → Enviar plugin**. Ative o plugin.
+1. Instale o **RESLVD Easy Backup** pelo diretório do WordPress ou envie `reslvd-easy-backup.2.1.1.zip` em **Plugins → Adicionar plugin → Enviar plugin**. Ative o plugin.
 2. **Easy Backup → Configurações** · **Escolher automaticamente a pasta de backups**.
 3. Em **Tabelas do banco de dados**, **Com prefixo do WordPress** costuma bastar. A opção **Todas as tabelas** inclui tabelas de outros aplicativos no mesmo banco. A importação também as substitui.
 4. Quer receber avisos? Confira o endereço e ative as notificações. Use **Enviar e-mail de teste** para testar o envio sem salvar alterações.

@@ -6,7 +6,7 @@ Trước khi cập nhật, hãy lưu các tệp WordPress và cơ sở dữ li�
 
 ## Thiết lập lần đầu
 
-1. Cài **RESLVD Easy Backup** từ thư mục plugin WordPress hoặc tải `reslvd-easy-backup.2.1.0.zip` lên qua **Plugin → Thêm plugin mới → Tải plugin lên**. Kích hoạt plugin.
+1. Cài **RESLVD Easy Backup** từ thư mục plugin WordPress hoặc tải `reslvd-easy-backup.2.1.1.zip` lên qua **Plugin → Thêm plugin mới → Tải plugin lên**. Kích hoạt plugin.
 2. **Easy Backup → Cài đặt** · **Tự động chọn thư mục sao lưu**.
 3. Trong mục **Bảng cơ sở dữ liệu**, thường chỉ cần chọn **Có tiền tố WordPress**. Nếu chọn **Tất cả các bảng**, các bảng của ứng dụng khác trong cùng cơ sở dữ liệu cũng được sao lưu và sẽ bị ghi đè khi khôi phục.
 4. Để nhận thông báo, hãy kiểm tra địa chỉ email và bật thông báo. Dùng **Gửi email thử** để thử nhận thư mà không cần lưu thay đổi.

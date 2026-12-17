@@ -140,7 +140,15 @@
         });
     }
 
+    // Keep one invitation. Only a finished backup brings it up to the result.
+    const review = $('rb-review');
+    function positionReview(completed) {
+        const anchor = completed ? notice : $('rb-settings-panel');
+        if (review && anchor && anchor.nextElementSibling !== review) anchor.after(review);
+    }
+
     function showNotice(text, type) {
+        positionReview(false);
         notice.textContent = text;
         notice.className = 'rb-notice ' + (type === 'error' ? 'rb-error' : 'rb-success');
         notice.hidden = !text;
@@ -184,6 +192,7 @@
         const archive = Array.isArray(items) && items.length ? items[0] : null;
         if (!archive || !archive.id) {
             showNotice(RESLVD_EASY_BACKUP.strings.readyFallback, 'success');
+            positionReview(true);
             return;
         }
 
@@ -210,6 +219,7 @@
             text.appendChild(detail);
         }
         notice.append(icon, text);
+        positionReview(true);
     }
 
     // Desktop browsers can write each block immediately. Else keep only
@@ -306,6 +316,7 @@
         if (running || active) return;
         running = true;
         controls();
+        showNotice('', '');
         const abort = new AbortController();
         stop.hidden = false;
         stop.disabled = false;
@@ -314,6 +325,7 @@
         try {
             await portableExport(RESLVD_EASY_BACKUP, 'reslvd_easy_backup_portable', value => { size.textContent = value; }, abort.signal);
             showNotice(RESLVD_EASY_BACKUP.strings.finished, 'success');
+            positionReview(true);
             if (pro && !dismissed) pro.hidden = false;
         } catch (error) {
             if (error.name !== 'AbortError') {

@@ -6,7 +6,7 @@ Przed aktualizacją zapisz pliki WordPressa i bazę danych w jednym archiwum ZIP
 
 ## Pierwsza konfiguracja
 
-1. Zainstaluj **RESLVD Easy Backup** z katalogu WordPressa lub prześlij `reslvd-easy-backup.2.1.0.zip` w sekcji **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Włącz wtyczkę.
+1. Zainstaluj **RESLVD Easy Backup** z katalogu WordPressa lub prześlij `reslvd-easy-backup.2.1.1.zip` w sekcji **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Włącz wtyczkę.
 2. **Easy Backup → Ustawienia** · **Automatycznie wybierz folder kopii zapasowych**.
 3. W sekcji **Tabele bazy danych** zwykle wystarczy opcja **Z prefiksem WordPressa**. Opcja **Wszystkie tabele** obejmuje też tabele innych aplikacji w tej bazie. Import zastąpi również te tabele.
 4. Chcesz otrzymywać powiadomienia? Sprawdź adres i zaznacz pole wyboru. Opcja **Wyślij e-mail testowy** sprawdza wysyłkę bez zapisywania zmian.
