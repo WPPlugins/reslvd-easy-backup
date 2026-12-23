@@ -14,7 +14,7 @@ trait RESLVD_Easy_Backup_Portable {
         nocache_headers();
         try {
             self::ensure_compatible();
-            if ( ( ! is_ssl() && ! in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ) || 'POST' !== $_SERVER['REQUEST_METHOD'] || get_option( self::ACTIVE ) || ! current_user_can( 'install_plugins' ) ) {
+            if ( ( ! is_ssl() && ! in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ) || ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] || get_option( self::ACTIVE ) || ! current_user_can( 'install_plugins' ) ) {
                 throw new RuntimeException();
             }
             $cursor = isset( $_POST['cursor'] ) && is_string( $_POST['cursor'] ) ? wp_unslash( $_POST['cursor'] ) : '';
@@ -40,6 +40,8 @@ trait RESLVD_Easy_Backup_Portable {
             if ( 'full' !== $mode ) {
                 throw new RuntimeException();
             }
+            // Check the actual download selection before sending any archive bytes.
+            self::database_tables( $scope );
             $state = array(
                 'mode' => $mode, 'dirs' => array( array( '', 0, '' ) ), 'stage' => 'files',
                 'offset' => 0, 'count' => 0, 'central' => 0, 'files' => 0, 'outer' => false,

@@ -2,7 +2,7 @@
 # Distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: RESLVD Easy Backup 2.1.2\n"
+"Project-Id-Version: RESLVD Easy Backup 2.1.3-rc1\n"
 "PO-Revision-Date: 2026-12-17 10:43+0000\n"
 "Last-Translator: RESLVD Easy Backup\n"
 "Language-Team: de_DE\n"
@@ -1261,3 +1261,31 @@ msgstr "Hosting für Pro prüfen"
 #: includes/class-reslvd-easy-backup.php:1681
 msgid "The browser encrypts temporary data with AES-GCM."
 msgstr "Der Browser verschlüsselt den Zwischenspeicher mit AES-GCM."
+
+#: includes/class-reslvd-easy-backup.php
+msgid "Checking PHP and the saved table selection…"
+msgstr "PHP und gespeicherte Tabellenauswahl werden geprüft…"
+
+#: includes/class-reslvd-easy-backup.php
+msgid "PHP requirements passed. Selected database tables: %d."
+msgstr "PHP-Voraussetzungen erfüllt. Ausgewählte Datenbanktabellen: %d."
+
+#: includes/class-reslvd-easy-backup.php
+msgid "Files, free space, table contents and restore have not been tested."
+msgstr "Dateien, freier Speicherplatz, Tabelleninhalte und Wiederherstellung wurden nicht geprüft."
+
+#: includes/class-reslvd-easy-backup.php
+msgid "Check saved backup setup"
+msgstr "Gespeicherte Backup-Einstellungen prüfen"
+
+#: includes/class-reslvd-easy-backup.php
+msgid "Checks PHP and the saved table selection without creating a backup. Save changed settings before checking."
+msgstr "Prüft PHP und die gespeicherte Tabellenauswahl, ohne ein Backup zu erstellen. Speichere geänderte Einstellungen vor der Prüfung."
+
+#: includes/class-reslvd-easy-backup.php
+msgid "The database table list could not be read. Check database permissions or contact your host."
+msgstr "Die Datenbanktabellen konnten nicht aufgelistet werden. Prüfe die Datenbankrechte oder kontaktiere deinen Hoster."
+
+#: includes/class-reslvd-easy-backup.php
+msgid "The selected database includes views that Easy Backup cannot export."
+msgstr "Die gewählte Datenbankauswahl enthält Views, die Easy Backup nicht exportieren kann."

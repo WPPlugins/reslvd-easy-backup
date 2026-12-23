@@ -711,6 +711,9 @@
 .reb-auto-field {display:flex;align-items:center;gap:9px;margin:0 0 18px;line-height:1.5;font-weight:600}
 .reb-portable-actions > * {min-width:0;max-width:100%;box-sizing:border-box}
 .reb-portable-actions .button {height:auto;line-height:1.4;padding:9px 15px}
+.reslvd-easy-backup .rb-setup-check { margin-top: 18px; }
+.reslvd-easy-backup .rb-setup-check .button { max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; }
+.reslvd-easy-backup .rb-setup-check .description { margin: 7px 0; }
 .reb-storage-ok {font-size:13px;font-weight:600;line-height:1.45}
 .reslvd-easy-backup .rb-card .reb-storage-ok {color:#14714c}
 .reslvd-easy-backup .rb-invite {min-height:0;padding-block:10px;gap:16px;grid-template-columns:auto minmax(0,1fr) auto}

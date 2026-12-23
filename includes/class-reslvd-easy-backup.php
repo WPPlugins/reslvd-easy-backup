@@ -35,6 +35,7 @@ final class RESLVD_Easy_Backup {
         add_filter( 'reb_local_import_zip', array( __CLASS__, 'latest_for_pro' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_portable', array( __CLASS__, 'portable_download' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_save', array( __CLASS__, 'ajax_save' ) );
+        add_action( 'wp_ajax_reslvd_easy_backup_preflight', array( __CLASS__, 'ajax_preflight' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_start', array( __CLASS__, 'ajax_start' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_step', array( __CLASS__, 'ajax_step' ) );
         add_action( 'wp_ajax_reslvd_easy_backup_cancel', array( __CLASS__, 'ajax_cancel' ) );
@@ -78,6 +79,31 @@ final class RESLVD_Easy_Backup {
 
     private static function show_pro_comparison() {
         return ! defined( 'REB_PRO_VERSION' );
+    }
+
+    /** Link to the bundled guide in the administrator's language. */
+    private static function restore_guide_url() {
+        $locale_parts = explode( '_', determine_locale() );
+        $locale = implode( '_', array_slice( $locale_parts, 0, 2 ) );
+        $guides = array(
+            'de' => 'de_DE',
+            'es' => 'es_ES',
+            'fr' => 'fr_FR',
+            'id' => 'id_ID',
+            'it' => 'it_IT',
+            'ja' => 'ja',
+            'nl' => 'nl_NL',
+            'pl' => 'pl_PL',
+            'pt' => 'pt_BR',
+            'ru' => 'ru_RU',
+            'tr' => 'tr_TR',
+            'vi' => 'vi',
+        );
+        if ( ! in_array( $locale, array( 'de_CH', 'es_MX' ), true ) ) {
+            $locale = isset( $guides[ $locale_parts[0] ] ) ? $guides[ $locale_parts[0] ] : '';
+        }
+        $guide = 'docs/RESTORE' . ( $locale ? '.' . $locale : '' ) . '.md';
+        return plugins_url( $guide, RESLVD_EASY_BACKUP_DIR . 'reslvd-easy-backup.php' );
     }
 
     /** Keep bookmarks to the former Tools page working without a second menu entry. */
@@ -170,6 +196,7 @@ final class RESLVD_Easy_Backup {
                 'network' => __( 'Couldn’t read the server’s response. Reload the page and select “Resume” if a backup is in progress.', 'reslvd-easy-backup' ),
                 'confirmCancel' => __( 'Cancel this backup? You’ll lose your progress. Your last completed backup will stay on the server.', 'reslvd-easy-backup' ),
                 'confirmDelete' => __( 'Permanently delete this backup from the server? Downloaded copies won’t be affected.', 'reslvd-easy-backup' ),
+                'checkingSetup' => __( 'Checking PHP and the saved table selection…', 'reslvd-easy-backup' ),
             ),
         ) );
     }
@@ -296,7 +323,7 @@ final class RESLVD_Easy_Backup {
         throw new RuntimeException( __('Save a ZIP to your computer or choose a server folder in settings.', 'reslvd-easy-backup'), 0, $last );
     }
 
-    private static function settings() {
+    private static function settings( $persist_migration = true ) {
         // Import settings from the previous standalone plugin without deleting its backups.
         $settings = get_option( self::SETTINGS, null );
         if ( null === $settings ) {
@@ -305,7 +332,7 @@ final class RESLVD_Easy_Backup {
             if ( ! is_array( $settings ) || empty( $settings ) ) {
                 $settings = get_option( 'easybackup_settings', array() );
             }
-            if ( is_array( $settings ) && ! empty( $settings ) ) {
+            if ( $persist_migration && is_array( $settings ) && ! empty( $settings ) ) {
                 update_option( self::SETTINGS, $settings, false );
             }
         }
@@ -773,15 +800,21 @@ final class RESLVD_Easy_Backup {
         @chmod( $path, 0600 );
     }
 
-    private static function database_init( $storage, &$job, $scope = null ) {
+    /** List supported tables without starting an export or writing temporary files. */
+    private static function database_tables( $scope, $include_details = true ) {
         global $wpdb;
+        if ( ! in_array( $scope, array( 'prefix', 'all' ), true ) ) {
+            throw new RuntimeException( __( 'Invalid selection. Check Database tables in Settings.', 'reslvd-easy-backup' ) );
+        }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A backup must export live schema/rows; SHOW is read-only and caching could produce an inconsistent dump.
         $tables = $wpdb->get_results( 'SHOW FULL TABLES', ARRAY_N );
         if ( ! is_array( $tables ) || $wpdb->last_error ) {
+            if ( ! $include_details ) {
+                throw new RuntimeException( __( 'The database table list could not be read. Check database permissions or contact your host.', 'reslvd-easy-backup' ) );
+            }
             /* translators: %s: Database error. */
             throw new RuntimeException( sprintf( __( 'Can’t list database tables: %s', 'reslvd-easy-backup' ), esc_html( $wpdb->last_error ) ) );
         }
-        $scope = $scope ?? self::settings()['scope'];
         $result = array();
         $views = array();
         foreach ( $tables as $table ) {
@@ -796,6 +829,9 @@ final class RESLVD_Easy_Backup {
             $result[] = $name;
         }
         if ( $views ) {
+            if ( ! $include_details ) {
+                throw new RuntimeException( __( 'The selected database includes views that Easy Backup cannot export.', 'reslvd-easy-backup' ) );
+            }
             /* translators: %s: Database view names. */
             throw new RuntimeException( sprintf( __( 'These database views can’t be exported: %s', 'reslvd-easy-backup' ), esc_html( implode( ", ", array_slice( $views, 0, 4 ) ) ) ) );
         }
@@ -803,7 +839,13 @@ final class RESLVD_Easy_Backup {
             throw new RuntimeException( __( 'No tables match this prefix. Check your table selection.', 'reslvd-easy-backup' ) );
         }
         sort( $result, SORT_STRING );
-        $job['tables'] = $result;
+        return $result;
+    }
+
+    private static function database_init( $storage, &$job, $scope = null ) {
+        global $wpdb;
+        // Recheck at export time: schema may have changed since the early check.
+        $job['tables'] = self::database_tables( $scope ?? self::settings()['scope'] );
         $job['table_index'] = 0;
         $job['row_offset'] = 0;
         $job['row_count'] = 0;
@@ -1266,11 +1308,39 @@ final class RESLVD_Easy_Backup {
         }
     }
 
+    /** A limited, read-only check of saved settings; never a restore guarantee. */
+    public static function ajax_preflight() {
+        self::authorize_ajax();
+        global $wpdb;
+        try {
+            self::ensure_compatible();
+            $settings = self::settings( false );
+            // Keep raw SQL diagnostics out of the JSON response even with WP_DEBUG_DISPLAY.
+            $previous_suppression = $wpdb->suppress_errors( true );
+            try {
+                $tables = self::database_tables( $settings['scope'], false );
+            } finally {
+                $wpdb->suppress_errors( $previous_suppression );
+            }
+            wp_send_json_success( array(
+                /* translators: %d: Number of selected database tables. */
+                'message' => sprintf( __( 'PHP requirements passed. Selected database tables: %d.', 'reslvd-easy-backup' ), count( $tables ) ),
+                'limits' => __( 'Files, free space, table contents and restore have not been tested.', 'reslvd-easy-backup' ),
+                'table_count' => count( $tables ),
+                'scope' => $settings['scope'],
+            ) );
+        } catch ( Throwable $e ) {
+            self::respond_error( $e );
+        }
+    }
+
     public static function ajax_start() {
         self::authorize_ajax();
         $lock = null;
         try {
             self::ensure_compatible();
+            // Reject unsupported database selections before creating a job or copying files.
+            self::database_tables( self::settings()['scope'] );
             $storage = self::storage();
             $lock = self::lock( $storage );
             if ( get_option( self::ACTIVE, '' ) ) {
@@ -1680,6 +1750,18 @@ final class RESLVD_Easy_Backup {
                         </div>
                         <p id="reb-buffer" hidden><?php esc_html_e('The browser encrypts temporary data with AES-GCM.', 'reslvd-easy-backup'); ?></p>
                         <p><?php echo esc_html( __('Keep this tab open and wait until the backup finishes before editing your site. Store the unencrypted ZIP securely.', 'reslvd-easy-backup') ); ?></p>
+                    </div>
+                    <p>
+                        <a class="button" href="<?php echo esc_url( self::restore_guide_url() ); ?>" target="_blank" rel="noopener noreferrer">
+                            <svg class="rb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rb-glyph-info"></use></svg>
+                            <?php esc_html_e( 'Manual restore with a guide', 'reslvd-easy-backup' ); ?>
+                            <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'reslvd-easy-backup' ); ?></span>
+                        </a>
+                    </p>
+                    <div class="rb-setup-check">
+                        <button type="button" class="button" id="rb-preflight" aria-controls="rb-preflight-result"><?php esc_html_e( 'Check saved backup setup', 'reslvd-easy-backup' ); ?></button>
+                        <p class="description"><?php esc_html_e( 'Checks PHP and the saved table selection without creating a backup. Save changed settings before checking.', 'reslvd-easy-backup' ); ?></p>
+                        <div id="rb-preflight-result" class="notice notice-info inline" role="status" aria-live="polite" aria-atomic="true" hidden></div>
                     </div>
                 </div>
 

@@ -5,13 +5,21 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 FREE VERSION — Save WordPress files and your database in one ZIP on your computer or server. Automatic folder selection. Available in 13 languages.
 
 == Description ==
+
+= Check before a backup =
+
+Use **Check saved backup setup** to check PHP requirements and the database table selection saved in Settings, without creating a backup. Save any changed settings before checking. This check does not read all files or table contents, measure the required disk space, inspect an existing archive or test a restore.
+
+Both server backups and direct downloads also check their actual database selection before copying files. The selection is checked again when the SQL export starts. A passing setup check does not guarantee that the later backup or restore will succeed.
+
+Open **Manual restore with a guide** beside the backup actions for the bundled guide in your WordPress user language. It opens in a new tab, so an ongoing backup can continue.
 
 = Back up WordPress directly to your computer =
 
@@ -132,6 +140,13 @@ Save your ZIP directly to your computer or let Easy Backup choose a protected se
 Version 2.0.1 brings backup messages, emails and guides in 13 languages. Your settings stay the same.
 
 == Changelog ==
+
+= 2.1.3 =
+* Added a read-only setup check for PHP requirements and the saved database table selection.
+* Reject unsupported views, empty table selections and table-list errors before copying files, for both server backups and direct downloads; recheck when the database export starts.
+* Added a direct link to the bundled manual restore guide in the administrator's language.
+* Added English and German setup-check messages. Existing translations and guides remain available; new messages fall back to English in other languages.
+* Handle missing HTTP request-method metadata without PHP warnings; unsupported export and support requests remain rejected.
 
 = 2.1.2 =
 * Clarified server storage, direct downloads and manual restores in all 13 languages.

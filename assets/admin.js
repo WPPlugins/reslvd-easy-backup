@@ -12,6 +12,8 @@
     const cancel = $('rb-cancel');
     const save = $('rb-save');
     const testEmail = $('rb-test-email');
+    const preflight = $('rb-preflight');
+    const preflightResult = $('rb-preflight-result');
     const settings = $('rb-settings');
     const progress = $('rb-progress');
     const fill = $('rb-progress-fill');
@@ -344,6 +346,7 @@
 
     function controls() {
         if (local) local.disabled = running || active;
+        if (preflight) preflight.disabled = running || active;
         start.disabled = running || active || start.dataset.unavailable === 'true';
         resume.hidden = !active;
         resume.disabled = running;
@@ -382,6 +385,35 @@
         }
         return json.data;
     }
+
+    function showPreflight(text, failed) {
+        if (!preflightResult) return;
+        preflightResult.className = 'notice inline ' + (failed ? 'notice-error' : 'notice-info');
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        preflightResult.replaceChildren(paragraph);
+        preflightResult.hidden = false;
+    }
+
+    preflight?.addEventListener('click', async () => {
+        if (running || active) return;
+        running = true;
+        controls();
+        showPreflight(RESLVD_EASY_BACKUP.strings.checkingSetup, false);
+        try {
+            const data = await request('preflight');
+            showPreflight(data.message + ' ' + data.limits, false);
+        } catch (error) {
+            showPreflight(error.message || RESLVD_EASY_BACKUP.strings.network, true);
+        } finally {
+            running = false;
+            controls();
+        }
+    });
+
+    settings.addEventListener('input', () => {
+        if (preflightResult) preflightResult.hidden = true;
+    });
 
     function updateProgress(status) {
         progress.hidden = false;
@@ -492,6 +524,7 @@
     settings.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (running || active) return;
+        if (preflightResult) preflightResult.hidden = true;
         save.disabled = true;
         try {
             const values = Object.fromEntries(new FormData(settings).entries());

@@ -23,7 +23,7 @@ final class RESLVD_Easy_Backup_Support {
     public static function proof() {
         $nonce     = self::input( 'nonce' );
         $challenge = self::input( 'challenge' );
-        if ( 'POST' !== $_SERVER['REQUEST_METHOD'] || ! preg_match( '/^[a-f0-9]{64}$/D', $nonce ) || ! preg_match( '/^[a-f0-9]{64}$/D', $challenge ) ) {
+        if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] || ! preg_match( '/^[a-f0-9]{64}$/D', $nonce ) || ! preg_match( '/^[a-f0-9]{64}$/D', $challenge ) ) {
             wp_send_json_error( null, 400 );
         }
         $key = 'reslvd_proof_' . $nonce;
@@ -90,7 +90,7 @@ final class RESLVD_Easy_Backup_Support {
     }
 
     public static function request() {
-        if ( ! current_user_can( 'manage_options' ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+        if ( ! current_user_can( 'manage_options' ) || ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
             return new WP_Error( 'forbidden', __( 'You need administrator access.', 'reslvd-easy-backup' ) );
         }
         check_admin_referer( self::PAGE );
@@ -235,7 +235,7 @@ final class RESLVD_Easy_Backup_Support {
         if ( ! current_user_can( 'manage_options' ) ) {
             wp_die( esc_html__( 'You need administrator access.', 'reslvd-easy-backup' ), '', array( 'response' => 403 ) );
         }
-        $data = 'POST' === $_SERVER['REQUEST_METHOD'] ? self::request() : null;
+        $data = isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] ? self::request() : null;
         ?>
         <div class="wrap" style="max-width:760px;overflow-wrap:anywhere">
         <h1><?php esc_html_e( 'Easy Backup · Support', 'reslvd-easy-backup' ); ?></h1>
