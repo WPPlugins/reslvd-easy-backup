@@ -1245,10 +1245,6 @@ msgid "Choose the backup folder automatically"
 msgstr "バックアップフォルダーを自動で選択"
 
 #: includes/pro-comparison.php:100
-msgid "Import from Free"
-msgstr "Free からインポート"
-
-#: includes/pro-comparison.php:100
 msgid "Selective restore and migration"
 msgstr "選択した項目の復元と移行"
 

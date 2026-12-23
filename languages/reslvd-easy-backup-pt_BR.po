@@ -1247,10 +1247,6 @@ msgid "Choose the backup folder automatically"
 msgstr "Escolher automaticamente a pasta de backups"
 
 #: includes/pro-comparison.php:100
-msgid "Import from Free"
-msgstr "Importar do Free"
-
-#: includes/pro-comparison.php:100
 msgid "Selective restore and migration"
 msgstr "Restauração seletiva e migração"
 

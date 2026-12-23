@@ -5,7 +5,7 @@ Tags: backup, wordpress backup, database backup, manual backup, local backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,7 +59,7 @@ Easy Backup detects the WordPress installation, database and table prefix. It sa
 
 = Compare Easy Backup Pro =
 
-[Easy Backup Pro](https://reslvd.com/reslvd-easy-backup-pro/) adds scheduled and incremental backups, up to 90 local restore points and encrypted copies on NAS, SFTP, WebDAV or S3-compatible storage. Import a full Free backup from this site, test a restore, recover individual files or prepare a copy for another domain.
+[Easy Backup Pro](https://reslvd.com/reslvd-easy-backup-pro/) adds scheduled and incremental backups, up to 90 local restore points and encrypted copies on NAS, SFTP, WebDAV or S3-compatible storage. With Pro backups, test a restore, recover individual files or prepare a copy for another domain. Pro is a separate plugin and does not import Free backup ZIPs.
 
 == Installation ==
 
@@ -140,6 +140,9 @@ Save your ZIP directly to your computer or let Easy Backup choose a protected se
 Version 2.0.1 brings backup messages, emails and guides in 13 languages. Your settings stay the same.
 
 == Changelog ==
+
+= 2.1.4 =
+* Corrected the Pro comparison and plugin directory description: Pro does not import Free backup ZIPs. Free backup and manual recovery behavior are unchanged.
 
 = 2.1.3 =
 * Added a read-only setup check for PHP requirements and the saved database table selection.

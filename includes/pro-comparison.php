@@ -97,7 +97,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <tr>
                     <th scope="row"><?php esc_html_e( 'Recovery', 'reslvd-easy-backup' ); ?></th>
                     <td><?php esc_html_e( 'Manual restore with a guide', 'reslvd-easy-backup' ); ?></td>
-                    <td><?php esc_html_e( 'Test restores and offline recovery', 'reslvd-easy-backup' ); ?><br><?php esc_html_e( 'Import from Free', 'reslvd-easy-backup' ); ?> · <?php esc_html_e( 'Selective restore and migration', 'reslvd-easy-backup' ); ?></td>
+                    <td><?php esc_html_e( 'Test restores and offline recovery', 'reslvd-easy-backup' ); ?><br><?php esc_html_e( 'Selective restore and migration', 'reslvd-easy-backup' ); ?></td>
                 </tr>
                 <tr>
                     <th scope="row"><?php esc_html_e( 'Price', 'reslvd-easy-backup' ); ?></th>

@@ -1245,10 +1245,6 @@ msgid "Choose the backup folder automatically"
 msgstr "Pilih folder cadangan secara otomatis"
 
 #: includes/pro-comparison.php:100
-msgid "Import from Free"
-msgstr "Impor dari Free"
-
-#: includes/pro-comparison.php:100
 msgid "Selective restore and migration"
 msgstr "Pemulihan selektif dan migrasi"
 
